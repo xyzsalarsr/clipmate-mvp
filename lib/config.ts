@@ -1,3 +1,9 @@
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+export const SITE_NAME = "Clipmate";
+export const SITE_TITLE = "Clipmate — Real editors, scroll-stopping clips. $99 founding offer";
+export const SITE_DESCRIPTION =
+  "A real human editor turns your podcast or video into a publish-ready episode or two premium shorts in 3 business days. $99 once, only for the first 20 customers. Full refund if you don't love it.";
+
 export const TOTAL_SPOTS = 20;
 export const PRICE = 99;
 

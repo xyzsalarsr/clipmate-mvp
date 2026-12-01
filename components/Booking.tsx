@@ -102,8 +102,8 @@ export function BookingForm({ soldOut }: { soldOut: boolean }) {
         ? "Saving…"
         : "Join the waitlist"
     : state === "sending"
-      ? "Taking you to checkout…"
-      : `Continue to payment · $${PRICE}`;
+      ? "Taking you to secure checkout…"
+      : `Claim my spot · $${PRICE} →`;
 
   return (
     <form className="card" onSubmit={onSubmit} noValidate>
@@ -219,6 +219,9 @@ export function BookingForm({ soldOut }: { soldOut: boolean }) {
       <button type="submit" className="btn btn-primary btn-lg" disabled={state !== "idle"}>
         {buttonLabel}
       </button>
+      {!soldOut && (
+        <p className="form-note">You&apos;ll finish on Gumroad&apos;s secure checkout. Full refund if you don&apos;t love it.</p>
+      )}
     </form>
   );
 }

@@ -13,6 +13,16 @@
 | `lib/config.ts` | قیمت، تعداد جای خالی، نام پکیج‌ها |
 | `app/globals.css` | استایل (رنگ‌ها و فونت Geist مثل سایت اصلی) |
 
+## سئو و اشتراک‌گذاری
+- `app/robots.ts` ← `/robots.txt` (صفحه تشکر و API ایندکس نمی‌شوند)
+- `app/sitemap.ts` ← `/sitemap.xml`
+- `app/opengraph-image.tsx` ← تصویر پیش‌نمایش لینک (۱۲۰۰×۶۳۰) برای تلگرام، X، لینکدین و واتساپ
+- متادیتا و Open Graph در `app/layout.tsx`؛ متن‌ها در `lib/config.ts`
+- **مهم:** `NEXT_PUBLIC_SITE_URL` را روی دامنه واقعی‌ات بگذار تا لینک‌های sitemap و OG درست باشند.
+
+## Book a call
+تقویم Cal.com (`cal.com/clipmate/30min`، همان لینک سایت اصلی) در بخش `#call` صفحه اصلی است. آدرس قدیمی `/schedule-call` به همین بخش ریدایرکت می‌شود. برای تغییر، `CAL_LINK` را در `lib/config.ts` عوض کن.
+
 ## اجرا
 ```powershell
 npm install

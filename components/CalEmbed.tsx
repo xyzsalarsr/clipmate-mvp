@@ -52,7 +52,12 @@ export function CalEmbed() {
         calLink: CAL_LINK,
         config: { layout: "month_view", theme: "light" },
       });
-      w.Cal!("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
+      w.Cal!("ui", {
+        theme: "light",
+        hideEventTypeDetails: false,
+        layout: "month_view",
+        cssVarsPerTheme: { light: { "cal-brand": "#2e7cf6" } },
+      });
     }
   }, []);
 
