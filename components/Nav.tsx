@@ -20,11 +20,11 @@ export function Nav({ minimal = false }: { minimal?: boolean }) {
         <Brand />
         {!minimal && (
           <div className="nav-links">
-            <a href="#offer">Offer</a>
+            <a href="#offer">Plans</a>
             <a href="#process">How it works</a>
             <a href="#call">Book a call</a>
             <a href="#faq">FAQ</a>
-            <a href="#book" className="btn btn-primary btn-sm">Claim my spot</a>
+            <a href="#offer" className="btn btn-primary btn-sm">See plans</a>
           </div>
         )}
       </div>
@@ -40,13 +40,13 @@ export function Footer() {
         <div className="foot-top">
           <div>
             <Brand />
-            <p>Real editors. Scroll-stopping clips. Delivered in 3 business days.</p>
+            <p>We make viral videos from your content. Real editors, delivered in 3 business days.</p>
           </div>
           <div className="foot-col">
-            <h4>Offer</h4>
-            <a href="/#offer">Podcast edit</a>
-            <a href="/#offer">Premium shorts</a>
-            <a href="/#book">Claim a spot</a>
+            <h4>Plans</h4>
+            <a href="/#offer">Starter</a>
+            <a href="/#offer">Growth</a>
+            <a href="/#offer">Pro</a>
           </div>
           <div className="foot-col">
             <h4>Company</h4>
@@ -61,7 +61,7 @@ export function Footer() {
             <a href="/#faq">Refund guarantee</a>
           </div>
           <div>
-            <a href="/#book" className="btn btn-primary btn-sm">Claim my spot</a>
+            <a href="/#offer" className="btn btn-primary btn-sm">See plans</a>
           </div>
         </div>
         <div className="foot-bottom">

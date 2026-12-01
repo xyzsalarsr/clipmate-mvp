@@ -1,23 +1,15 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { PRICE, TOTAL_SPOTS } from "@/lib/config";
+import { LOWEST_PRICE, PLANS, TOTAL_SPOTS } from "@/lib/config";
 
-export const alt = "Clipmate: real editors, scroll-stopping clips. $99 founding offer.";
+export const alt = "Clipmate: we make viral videos from your content. Founding prices from $49.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const INK = "#0a1b33";
 const MUTED = "#62748c";
 const BLUE = "#2e7cf6";
-
-function Check() {
-  return (
-    <div style={{ width: 26, height: 26, borderRadius: 13, background: "#e3edff", color: BLUE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, fontWeight: 600 }}>
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="#2e7cf6"><path d="M8.1 13.4 4.7 10l-1.1 1.1 4.5 4.5 9-9-1.1-1.1z" /></svg>
-    </div>
-  );
-}
 
 export default async function OgImage() {
   const svg = await readFile(join(process.cwd(), "public", "logo.svg"));
@@ -51,43 +43,39 @@ export default async function OgImage() {
             </div>
 
             <div style={{ display: "flex", marginTop: 40, alignSelf: "flex-start", alignItems: "center", gap: 10, background: "rgba(255,255,255,.85)", borderRadius: 999, padding: "8px 18px 8px 8px", boxShadow: "0 6px 20px rgba(31,95,214,.12)" }}>
-              <div style={{ display: "flex", background: BLUE, color: "#fff", borderRadius: 999, padding: "4px 12px", fontSize: 20, fontWeight: 600 }}>${PRICE}</div>
-              <div style={{ display: "flex", fontSize: 22, color: INK }}>Founding offer for the first {TOTAL_SPOTS} customers</div>
+              <div style={{ display: "flex", background: BLUE, color: "#fff", borderRadius: 999, padding: "4px 12px", fontSize: 20, fontWeight: 600 }}>From ${LOWEST_PRICE}</div>
+              <div style={{ display: "flex", fontSize: 22, color: INK }}>Founding prices for the first {TOTAL_SPOTS} orders</div>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontSize: 70, fontWeight: 600, color: INK, letterSpacing: -3, lineHeight: 1.02 }}>
-              <span>One recording.</span>
-              <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                <span style={{ whiteSpace: "nowrap" }}>Clips that</span>
-                <div style={{ display: "flex", width: 66, height: 66, borderRadius: 16, background: "linear-gradient(135deg, #6ab0ff, #2e7cf6 55%, #1f5fd6)", color: "#fff", alignItems: "center", justifyContent: "center", fontSize: 44, transform: "rotate(-6deg)", boxShadow: "0 12px 26px rgba(46,124,246,.4)" }}>
-                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                </div>
-                <span style={{ color: BLUE }}>perform.</span>
+              <span style={{ whiteSpace: "nowrap" }}>We turn your content</span>
+              <div style={{ display: "flex", gap: 18 }}>
+                <span>into</span>
+                <span style={{ color: BLUE }}>viral videos.</span>
               </div>
             </div>
 
             <div style={{ display: "flex", marginTop: 26, fontSize: 26, color: MUTED }}>
-              Real human editors. Delivered in 3 business days.
+              Real human editors. Ready to post in 3 days.
             </div>
           </div>
 
           {/* right: glass card */}
-          <div style={{ display: "flex", flexDirection: "column", width: 320, padding: 30, borderRadius: 28, background: "rgba(255,255,255,.82)", border: "2px solid #ffffff", boxShadow: "0 24px 60px rgba(31,95,214,.18)" }}>
-            <div style={{ display: "flex", fontSize: 18, color: MUTED }}>1 podcast or 2 premium shorts</div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 6 }}>
-              <span style={{ fontSize: 84, fontWeight: 600, color: INK, letterSpacing: -4 }}>${PRICE}</span>
-              <span style={{ fontSize: 24, color: MUTED, textDecoration: "line-through" }}>$299</span>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 14 }}>
-              {["Real human editor", "Captions + branding", "Full refund guarantee"].map((t) => (
-                <div key={t} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 21, color: INK }}>
-                  <Check />
-                  <span>{t}</span>
+          <div style={{ display: "flex", flexDirection: "column", width: 360, padding: 30, borderRadius: 28, background: "rgba(255,255,255,.82)", border: "2px solid #ffffff", boxShadow: "0 24px 60px rgba(31,95,214,.18)" }}>
+            <div style={{ display: "flex", fontSize: 18, color: MUTED }}>Founding prices</div>
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 10 }}>
+              {PLANS.map((p) => (
+                <div key={p.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "12px 0", borderBottom: "1px solid #e3ebf7" }}>
+                  <div style={{ display: "flex", flexDirection: "column" }}>
+                    <span style={{ fontSize: 24, fontWeight: 600, color: p.popular ? BLUE : INK }}>{p.name}</span>
+                    <span style={{ fontSize: 15, color: MUTED }}>{p.features[0]}</span>
+                  </div>
+                  <span style={{ fontSize: 30, fontWeight: 600, color: INK, letterSpacing: -1 }}>${p.price}</span>
                 </div>
               ))}
             </div>
-            <div style={{ display: "flex", marginTop: 26, justifyContent: "center", padding: "16px 0", borderRadius: 14, background: "linear-gradient(135deg, #6ab0ff, #2e7cf6 55%, #1f5fd6)", color: "#fff", fontSize: 22, fontWeight: 600 }}>
-              Claim my spot
+            <div style={{ display: "flex", marginTop: 26, justifyContent: "center", padding: "16px 0", borderRadius: 14, background: BLUE, color: "#fff", fontSize: 22, fontWeight: 600 }}>
+              See plans
             </div>
           </div>
         </div>
