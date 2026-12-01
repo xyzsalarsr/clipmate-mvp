@@ -335,7 +335,7 @@ form .btn-primary { width: 100%; }
 /* ================= FINAL CTA ================= */
 .final { position: relative; overflow: hidden; text-align: center; padding: 120px 0; background: linear-gradient(180deg, var(--page) 0%, #e3eeff 50%, #ffeadf 100%); }
 .final .blob { opacity: .55; }
-.final .lead { margin-bottom: 30px; }
+.final .lead { margin: 16px auto 30px; }
 
 /* ================= FOOTER ================= */
 footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%); padding: 0 16px 0; }
