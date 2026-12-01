@@ -16,7 +16,7 @@ export const revalidate = 60;
 const FAQ: [string, string][] = [
   ["Is this a subscription?", "No. You pay once per plan through Gumroad. No recurring charges, no hidden fees, nothing to cancel."],
   ["Why are the prices this low, and why only 20 spots?", "We're a small team launching Clipmate. Founding prices apply to our first 20 orders, and every one of them gets founder-level attention. In return, we ask for honest feedback. When the spots are gone, prices go back to regular."],
-  ["Which plan should I pick?", "Starter if you want to test us with one clip. Growth if you want the best value: three different shots at going viral from one video. Pro if you also want the full episode edited and ready to publish."],
+  ["Which plan should I pick?", "Starter if you want to test us with one clip. Growth if you want the best value: three different shots at going viral from one video. Pro if you also want the full episode edited and ready to publish, with a custom thumbnail."],
   ["What if I don't like the result?", "Tell us within 7 days of delivery and we'll refund the full amount through Gumroad. No forms, no awkward calls."],
   ["Do I need to pick the moments?", "No. Your editor watches the whole video and picks the moments most likely to stop the scroll. Got favorites? Add them in the notes."],
   ["How fast will I get my videos?", "Starter and Growth: within 3 business days after we receive your video. Pro: within 5 business days. You'll get a download link by email."],

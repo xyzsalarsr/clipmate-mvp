@@ -9,7 +9,7 @@ We make viral videos from your content
 
 **Topics:** Video, Marketing, Social Media, Content Creators (or Creator Tools)
 
-**Pricing:** Paid (from $49)
+**Pricing:** Paid (from $49 to $499)
 
 **Description (max 260 chars):**
 Send us your podcast or long video. A real human editor finds the moments worth sharing and turns them into scroll-stopping shorts for TikTok, Reels and YouTube Shorts. No AI slop, no hiring. Delivered in 3 business days, or your money back.
@@ -44,7 +44,7 @@ How it works:
 🚀 **Founding prices for our first 20 orders:**
 - Starter: 1 viral short for $49
 - Growth: 3 viral shorts for $99
-- Pro: full episode edit + 5 shorts for $249
+- Pro: full episode edit + 5 shorts + custom thumbnail for $499
 
 Every order goes through one of us, and if you're not proud to post it, we refund you in full.
 

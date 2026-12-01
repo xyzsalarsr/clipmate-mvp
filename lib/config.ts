@@ -63,12 +63,13 @@ export const PLANS: Plan[] = [
   {
     id: "pro",
     name: "Pro",
-    price: 249,
-    regular: 599,
-    pitch: "The full episode, plus the clips.",
+    price: 499,
+    regular: 999,
+    pitch: "The full episode, the clips and the thumbnail.",
     features: [
       "Full podcast or long video edit (up to 60 min)",
       "5 viral shorts from the same video",
+      "Custom thumbnail for your episode",
       "Audio cleanup, intro, outro and branding",
       "2 rounds of revisions",
       "Delivered in 5 business days",

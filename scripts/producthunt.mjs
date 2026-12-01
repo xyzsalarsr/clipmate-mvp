@@ -106,7 +106,7 @@ const slides = {
       <h1 style="font-size:78px;margin-top:34px">We make viral videos<br>from <span class="hl">your content.</span></h1>
       <p class="muted" style="font-size:24px;margin-top:22px">Send us your podcast or long video. A real editor turns it into scroll-stopping shorts.</p>
       <div style="display:flex;gap:12px;margin-top:30px">
-        ${[["Starter", 49], ["Growth", 99], ["Pro", 249]].map(([n, p], i) =>
+        ${[["Starter", 49], ["Growth", 99], ["Pro", 499]].map(([n, p], i) =>
           `<div style="padding:12px 22px;border-radius:999px;font-size:19px;font-weight:500;${i === 1 ? "background:#2e7cf6;color:#fff" : "background:rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(31,95,214,.12)"}">${n} <b style="font-weight:600">$${p}</b></div>`).join("")}
       </div>
     </div>
