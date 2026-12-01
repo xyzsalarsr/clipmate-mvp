@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You're booked — Clipmate</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a href="index.html" class="brand"><img src="logo.svg" alt="" />clipmate.</a></div></nav>
+
+<header class="hero center" style="min-height:80vh">
+  <div class="wrap" style="max-width:640px">
+    <p class="eyebrow">Payment received</p>
+    <h1>You're in. <span class="hl">Welcome, founder.</span></h1>
+    <p class="lead">Thanks for being one of our first 20 customers. Here's what happens next.</p>
+
+    <div class="summary" style="text-align:left;margin-top:28px">
+      <div class="summary-row"><span>Booking ID</span><b data-id>—</b></div>
+      <div class="summary-row"><span>Package</span><span data-pkg>—</span></div>
+      <div class="summary-row"><span>Delivery</span><span>3 business days after we get your video</span></div>
+    </div>
+
+    <div class="steps" style="grid-template-columns:1fr;text-align:left;margin-top:20px">
+      <div class="step"><h3>Send your video</h3><p data-video-step>Email your raw video link (Google Drive, Dropbox, WeTransfer) to <a data-contact href="#"></a> with your booking ID in the subject.</p></div>
+      <div class="step"><h3>We edit</h3><p>Your editor gets to work. If we have a question, we'll email you.</p></div>
+      <div class="step"><h3>You get it by email</h3><p>Reply to the delivery email if you'd like one round of changes.</p></div>
+    </div>
+  </div>
+</header>
+
+<script src="config.js"></script>
+<script>
+  (function () {
+    const C = window.CLIPMATE_CONFIG;
+    document.querySelectorAll("[data-contact]").forEach((a) => { a.href = "mailto:" + C.contactEmail; a.textContent = C.contactEmail; });
+    let b = null;
+    try { b = JSON.parse(localStorage.getItem("clipmate_booking")); } catch (_) {}
+    if (b) {
+      document.querySelector("[data-id]").textContent = b.booking_id;
+      document.querySelector("[data-pkg]").textContent = b.package;
+      if (b.video) document.querySelector("[data-video-step]").textContent = "We already have your video link. Nothing else to do. We'll email you if anything is missing.";
+    }
+  })();
+</script>
+</body>
+</html>
