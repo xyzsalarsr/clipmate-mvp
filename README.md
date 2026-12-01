@@ -1,46 +1,54 @@
-# Clipmate MVP — پیشنهاد ۹۹ دلاری برای ۲۰ مشتری اول
+# Clipmate MVP — پیشنهاد ۹۹ دلاری برای ۲۰ مشتری اول (Next.js)
 
-یک سایت استاتیک ساده (بدون پنل و بدون بک‌اند):
-لندینگ ← فرم بوکینگ ← پرداخت در Gumroad ← صفحه تشکر.
+لندینگ ← فرم بوکینگ ← پرداخت در Gumroad ← صفحه تشکر. بدون پنل و بدون دیتابیس.
 
-## فایل‌ها
-| فایل | کاربرد |
+## ساختار
+| مسیر | کاربرد |
 |---|---|
-| `index.html` | لندینگ + فرم بوکینگ |
-| `thank-you.html` | صفحه بعد از پرداخت |
-| `config.js` | **تنها فایلی که باید ویرایش کنی** (لینک Gumroad، تعداد جای خالی، ایمیل) |
-| `app.js` / `styles.css` / `logo.svg` | کد و استایل |
+| `app/page.tsx` | لندینگ + بخش بوکینگ |
+| `app/thank-you/` | صفحه بعد از پرداخت (`/thank-you`) |
+| `app/api/booking/route.ts` | اطلاعات فرم را سمت سرور به Formspree/وبهوک می‌فرستد |
+| `components/Booking.tsx` | فرم بوکینگ و انتخاب پکیج |
+| `lib/spots.ts` | شمارنده ۲۰ جای خالی (خودکار از Gumroad یا دستی) |
+| `lib/config.ts` | قیمت، تعداد جای خالی، نام پکیج‌ها |
+| `app/globals.css` | استایل (رنگ‌ها و فونت Geist مثل سایت اصلی) |
 
-## راه‌اندازی (حدود ۱۵ دقیقه)
-
-### ۱. محصول Gumroad
-1. در Gumroad یک محصول جدید بساز، قیمت **$99**.
-2. در بخش **Versions** دو نسخه بساز: `1 Podcast episode` و `2 Premium shorts`.
-3. در تنظیمات محصول **Limit quantity** را روی **20** بگذار تا هیچ‌وقت بیشتر از ۲۰ تا فروخته نشود.
-4. در بخش Content محصول، لینک صفحه `thank-you.html` سایتت را بگذار (یا متن «ویدیوت را به ایمیل X بفرست»).
-5. لینک محصول را در `config.js` در `gumroad.podcast` و `gumroad.shorts` بگذار (می‌تواند هر دو یکی باشد).
-
-> سایت هنگام رفتن به Gumroad پارامترهای `booking` و `package` را به لینک اضافه می‌کند. Gumroad این پارامترها را کنار سفارش ذخیره می‌کند، پس می‌توانی هر پرداخت را به فرم بوکینگ وصل کنی.
-
-### ۲. دریافت اطلاعات فرم (اختیاری ولی پیشنهادی)
-1. در [formspree.io](https://formspree.io) یک فرم رایگان بساز.
-2. آدرس endpoint (مثل `https://formspree.io/f/abcd1234`) را در `formEndpoint` داخل `config.js` بگذار.
-3. هر بوکینگ (اسم، ایمیل، پکیج، لینک ویدیو، توضیحات و Booking ID) قبل از پرداخت به ایمیلت می‌آید.
-
-### ۳. شمارنده‌ی ۲۰ جای خالی
-بعد از هر فروش، عدد `spotsTaken` را در `config.js` یکی زیاد کن. وقتی به ۲۰ برسد، فرم خودش به حالت «لیست انتظار» تغییر می‌کند.
-
-### ۴. انتشار
-ساده‌ترین راه: کل پوشه را در [app.netlify.com/drop](https://app.netlify.com/drop) بکش و رها کن. Vercel یا GitHub Pages هم کار می‌کند.
-
-### اجرای محلی
+## اجرا
 ```powershell
-python -m http.server 5173
+npm install
 ```
-سپس `http://localhost:5173` را باز کن.
+```powershell
+Copy-Item .env.example .env.local
+```
+```powershell
+npm run dev
+```
+سپس `http://localhost:3000` را باز کن.
+
+## تنظیمات (`.env.local`)
+
+### ۱. Gumroad (ضروری)
+1. یک محصول با قیمت **$99** بساز و دو Version: `1 Podcast episode` و `2 Premium shorts`.
+2. **Limit quantity** را روی **20** بگذار.
+3. در Content محصول لینک `https://سایتت/thank-you` را بگذار.
+4. لینک محصول را در `NEXT_PUBLIC_GUMROAD_PODCAST_URL` و `NEXT_PUBLIC_GUMROAD_SHORTS_URL` بگذار.
+
+سایت `booking` و `package` را به لینک Gumroad اضافه می‌کند تا هر پرداخت به فرم بوکینگش وصل شود.
+
+### ۲. شمارنده خودکار جای خالی (پیشنهادی)
+`GUMROAD_ACCESS_TOKEN` و `GUMROAD_PRODUCT_ID` را بگذار. سایت هر ۶۰ ثانیه تعداد فروش را از Gumroad می‌خواند و وقتی به ۲۰ برسد، فرم خودش «لیست انتظار» می‌شود.
+اگر خالی باشند، عدد `SPOTS_TAKEN` استفاده می‌شود و باید دستی آپدیتش کنی.
+
+### ۳. دریافت اطلاعات فرم
+در [formspree.io](https://formspree.io) یک فرم بساز و آدرسش را در `BOOKING_WEBHOOK_URL` بگذار. اگر خالی باشد، بوکینگ‌ها فقط در لاگ سرور نوشته می‌شوند.
+
+## انتشار روی Vercel
+1. پروژه را در GitHub بگذار و در [vercel.com](https://vercel.com) ایمپورت کن.
+2. همان متغیرهای `.env.local` را در Settings → Environment Variables وارد کن.
+3. Deploy.
 
 ## قبل از لانچ چک کن
-- [ ] لینک‌های Gumroad در `config.js` عوض شده‌اند (الان `YOURNAME` هستند)
-- [ ] `contactEmail` ایمیل واقعی است
-- [ ] قیمت‌های خط‌خورده ($299 و $249 در `index.html`) با قیمت واقعی‌ات می‌خوانند
-- [ ] شرط بازپرداخت ۷ روزه در FAQ با سیاست Gumroad خودت یکی است
+- [ ] لینک‌های Gumroad واقعی‌اند
+- [ ] `NEXT_PUBLIC_CONTACT_EMAIL` ایمیل واقعی است
+- [ ] قیمت‌های خط‌خورده ($299 و $249 در `app/page.tsx`) درست‌اند
+- [ ] شرط بازپرداخت ۷ روزه در FAQ با سیاستت یکی است
