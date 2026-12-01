@@ -22,11 +22,7 @@ export function Nav({ minimal = false }: { minimal?: boolean }) {
             <a href="#offer">Offer</a>
             <a href="#how">How it works</a>
             <a href="#faq">FAQ</a>
-            {publicConfig.callLink && (
-              <a href={publicConfig.callLink} target="_blank" rel="noopener">
-                Book a call
-              </a>
-            )}
+            <Link href="/schedule-call">Book a call</Link>
             <a href="#book" className="btn btn-primary">
               Book my spot
             </a>

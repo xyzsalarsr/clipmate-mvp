@@ -14,5 +14,8 @@ export const publicConfig = {
     shorts: process.env.NEXT_PUBLIC_GUMROAD_SHORTS_URL || "https://YOURNAME.gumroad.com/l/clipmate-founding",
   } satisfies Record<PackageId, string>,
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@clipmate.example",
-  callLink: process.env.NEXT_PUBLIC_CALL_LINK || "",
 };
+
+// Same Cal.com event as clipmate.landix.design/schedule-call
+export const CAL_LINK = "clipmate/30min";
+export const CAL_URL = `https://cal.com/${CAL_LINK}`;

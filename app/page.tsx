@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Nav, Footer } from "@/components/Nav";
 import { Meter } from "@/components/Meter";
 import { BookingForm, PackageProvider, PickButton, SummaryPackage } from "@/components/Booking";
@@ -46,7 +47,7 @@ export default async function Home() {
           </p>
           <div className="hero-ctas">
             <a href="#book" className="btn btn-primary btn-lg">Book my ${PRICE} spot</a>
-            <a href="#offer" className="btn btn-ghost btn-lg">See what you get</a>
+            <Link href="/schedule-call" className="btn btn-ghost btn-lg">Book a call</Link>
           </div>
           <Meter taken={spots.taken} total={spots.total} />
         </div>
@@ -194,7 +195,10 @@ export default async function Home() {
             <p>
               Only <b>{spots.left}</b> founding spots left at ${PRICE}.
             </p>
-            <a href="#book" className="btn btn-lg">Book my spot</a>
+            <div className="hero-ctas">
+              <a href="#book" className="btn btn-lg">Book my spot</a>
+              <Link href="/schedule-call" className="btn btn-lg btn-on-accent">Book a call</Link>
+            </div>
           </div>
         </div>
       </section>
