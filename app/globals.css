@@ -311,6 +311,10 @@ form .btn-primary { width: 100%; }
 .t-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; box-shadow: var(--shadow-soft); text-align: left; }
 .t-mark { color: var(--sky); display: block; margin-bottom: 10px; }
 .t-card blockquote { margin: 0 0 18px; font-size: 19px; line-height: 1.5; color: var(--ink); letter-spacing: -.01em; }
+.t-hl { background: linear-gradient(transparent 12%, #ffe45c 12%, #ffe45c 92%, transparent 92%); color: var(--ink); font-weight: 650; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.case-proof { margin: 28px auto 0; max-width: 980px; }
+.case-proof img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow-soft); background: #0f0f0f; }
+.case-proof figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 13px; }
 .t-author { display: flex; align-items: center; gap: 11px; text-align: left; }
 .t-author b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
 .t-author small { display: block; color: var(--muted); font-size: 13px; }

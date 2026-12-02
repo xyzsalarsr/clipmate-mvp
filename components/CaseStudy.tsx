@@ -5,10 +5,11 @@ import { useState } from "react";
 type Video = { id: string; title: string; vertical?: boolean };
 
 const ORIGINAL: Video = { id: "XF5qf8wLTik", title: "The original long-form video" };
-const SHORT: Video = { id: "p2PP3XvX4gA", title: "The short: 1M+ views", vertical: true };
+const SHORT: Video = { id: "p2PP3XvX4gA", title: "The short: 2.4M views", vertical: true };
 
 const RESULTS = [
-  { value: "1M+", label: "views on one short" },
+  { value: "2.4M", label: "views on one short" },
+  { value: "+1.7K", label: "subscribers from that short" },
   { value: "0 to 2.4K", label: "subscribers in under 4 months" },
 ];
 
@@ -49,7 +50,7 @@ export function CaseStudy() {
         </h2>
         <p className="lead">
           For Motive, a YouTube creator, we picked one moment from a long-form video and cut it into a Short. It passed
-          one million views, and the channel went from zero to 2.4K subscribers in under four months.
+          2.4 million views, and the channel went from zero to 2.4K subscribers in under four months.
         </p>
       </div>
 
@@ -67,13 +68,26 @@ export function CaseStudy() {
         </div>
 
         <article className="case-card case-card-short">
-          <div className="case-label"><span>02 / The short</span><b className="case-stat">1M+ views</b></div>
+          <div className="case-label"><span>02 / The short</span><b className="case-stat">2.4M views</b></div>
           <LiteYouTube video={SHORT} />
           <a href={`https://youtube.com/shorts/${SHORT.id}`} target="_blank" rel="noopener" className="case-link">
             Watch on YouTube Shorts
           </a>
         </article>
       </div>
+
+      <figure className="wrap case-proof">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/work/motive-short-analytics.webp"
+          width={1897}
+          height={906}
+          alt="YouTube Studio for the short: 2.4M views, 12.0K watch hours, +1.7K subscribers"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>YouTube Studio, the short since it was published. Screenshot from the channel.</figcaption>
+      </figure>
 
       <div className="wrap case-results-row">
         {RESULTS.map((r) => (

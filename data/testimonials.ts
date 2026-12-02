@@ -3,23 +3,29 @@
 
 export type Testimonial = {
   quote: string;
+  /** Exact part of `quote` to mark with a yellow highlight. */
+  highlight?: string;
   name: string;
   role: string;
   /** Optional result shown above the quote, e.g. "0 to 2.4K subscribers in under 4 months" */
   result?: string;
 };
 
-// TODO: confirm Motive has approved this exact wording, and add B2B client quotes as you get them.
+// TODO: confirm Motive and Mehrab H have approved this exact wording.
 export const TESTIMONIALS: Testimonial[] = [
   {
-    quote: "We went from zero to 2.4K subscribers in under four months. Clipmate made it feel easy.",
+    quote:
+      "Clipmate took our channel from zero to 2.4K subscribers in under four months. One Short they cut passed 2.4 million views. Fast, always on time, and every clip looked like us.",
+    highlight: "from zero to 2.4K subscribers in under four months",
     name: "Motive",
     role: "YouTube creator, MotiveTwin",
     result: "0 to 2.4K subscribers in under 4 months",
   },
   {
-    quote: "Fast, always on time, and every clip looked like us. Honestly the easiest part of running the channel.",
-    name: "Motive",
-    role: "YouTube creator, MotiveTwin",
+    quote:
+      "I sent one long episode and got back clips I actually wanted to post. They found moments I would have skipped, and the edits arrived before I expected.",
+    highlight: "clips I actually wanted to post",
+    name: "Mehrab H",
+    role: "Clipmate client",
   },
 ];

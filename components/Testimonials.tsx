@@ -1,5 +1,18 @@
 import { TESTIMONIALS } from "@/data/testimonials";
 
+/** Wraps the first occurrence of `part` in a yellow <mark>. */
+function withHighlight(quote: string, part?: string) {
+  const i = part ? quote.indexOf(part) : -1;
+  if (!part || i < 0) return quote;
+  return (
+    <>
+      {quote.slice(0, i)}
+      <mark className="t-hl">{part}</mark>
+      {quote.slice(i + part.length)}
+    </>
+  );
+}
+
 /** Client quotes from data/testimonials.ts. Renders nothing while the list is empty. */
 export function Testimonials() {
   if (!TESTIMONIALS.length) return null;
@@ -15,7 +28,7 @@ export function Testimonials() {
         {TESTIMONIALS.map((t) => (
           <figure className="t-card" key={t.quote}>
             {t.result && <div className="t-result">{t.result}</div>}
-            <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+            <blockquote>&ldquo;{withHighlight(t.quote, t.highlight)}&rdquo;</blockquote>
             <figcaption className="t-author">
               <span className="t-avatar" aria-hidden="true">{t.name.charAt(0)}</span>
               <span>
