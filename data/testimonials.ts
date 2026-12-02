@@ -26,6 +26,6 @@ export const TESTIMONIALS: Testimonial[] = [
       "I sent one long episode and got back clips I actually wanted to post. They found moments I would have skipped, and the edits arrived before I expected.",
     highlight: "clips I actually wanted to post",
     name: "Mehrab H",
-    role: "Clipmate client",
+    role: "Founder, Seomode",
   },
 ];
