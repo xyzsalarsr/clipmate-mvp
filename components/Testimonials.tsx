@@ -30,7 +30,12 @@ export function Testimonials() {
             {t.result && <div className="t-result">{t.result}</div>}
             <blockquote>&ldquo;{withHighlight(t.quote, t.highlight)}&rdquo;</blockquote>
             <figcaption className="t-author">
-              <span className="t-avatar" aria-hidden="true">{t.name.charAt(0)}</span>
+              {t.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="t-avatar t-photo" src={t.photo} alt="" width={40} height={40} loading="lazy" decoding="async" />
+              ) : (
+                <span className="t-avatar" aria-hidden="true">{t.name.charAt(0)}</span>
+              )}
               <span>
                 <b>{t.name}</b>
                 <small>{t.role}</small>
