@@ -319,7 +319,7 @@ form .btn-primary { width: 100%; }
 .t-author b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
 .t-author small { display: block; color: var(--muted); font-size: 13px; }
 .t-avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 600; font-size: 16px; }
-.t-photo { object-fit: cover; background: var(--sky); }
+.t-photo { object-fit: cover; background: var(--sky); border: 2px solid var(--accent); box-shadow: 0 0 0 3px var(--sky); }
 .t-avatar-sm { width: 30px; height: 30px; font-size: 13px; }
 
 /* ================= FOUNDERS ================= */
