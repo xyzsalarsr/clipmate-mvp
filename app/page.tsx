@@ -3,6 +3,8 @@ import { Meter } from "@/components/Meter";
 import { CalEmbed } from "@/components/CalEmbed";
 import { Founders } from "@/components/Founders";
 import { CaseStudy } from "@/components/CaseStudy";
+import { Testimonial } from "@/components/Testimonial";
+import { QUOTES } from "@/lib/testimonials";
 import { PlatformLogos } from "@/components/PlatformLogos";
 import {
   BrandSwatches, CaptionDemo, DeliveryRing, EditorTimeline, HeroBackground,
@@ -56,6 +58,7 @@ export default async function Home() {
             <a href="#offer" className="btn btn-primary btn-lg">See plans from ${LOWEST_PRICE}</a>
             <a href="#call" className="btn btn-ghost btn-lg">Talk to a founder</a>
           </div>
+          <Testimonial quote={QUOTES.hero} variant="inline" />
 
           <div className="hero-cards">
             <article className="glass hero-card">
@@ -185,6 +188,9 @@ export default async function Home() {
         <p className="center form-note" style={{ marginTop: 20 }}>
           Secure checkout by Gumroad. Card, Apple Pay or PayPal. After paying, you&apos;ll get a link to send us your video.
         </p>
+        <div className="wrap" style={{ maxWidth: 760, marginTop: 36 }}>
+          <Testimonial quote={QUOTES.plans} />
+        </div>
       </section>
 
       {/* ================= COMPARE ================= */}
@@ -333,6 +339,7 @@ export default async function Home() {
           <p className="lead">
             {spots.left} founding spots left, from ${LOWEST_PRICE}. Claim yours before they&apos;re gone.
           </p>
+          <Testimonial quote={QUOTES.final} variant="inline" />
           <div className="hero-ctas">
             <a href="#offer" className="btn btn-primary btn-lg">See plans</a>
             <a href="#call" className="btn btn-ghost btn-lg">Book a call</a>

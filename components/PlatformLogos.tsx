@@ -1,13 +1,10 @@
-import { siApplepodcasts, siInstagram, siSpotify, siTiktok, siX, siYoutube } from "simple-icons";
+import { siInstagram, siTiktok, siYoutube } from "simple-icons";
 
 // Brand marks from Simple Icons (CC0). Shown in grey, brand color on hover.
 const PLATFORMS = [
   { icon: siYoutube, label: "YouTube" },
   { icon: siTiktok, label: "TikTok" },
   { icon: siInstagram, label: "Instagram" },
-  { icon: siSpotify, label: "Spotify" },
-  { icon: siApplepodcasts, label: "Apple Podcasts" },
-  { icon: siX, label: "X" },
 ];
 
 export function PlatformLogos() {

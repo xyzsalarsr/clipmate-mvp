@@ -333,6 +333,26 @@ form .btn-primary { width: 100%; }
   .case-arrow { justify-self: center; transform: rotate(90deg); }
 }
 
+.case-proof { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: stretch; max-width: 1000px; margin-top: 24px; }
+.case-results { display: grid; gap: 12px; }
+.case-result { background: var(--accent); color: #fff; border-radius: 18px; padding: 18px 22px; display: grid; align-content: center; min-width: 220px; }
+.case-result b { font-size: 30px; font-weight: 650; letter-spacing: -.03em; line-height: 1.1; }
+.case-result span { font-size: 14px; opacity: .85; }
+@media (max-width: 760px) { .case-proof { grid-template-columns: 1fr; } }
+
+/* ================= TESTIMONIALS ================= */
+.t-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; box-shadow: var(--shadow-soft); text-align: left; }
+.t-mark { color: var(--sky); display: block; margin-bottom: 10px; }
+.t-card blockquote { margin: 0 0 18px; font-size: 19px; line-height: 1.5; color: var(--ink); letter-spacing: -.01em; }
+.t-author { display: flex; align-items: center; gap: 11px; text-align: left; }
+.t-author b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
+.t-author small { display: block; color: var(--muted); font-size: 13px; }
+.t-avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 600; font-size: 16px; }
+.t-avatar-sm { width: 30px; height: 30px; font-size: 13px; }
+.t-inline { margin: 26px auto 0; max-width: 520px; display: grid; justify-items: center; gap: 10px; }
+.t-inline blockquote { margin: 0; font-size: 15.5px; color: var(--foreground); font-style: italic; text-align: center; }
+.final .t-inline { margin: 0 auto 28px; }
+
 /* ================= FOUNDERS ================= */
 .founders { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin-top: 44px; }
 .founder { display: flex; gap: 20px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-soft); }

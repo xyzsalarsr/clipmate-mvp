@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Testimonial } from "@/components/Testimonial";
+import { CLIENT_RESULTS, QUOTES } from "@/lib/testimonials";
 
 type Video = { id: string; title: string; vertical?: boolean };
 
@@ -43,8 +45,8 @@ export function CaseStudy() {
           <span className="hl">million-view short.</span>
         </h2>
         <p className="lead">
-          We took one moment from a long-form video and turned it into a YouTube Short. It passed one million views.
-          This is exactly what we&apos;ll do with your content.
+          For Motive, we took one moment from a long-form video and turned it into a YouTube Short. It passed one
+          million views, and their channel went from zero to 2.4K subscribers in under four months.
         </p>
       </div>
 
@@ -68,6 +70,18 @@ export function CaseStudy() {
             Watch on YouTube Shorts
           </a>
         </article>
+      </div>
+
+      <div className="wrap case-proof">
+        <div className="case-results">
+          {CLIENT_RESULTS.map((r) => (
+            <div key={r.label} className="case-result">
+              <b>{r.value}</b>
+              <span>{r.label}</span>
+            </div>
+          ))}
+        </div>
+        <Testimonial quote={QUOTES.caseStudy} />
       </div>
 
       <div className="wrap center" style={{ marginTop: 32 }}>
