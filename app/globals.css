@@ -208,6 +208,20 @@ section { padding: 104px 0; scroll-margin-top: 70px; }
 .offer .tag { position: absolute; top: 20px; right: 20px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--sky-soft); border: 1px solid var(--line); padding: 4px 10px; border-radius: 99px; }
 .offer.featured .tag { background: var(--accent); color: #fff; border-color: transparent; }
 .offer > p { color: var(--muted); margin: 8px 0 18px; }
+.plan-call { display: block; min-height: 20px; margin-top: 12px; text-align: center; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.plan-call:hover { color: var(--accent); }
+/* gumroad.js loads its own .gumroad-button styles (black button + logo) and redefines
+   --accent on the button itself, so these rules use literal colors. Keep our button look. */
+.offer a.btn.gumroad-button {
+  display: inline-flex; gap: 8px; padding: 12px 20px; border: 0; border-radius: 12px;
+  font: 500 15px/1 var(--font-geist), system-ui, sans-serif; text-decoration: none; transform: none;
+  transition: background .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+.offer a.btn-primary.gumroad-button { background: #2e7cf6; color: #fff; box-shadow: 0 6px 16px rgba(46, 124, 246, .25); }
+.offer a.btn-primary.gumroad-button:hover { background: #1f5fd6; color: #fff; transform: none; box-shadow: 0 6px 16px rgba(46, 124, 246, .25); }
+.offer a.btn-ghost.gumroad-button { background: #fff; color: #0a1b33; box-shadow: 0 1px 0 #dde7f5, 0 4px 14px rgba(31, 95, 214, .08); }
+.offer a.btn-ghost.gumroad-button:hover { background: #f0f5ff; color: #0a1b33; transform: none; box-shadow: 0 1px 0 #dde7f5, 0 4px 14px rgba(31, 95, 214, .08); }
+.offer a.gumroad-button .logo-full { display: none; }
 .price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
 .price .now { font-size: 46px; font-weight: 650; color: var(--ink); letter-spacing: -.04em; }
 .price .save { font-size: 13px; color: var(--muted); }
@@ -432,7 +446,6 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
 .cal-placeholder a:not(.btn) { color: var(--accent); font-size: 14px; }
 
 /* ================= FOOTER EXTRAS ================= */
-.foot-top p.foot-refund { margin-top: 8px; color: var(--ink); font-weight: 500; }
 .foot-bottom a { color: var(--accent); text-decoration: none; }
 
 /* ================= LEGAL PAGES ================= */

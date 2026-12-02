@@ -32,7 +32,7 @@ export function Testimonials() {
             <figcaption className="t-author">
               {t.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className="t-avatar t-photo" src={t.photo} alt="" width={40} height={40} loading="lazy" decoding="async" />
+                <img className="t-avatar t-photo" src={t.photo} alt={`${t.name}, ${t.role}`} width={40} height={40} loading="lazy" decoding="async" />
               ) : (
                 <span className="t-avatar" aria-hidden="true">{t.name.charAt(0)}</span>
               )}

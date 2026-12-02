@@ -7,10 +7,12 @@ type Video = { id: string; title: string; vertical?: boolean };
 const ORIGINAL: Video = { id: "XF5qf8wLTik", title: "The original long-form video" };
 const SHORT: Video = { id: "p2PP3XvX4gA", title: "The short: 2.4M views", vertical: true };
 
+const RANGE = "Nov 30, 2025 to Dec 2, 2026";
+
 const RESULTS = [
-  { value: "2.4M", label: "views on one short" },
-  { value: "+1.7K", label: "subscribers from that short" },
-  { value: "0 to 2.4K", label: "subscribers in under 4 months" },
+  { value: "2.4M", label: "views on one Short" },
+  { value: "+1.7K", label: "subscribers from one Short" },
+  { value: "13 months", label: RANGE },
 ];
 
 /** YouTube thumbnail that only loads the real player when tapped (keeps the page light). */
@@ -28,7 +30,7 @@ function LiteYouTube({ video }: { video: Video }) {
       ) : (
         <button type="button" onClick={() => setPlay(true)} aria-label={`Play: ${video.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+          <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Thumbnail: ${video.title}`} loading="lazy" decoding="async" />
           <span className="yt-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
           </span>
@@ -49,8 +51,8 @@ export function CaseStudy() {
           <span className="hl">One moment that worked.</span>
         </h2>
         <p className="lead">
-          For Motive, a YouTube creator, we picked one moment from a long-form video and cut it into a Short. It passed
-          2.4 million views, and the channel went from zero to 2.4K subscribers in under four months.
+          For Motive, a YouTube creator, we picked one moment from a long-form video and cut it into a Short. From
+          {" "}{RANGE} it reached 2.4M views and brought in +1.7K subscribers.
         </p>
       </div>
 
@@ -86,7 +88,7 @@ export function CaseStudy() {
           loading="lazy"
           decoding="async"
         />
-        <figcaption>YouTube Studio, the short since it was published. Screenshot from the channel.</figcaption>
+        <figcaption>YouTube Studio for the Short, {RANGE}.</figcaption>
       </figure>
 
       <div className="wrap case-results-row">

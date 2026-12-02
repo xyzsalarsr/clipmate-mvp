@@ -3,20 +3,18 @@ import { Geist } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/config";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+// adjustFontFallback: false drops the empty <meta name="next-size-adjust"> tag.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
   keywords: [
     "B2B podcast clips", "podcast editing", "LinkedIn video clips", "podcast to LinkedIn",
     "SaaS podcast marketing", "short-form video editing", "YouTube Shorts editor", "human video editor",
   ],
   authors: [{ name: SITE_NAME }],
-  creator: SITE_NAME,
-  publisher: SITE_NAME,
   alternates: { canonical: "/" },
   icons: { icon: "/logo.svg", apple: "/logo.svg" },
   openGraph: {

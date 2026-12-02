@@ -8,7 +8,8 @@ Flow: landing page → Gumroad checkout → customer opens `/start` from the rec
 
 | What | File |
 |---|---|
-| Prices, checkout URLs, contact email, headline, policy wording | `lib/config.ts` |
+| Prices, contact email, headline, policy wording | `lib/config.ts` |
+| Gumroad checkout URLs | `config/checkout.ts` (env vars) |
 | Recent work (video samples) | `data/samples.ts` (section is hidden while empty) |
 | Testimonials | `data/testimonials.ts` (section is hidden while empty) |
 | Landing page sections and FAQ | `app/page.tsx` |
@@ -36,9 +37,25 @@ Open `http://localhost:3000`.
 
 ## Checkout (Gumroad)
 
-Set the three checkout URLs in `lib/config.ts` (`CHECKOUT_URLS`) or via `NEXT_PUBLIC_CHECKOUT_*` env vars. While a URL still starts with `TODO`, its plan button sends people to the booking call instead of a broken link. Growth and Scale need Gumroad membership (monthly) products.
+Checkout links live in `config/checkout.ts` and come from env vars:
+
+| Env var | Plan |
+|---|---|
+| `NEXT_PUBLIC_GUMROAD_PILOT_URL` | Pilot, one-time $49 |
+| `NEXT_PUBLIC_GUMROAD_GROWTH_URL` | Growth, Gumroad membership $390/month |
+| `NEXT_PUBLIC_GUMROAD_SCALE_URL` | Scale, Gumroad membership $790/month |
+
+Use each product's page URL, e.g. `https://salarrismantab.gumroad.com/l/<permalink>` (add `?wanted=true` to skip to payment). The landing page loads `gumroad.js` once, and plan buttons have the `gumroad-button` class, so checkout opens as an overlay. If the script is blocked, the button is a normal link to Gumroad in the same tab. While a URL is missing, the button goes to the booking call instead.
 
 Each Gumroad product's content and receipt should link to `https://clipmate.studio/start`.
+
+### Ping webhook (optional)
+
+`POST /api/gumroad/ping` logs each sale, refund and subscription event (event type, email, product name, price, subscription ID) to the server log. No database.
+
+1. Set `GUMROAD_PING_SECRET` (a long random string) and `GUMROAD_SELLER_ID` in Vercel. The route returns 404 while the secret is empty.
+2. In Gumroad: Settings → Advanced → Ping, set the URL to `https://clipmate.studio/api/gumroad/ping?secret=<GUMROAD_PING_SECRET>` and click "Send test ping".
+3. Requests with the wrong `secret` or a different `seller_id` get 403. Read events in Vercel → Logs (search `[gumroad]`).
 
 ## Recent work
 

@@ -29,13 +29,13 @@ export function Phones() {
     <div className="phones" aria-hidden="true">
       <div className="phone">
         <div className="screen">
-          <div className="cap">Most churn starts at <b>onboarding.</b></div>
+          <div className="cap">Your buyers want <b>proof.</b></div>
           <div className="bar" />
         </div>
       </div>
       <div className="phone alt">
         <div className="screen">
-          <div className="cap">Price on <b>value,</b> not cost.</div>
+          <div className="cap">One answer, <b>one clip.</b></div>
           <div className="bar" />
         </div>
       </div>

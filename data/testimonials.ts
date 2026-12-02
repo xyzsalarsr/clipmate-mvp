@@ -9,7 +9,7 @@ export type Testimonial = {
   role: string;
   /** Optional photo path in /public, e.g. "/clients/motive.webp" */
   photo?: string;
-  /** Optional result shown above the quote, e.g. "0 to 2.4K subscribers in under 4 months" */
+  /** Optional result shown above the quote, e.g. "+1.7K subscribers from one Short" */
   result?: string;
 };
 
@@ -17,12 +17,12 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "Clipmate took our channel from zero to 2.4K subscribers in under four months. One Short they cut passed 2.4 million views. Fast, always on time, and every clip looked like us.",
-    highlight: "from zero to 2.4K subscribers in under four months",
+      "One Short Clipmate cut for us brought in +1.7K subscribers and 2.4M views. Fast, always on time, and every clip looked like us.",
+    highlight: "+1.7K subscribers and 2.4M views",
     name: "Motive",
     photo: "/clients/motive.webp",
     role: "YouTube creator, MotiveTwin",
-    result: "0 to 2.4K subscribers in under 4 months",
+    result: "+1.7K subscribers from one Short",
   },
   {
     quote:

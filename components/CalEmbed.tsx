@@ -50,7 +50,7 @@ function getCal(onError: () => void): CalFn {
  */
 export function CalEmbed() {
   const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"idle" | "loading" | "ready" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "slow" | "ready" | "failed">("idle");
 
   // Start loading when the section gets close to the screen.
   useEffect(() => {
@@ -70,8 +70,11 @@ export function CalEmbed() {
     return () => io.disconnect();
   }, []);
 
+  // Runs once, when loading starts. Later state changes (slow, ready, failed) don't re-run it,
+  // so the observer keeps watching and a late iframe still replaces the button.
+  const started = state !== "idle";
   useEffect(() => {
-    if (state !== "loading") return;
+    if (!started) return;
     const host = document.getElementById("cal-inline");
     if (!host) return;
 
@@ -94,24 +97,25 @@ export function CalEmbed() {
     });
     mo.observe(host, { childList: true, subtree: true });
     if (host.querySelector("iframe")) setState("ready");
+    // After 5 seconds without a calendar, show a button. The embed can still finish loading.
     const timer = window.setTimeout(() => {
-      if (!host.querySelector("iframe")) fail();
-    }, 12000);
+      if (!host.querySelector("iframe")) setState((s) => (s === "loading" ? "slow" : s));
+    }, 5000);
     return () => {
-      mo.disconnect();
       window.clearTimeout(timer);
+      mo.disconnect();
     };
-  }, [state]);
+  }, [started]);
 
   return (
     <div ref={ref} className="cal-wrap" data-state={state}>
       <div id="cal-inline" hidden={state === "failed"} />
       {state !== "ready" && (
         <div className="cal-placeholder">
-          {state === "failed" ? (
+          {state === "failed" || state === "slow" ? (
             <>
-              <p>The calendar could not load here.</p>
-              <a href={CAL_URL} target="_blank" rel="noopener" className="btn btn-primary">Book a 30-minute call</a>
+              <p>{state === "failed" ? "The calendar could not load here." : "The calendar is taking a while."}</p>
+              <a href={CAL_URL} target="_blank" rel="noopener" className="btn btn-primary">Open the calendar</a>
             </>
           ) : (
             <>

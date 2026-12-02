@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { CAL_URL, COMPANY_NAME, CONTACT_EMAIL, PLANS, REFUND_POLICY } from "@/lib/config";
+import { CAL_URL, COMPANY_NAME, CONTACT_EMAIL, PLANS } from "@/lib/config";
 
 export function Brand() {
   return (
     <Link href="/" className="brand" aria-label="Clipmate home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.svg" alt="" width={28} height={28} />
+      <img src="/logo.svg" alt="Clipmate logo" width={28} height={28} />
       <span>
         clipmate<span className="dot">.</span>
       </span>
@@ -42,7 +42,6 @@ export function Footer() {
           <div>
             <Brand />
             <p>Short clips from your podcast, cut by a real editor. First clips in 3 business days.</p>
-            <p className="foot-refund">{REFUND_POLICY}</p>
           </div>
           <div className="foot-col">
             <h4>Plans</h4>
@@ -53,12 +52,12 @@ export function Footer() {
             <a href="/#process">How it works</a>
             <a href="/#call">Book a call</a>
             <a href="/#faq">FAQ</a>
+            <a href={CAL_URL} target="_blank" rel="noopener">Cal.com booking</a>
           </div>
           <div className="foot-col">
             <h4>Legal</h4>
             <Link href="/privacy">Privacy policy</Link>
             <Link href="/terms">Terms of service</Link>
-            <a href={CAL_URL} target="_blank" rel="noopener">Cal.com booking</a>
           </div>
           <div>
             <a href="/#offer" className="btn btn-primary btn-sm">See plans</a>

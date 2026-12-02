@@ -3,6 +3,8 @@
 //  email and policy wording all live here so they stay consistent.
 // =============================================================
 
+import { GROWTH_URL, PILOT_URL, SCALE_URL, isPlaceholderUrl } from "@/config/checkout";
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://clipmate.studio").replace(/\/$/, "");
 export const SITE_NAME = "Clipmate";
 export const COMPANY_NAME = "Clipmate";
@@ -22,6 +24,8 @@ export const REFUND_POLICY = "Not happy? Full refund within 7 days of delivery."
 export const DELIVERY_CLIPS = "First clips in 3 business days.";
 export const DELIVERY_FULL_EPISODE = "Full episode edits in 5 business days.";
 export const CANCEL_POLICY = "Monthly plans: cancel anytime, no contracts.";
+export const FULL_EPISODE_EDIT =
+  "Full episode edit (up to 60 min): filler and long pauses removed, audio cleanup, intro and outro, delivered as a 16:9 file.";
 
 // ---------- Prices (USD) ----------
 export const PRICES = {
@@ -30,18 +34,9 @@ export const PRICES = {
   scale: 790, // TODO: confirm Scale monthly price
 } as const;
 
-// ---------- Checkout links ----------
-// TODO: paste the Gumroad checkout URL for each plan, e.g.
-//   https://gumroad.com/checkout?product=<id>&quantity=1
-// Growth and Scale need Gumroad *membership* products (monthly billing).
-// While a value still starts with "TODO", the button sends people to the booking call instead.
-export const CHECKOUT_URLS = {
-  pilot: process.env.NEXT_PUBLIC_CHECKOUT_PILOT || "TODO_CHECKOUT_PILOT",
-  growth: process.env.NEXT_PUBLIC_CHECKOUT_GROWTH || "TODO_CHECKOUT_GROWTH",
-  scale: process.env.NEXT_PUBLIC_CHECKOUT_SCALE || "TODO_CHECKOUT_SCALE",
-} as const;
-
-export const isPlaceholderUrl = (url: string) => url.startsWith("TODO");
+// ---------- Checkout links (set in config/checkout.ts via env vars) ----------
+export const CHECKOUT_URLS = { pilot: PILOT_URL, growth: GROWTH_URL, scale: SCALE_URL } as const;
+export { isPlaceholderUrl };
 
 export type PlanId = keyof typeof PRICES;
 
@@ -70,7 +65,7 @@ export const PLANS: Plan[] = [
       "1 revision round",
       "First clip in 3 business days",
     ],
-    cta: "Try one clip",
+    cta: `Try one clip · $${PRICES.pilot}`,
     checkout: CHECKOUT_URLS.pilot,
   },
   {
@@ -86,7 +81,7 @@ export const PLANS: Plan[] = [
       "First clips in 3 business days",
       "Cancel anytime",
     ],
-    cta: "Start Growth",
+    cta: `Start Growth · $${PRICES.growth}/mo`,
     checkout: CHECKOUT_URLS.growth,
   },
   {
@@ -97,13 +92,13 @@ export const PLANS: Plan[] = [
     pitch: "Your podcast, fully handled.",
     features: [
       "16 shorts per month",
-      "Full episode edit (in 5 business days)",
-      "Posting to LinkedIn, YouTube Shorts and X",
+      FULL_EPISODE_EDIT,
+      "We post for you on LinkedIn, YouTube Shorts and X",
       "Monthly performance report",
       "1 revision round per short",
       "Cancel anytime",
     ],
-    cta: "Start Scale",
+    cta: `Start Scale · $${PRICES.scale}/mo`,
     popular: true,
     checkout: CHECKOUT_URLS.scale,
   },

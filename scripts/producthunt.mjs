@@ -115,7 +115,7 @@ const slides = {
   "03-plans": framed("Plans", 'Start with one clip. <span class="hl">Scale when it works.</span>', plans, 200),
   "04-editor": framed("Judgment, not volume", 'We find the moments <span class="hl">that sell.</span>', bento),
   "05-process": framed("How it works", 'Ready to post in <span class="hl">4 simple steps.</span>', processShot),
-  "06-founders": framed("Made by creators", 'Made by creators. <span class="hl">For creators.</span>', founders, 300),
+  "06-founders": framed("Made by creators", 'Made by creators. <span class="hl">For founders.</span>', founders, 300),
 };
 
 const comp = await browser.newPage({ viewport: { width: 1270, height: 760 }, deviceScaleFactor: 2 });

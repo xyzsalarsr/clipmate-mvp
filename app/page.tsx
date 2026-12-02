@@ -10,26 +10,22 @@ import {
   LinkedInPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
 } from "@/components/Visuals";
 import {
-  CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, LOWEST_PRICE, PLANS,
-  REFUND_POLICY, SUBHEADLINE, isPlaceholderUrl,
+  CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
+  REFUND_POLICY, SUBHEADLINE,
 } from "@/lib/config";
+import { PlanButton, GumroadScript } from "@/components/PlanButton";
 
 const FAQ: [string, string][] = [
   ["Who is Clipmate for?", "Founders, SaaS companies and business or marketing podcasts, usually with 1k to 50k subscribers, who use their show to win customers. If your buyers are on LinkedIn, you're in the right place."],
-  ["Is this a subscription?", `Pilot is a one-time payment of $${PLANS[0].price}. Growth and Scale are monthly plans. ${CANCEL_POLICY}`],
+  ["Is this a subscription?", "Pilot is a one-time payment. Growth and Scale are monthly memberships billed through Gumroad. Cancel anytime from your receipt email or Gumroad library. Your plan stays active until the end of the paid month."],
   ["How fast will I get my clips?", `${DELIVERY_CLIPS} ${DELIVERY_FULL_EPISODE} The clock starts when we have your episode.`],
+  ["What is a full episode edit?", `Included in Scale. ${FULL_EPISODE_EDIT} ${DELIVERY_FULL_EPISODE}`],
   ["Do I need to pick the moments?", "No. Your editor watches the whole episode and picks the moments your buyers care about: a clear opinion, a sharp story, a useful number. Got favorites? Add them in the notes."],
   ["Who edits my video?", "A real, experienced human editor. Not an AI tool. We review every clip before it reaches you."],
   ["What can I send?", "Podcast episodes, interviews, webinars and talking-head videos. A Google Drive, Dropbox or YouTube link is all we need."],
   ["Can I ask for changes?", "Yes. Every short includes one revision round. Just reply to the delivery email."],
   ["What if I'm not happy?", REFUND_POLICY],
 ];
-
-function PlanButton({ checkout, cta, popular }: { checkout: string; cta: string; popular?: boolean }) {
-  // Until a real checkout URL is set in lib/config.ts, send people to the booking call.
-  const href = isPlaceholderUrl(checkout) ? "#call" : checkout;
-  return <a href={href} className={`btn ${popular ? "btn-primary" : "btn-ghost"}`}>{cta}</a>;
-}
 
 export default function Home() {
   return (
@@ -150,7 +146,7 @@ export default function Home() {
               <div className="visual"><RefundStat /></div>
               <div className="body">
                 <h3>No risk to try</h3>
-                <p>{REFUND_POLICY}</p>
+                <p>Start with one ${LOWEST_PRICE} clip before you commit to a monthly plan.</p>
               </div>
             </article>
           </div>
@@ -184,12 +180,18 @@ export default function Home() {
                 {plan.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
               <PlanButton checkout={plan.checkout} cta={plan.cta} popular={plan.popular} />
+              {plan.billing === "per month" ? (
+                <a href="#call" className="plan-call">Questions first? Book a call</a>
+              ) : (
+                <span className="plan-call" aria-hidden="true" />
+              )}
             </article>
           ))}
         </div>
         <p className="center form-note" style={{ marginTop: 20 }}>
-          Secure checkout by Gumroad. After paying, you&apos;ll get a link to send us your episode. {REFUND_POLICY}
+          Secure checkout by Gumroad. After paying, you&apos;ll get a link to send us your episode.
         </p>
+        <GumroadScript />
       </section>
 
       {/* ================= COMPARE ================= */}
@@ -211,7 +213,7 @@ export default function Home() {
           </div>
           <div className="col">
             <h3>Freelance editor</h3>
-            <ul><li>Re-explain your brand every time</li><li>Chase files and deadlines</li><li>Screen strangers for weeks</li><li>Start over when they disappear</li></ul>
+            <ul><li>Takes time to find and test</li><li>Quality varies</li><li>Availability can change</li><li>You brief each new editor on your brand</li></ul>
           </div>
         </div>
       </section>
@@ -225,15 +227,15 @@ export default function Home() {
             <br />
             <span className="hl">ready-to-post</span> in 4 steps.
           </h2>
-          <p className="lead">No onboarding calls. No dashboards. No back-and-forth.</p>
+          <p className="lead">No dashboards. No long onboarding. Just send the episode.</p>
         </div>
         <div className="wrap process">
           <div className="p-step" data-n="1">
             <div className="p-text">
               <span className="num">01</span>
               <h3>Pick a plan</h3>
-              <p>Try one clip with Pilot, or start a monthly plan. Secure checkout on Gumroad.</p>
-              <ul><li>Card, Apple Pay or PayPal</li><li>Instant receipt</li><li>{CANCEL_POLICY}</li></ul>
+              <p>Pick a plan and pay on Gumroad. Card, Apple Pay or PayPal. Monthly plans renew automatically and you can cancel anytime from your Gumroad receipt.</p>
+              <ul><li>Pilot: one clip, one payment</li><li>Growth and Scale: monthly</li><li>Instant receipt with your next step</li></ul>
             </div>
             <div className="p-visual"><PlanList /></div>
           </div>
@@ -260,7 +262,7 @@ export default function Home() {
               <span className="num">04</span>
               <h3>Delivered, ready to post</h3>
               <p>{DELIVERY_CLIPS} {DELIVERY_FULL_EPISODE}</p>
-              <ul><li>Ready-to-post files</li><li>1 revision round per short</li><li>{REFUND_POLICY}</li></ul>
+              <ul><li>Ready-to-post files</li><li>1 revision round per short</li><li>Delivered by email</li></ul>
             </div>
             <div className="p-visual"><DeliveryChecklist /></div>
           </div>

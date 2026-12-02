@@ -21,7 +21,7 @@ export function Founders() {
         <h2>
           Made by creators.
           <br />
-          <span className="hl">For creators.</span>
+          <span className="hl">For founders.</span>
         </h2>
         <p className="lead">
           We made YouTube videos ourselves before Clipmate. We know the hours behind an edit. Every order goes
