@@ -2,6 +2,7 @@ import { Nav, Footer } from "@/components/Nav";
 import { Meter } from "@/components/Meter";
 import { CalEmbed } from "@/components/CalEmbed";
 import { Founders } from "@/components/Founders";
+import { CaseStudy } from "@/components/CaseStudy";
 import { PlatformLogos } from "@/components/PlatformLogos";
 import {
   BrandSwatches, CaptionDemo, DeliveryRing, EditorTimeline, HeroBackground,
@@ -140,6 +141,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <CaseStudy />
 
       {/* ================= PLANS ================= */}
       <section id="offer" style={{ paddingTop: 0 }}>

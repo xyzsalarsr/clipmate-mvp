@@ -20,6 +20,7 @@ export function Nav({ minimal = false }: { minimal?: boolean }) {
         <Brand />
         {!minimal && (
           <div className="nav-links">
+            <a href="#results">Results</a>
             <a href="#offer">Plans</a>
             <a href="#process">How it works</a>
             <a href="#call">Book a call</a>

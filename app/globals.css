@@ -309,6 +309,30 @@ form .btn-primary { width: 100%; }
 .buy-price { flex: none; background: var(--accent); color: #fff; font-weight: 600; padding: 10px 16px; border-radius: 10px; }
 .booking-aside .steps { margin-top: 8px; }
 
+/* ================= CASE STUDY ================= */
+.case { display: grid; grid-template-columns: 1.7fr auto 1fr; gap: 22px; align-items: center; margin-top: 44px; max-width: 1000px; }
+.case-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: var(--shadow-soft); }
+.case-card-short { max-width: 300px; justify-self: center; width: 100%; }
+.case-label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 2px 4px 12px; font-size: 13px; }
+.case-label span { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; font-size: 11.5px; }
+.case-label b { color: var(--ink); font-weight: 600; }
+.case-stat { background: var(--accent); color: #fff !important; padding: 4px 10px; border-radius: 999px; font-size: 13px; }
+.case-link { display: inline-block; margin: 12px 4px 2px; font-size: 14px; color: var(--accent); font-weight: 500; text-decoration: none; }
+.case-link:hover { text-decoration: underline; }
+.case-arrow { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; box-shadow: var(--shadow-soft); }
+
+.yt { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0a1b33; }
+.yt-vertical { aspect-ratio: 9 / 16; }
+.yt iframe, .yt button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; }
+.yt button { cursor: pointer; background: #0a1b33; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .95); color: var(--accent); box-shadow: 0 8px 24px rgba(10, 27, 51, .3); transition: transform .2s var(--ease-out); }
+.yt button:hover .yt-play { transform: translate(-50%, -50%) scale(1.08); }
+@media (max-width: 760px) {
+  .case { grid-template-columns: 1fr; }
+  .case-arrow { justify-self: center; transform: rotate(90deg); }
+}
+
 /* ================= FOUNDERS ================= */
 .founders { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin-top: 44px; }
 .founder { display: flex; gap: 20px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-soft); }
