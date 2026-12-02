@@ -3,13 +3,13 @@ const FOUNDERS = [
     name: "Salar",
     role: "Founder & CEO",
     bio: "Salar leads Clipmate and draws on his experience as a creator when working on edits.",
-    photo: "https://clipmate.landix.design/images/salar_built.jpg",
+    photo: "/team/salar.jpg",
   },
   {
     name: "Reza",
     role: "Client Experience Lead",
     bio: "Reza coordinates bookings and helps clients throughout their projects.",
-    photo: "https://clipmate.landix.design/images/reza.jpg",
+    photo: "/team/reza.jpg",
   },
 ];
 
@@ -24,8 +24,8 @@ export function Founders() {
           <span className="hl">For creators.</span>
         </h2>
         <p className="lead">
-          We made YouTube videos ourselves before Clipmate. We know the hours behind an edit. Every founding order
-          goes through one of us.
+          We made YouTube videos ourselves before Clipmate. We know the hours behind an edit. Every order goes
+          through one of us.
         </p>
       </div>
       <div className="wrap founders">

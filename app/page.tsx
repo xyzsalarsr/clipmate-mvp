@@ -1,37 +1,37 @@
 import { Nav, Footer } from "@/components/Nav";
-import { Meter } from "@/components/Meter";
 import { CalEmbed } from "@/components/CalEmbed";
 import { Founders } from "@/components/Founders";
 import { CaseStudy } from "@/components/CaseStudy";
-import { Testimonial } from "@/components/Testimonial";
-import { QUOTES } from "@/lib/testimonials";
+import { RecentWork } from "@/components/RecentWork";
+import { Testimonials } from "@/components/Testimonials";
 import { PlatformLogos } from "@/components/PlatformLogos";
 import {
-  BrandSwatches, CaptionDemo, DeliveryRing, EditorTimeline, HeroBackground,
-  MockBooking, MockCheckout, MockInbox, Phones, RefundStat, StatusList, Waveform,
+  BrandSwatches, CaptionDemo, DeliveryChecklist, DeliveryRing, EditorTimeline, HeroBackground,
+  LinkedInPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
 } from "@/components/Visuals";
-import { LOWEST_PRICE, PLANS } from "@/lib/config";
-import { getSpots } from "@/lib/spots";
-
-// Re-check the spot count at most once a minute.
-export const revalidate = 60;
+import {
+  CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, LOWEST_PRICE, PLANS,
+  REFUND_POLICY, SUBHEADLINE, isPlaceholderUrl,
+} from "@/lib/config";
 
 const FAQ: [string, string][] = [
-  ["Is this a subscription?", "No. You pay once per plan through Gumroad. No recurring charges, no hidden fees, nothing to cancel."],
-  ["Why are the prices this low, and why only 20 spots?", "We're a small team launching Clipmate. Founding prices apply to our first 20 orders, and every one of them gets founder-level attention. In return, we ask for honest feedback. When the spots are gone, prices go back to regular."],
-  ["Which plan should I pick?", "Starter if you want to test us with one clip. Growth if you want the best value: three different shots at going viral from one video. Pro if you also want the full episode edited and ready to publish, with a custom thumbnail."],
-  ["What if I don't like the result?", "Tell us within 7 days of delivery and we'll refund the full amount through Gumroad. No forms, no awkward calls."],
-  ["Do I need to pick the moments?", "No. Your editor watches the whole video and picks the moments most likely to stop the scroll. Got favorites? Add them in the notes."],
-  ["How fast will I get my videos?", "Starter and Growth: within 3 business days after we receive your video. Pro: within 5 business days. You'll get a download link by email."],
-  ["Who edits my video?", "A real, experienced human editor. Not an AI tool. We review every edit before it reaches you."],
-  ["What can I send?", "Podcasts, interviews, talking-head videos, webinars or livestreams. Up to 60 minutes of raw footage."],
-  ["Can I ask for changes?", "Yes. Starter and Growth include one round of revisions, Pro includes two. Just reply to the delivery email."],
+  ["Who is Clipmate for?", "Founders, SaaS companies and business or marketing podcasts, usually with 1k to 50k subscribers, who use their show to win customers. If your buyers are on LinkedIn, you're in the right place."],
+  ["Is this a subscription?", `Pilot is a one-time payment of $${PLANS[0].price}. Growth and Scale are monthly plans. ${CANCEL_POLICY}`],
+  ["How fast will I get my clips?", `${DELIVERY_CLIPS} ${DELIVERY_FULL_EPISODE} The clock starts when we have your episode.`],
+  ["Do I need to pick the moments?", "No. Your editor watches the whole episode and picks the moments your buyers care about: a clear opinion, a sharp story, a useful number. Got favorites? Add them in the notes."],
+  ["Who edits my video?", "A real, experienced human editor. Not an AI tool. We review every clip before it reaches you."],
+  ["What can I send?", "Podcast episodes, interviews, webinars and talking-head videos. A Google Drive, Dropbox or YouTube link is all we need."],
+  ["Can I ask for changes?", "Yes. Every short includes one revision round. Just reply to the delivery email."],
+  ["What if I'm not happy?", REFUND_POLICY],
 ];
 
-export default async function Home() {
-  const spots = await getSpots();
-  const soldOut = spots.left === 0;
+function PlanButton({ checkout, cta, popular }: { checkout: string; cta: string; popular?: boolean }) {
+  // Until a real checkout URL is set in lib/config.ts, send people to the booking call.
+  const href = isPlaceholderUrl(checkout) ? "#call" : checkout;
+  return <a href={href} className={`btn ${popular ? "btn-primary" : "btn-ghost"}`}>{cta}</a>;
+}
 
+export default function Home() {
   return (
     <>
       <Nav />
@@ -41,67 +41,79 @@ export default async function Home() {
         <HeroBackground />
         <div className="wrap hero-inner">
           <div className="pill">
-            <span className="pill-tag">From ${LOWEST_PRICE}</span>
-            <span className="live-dot" />
-            <span><b>{spots.left}</b> of {spots.total} founding spots left</span>
+            <span className="pill-tag">B2B</span>
+            <span>For founders and B2B podcasts</span>
           </div>
           <h1>
-            We turn your content
+            Turn your podcast into clips
             <br />
-            into <span className="hl">viral videos.</span>
+            that <span className="hl">bring in leads.</span>
           </h1>
-          <p className="lead">
-            Send us your podcast, interview or long video. A real editor finds the moments worth sharing and cuts
-            them into scroll-stopping shorts. Delivered in 3 business days, or your money back.
-          </p>
+          <p className="lead">{SUBHEADLINE}</p>
           <div className="hero-ctas">
             <a href="#offer" className="btn btn-primary btn-lg">See plans from ${LOWEST_PRICE}</a>
-            <a href="#call" className="btn btn-ghost btn-lg">Talk to a founder</a>
+            <a href="#call" className="btn btn-ghost btn-lg">Book a call</a>
           </div>
-          <Testimonial quote={QUOTES.hero} variant="inline" />
-
-          <div className="hero-cards">
-            <article className="glass hero-card">
-              <div className="visual"><Phones /></div>
-              <div className="body">
-                <h3>Viral shorts</h3>
-                <p>Your strongest moments, cut vertical, with a hook in the first second and captions that keep people watching.</p>
-              </div>
-            </article>
-            <article className="glass hero-card">
-              <div className="visual"><Waveform /></div>
-              <div className="body">
-                <h3>Full episode edit</h3>
-                <p>Every um, long pause and stumble gone. Clean audio, your intro, ready to publish.</p>
-              </div>
-            </article>
-            <article className="glass hero-card">
-              <div className="visual"><StatusList /></div>
-              <div className="body">
-                <h3>3-day delivery</h3>
-                <p>Order today, download in 3 business days. No chasing, no dashboards, no excuses.</p>
-              </div>
-            </article>
-          </div>
+          <p className="hero-note">{DELIVERY_CLIPS} {REFUND_POLICY}</p>
 
           <div className="platforms">
-            <p>Made for the platforms you already post on</p>
+            <p>Cut for the platforms your buyers use</p>
             <PlatformLogos />
           </div>
         </div>
       </header>
 
-      {/* ================= BENTO ================= */}
-      <section>
+      <RecentWork />
+
+      {/* ================= WHO IT'S FOR ================= */}
+      <section id="audience">
+        <div className="wrap center">
+          <p className="eyebrow">Who it&apos;s for</p>
+          <h2>
+            Built for podcasts that
+            <br />
+            <span className="hl">sell something.</span>
+          </h2>
+          <p className="lead">
+            You record good conversations. Your buyers scroll LinkedIn. We turn one into the other.
+          </p>
+        </div>
+        <div className="wrap hero-cards">
+          <article className="glass hero-card">
+            <div className="visual"><LinkedInPost /></div>
+            <div className="body">
+              <h3>Founders</h3>
+              <p>Show up on LinkedIn every week without recording more. Your best answers become posts your buyers stop for.</p>
+            </div>
+          </article>
+          <article className="glass hero-card">
+            <div className="visual"><Waveform /></div>
+            <div className="body">
+              <h3>B2B podcast hosts</h3>
+              <p>For shows with 1k to 50k subscribers. Each episode becomes a set of clips that bring new listeners and new leads.</p>
+            </div>
+          </article>
+          <article className="glass hero-card">
+            <div className="visual"><Phones /></div>
+            <div className="body">
+              <h3>SaaS marketing teams</h3>
+              <p>A steady flow of on-brand clips for LinkedIn, YouTube and X, without hiring an editor or chasing freelancers.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ================= JUDGMENT ================= */}
+      <section style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">
             <div>
               <h2>
-                Not an AI clipper.
+                AI finds the loud moments.
                 <br />
-                <span className="soft">A real editor with a</span> 3-day promise.
+                <span className="soft">We find the moments</span> that sell.
               </h2>
-              <p className="lead">AI tools guess. Freelancers ghost. We do neither.</p>
+              <p className="lead">Clipping tools cut on volume and laughter. A buyer cares about a clear point of view.</p>
             </div>
             <a href="#offer" className="btn btn-primary">See plans</a>
           </div>
@@ -109,36 +121,36 @@ export default async function Home() {
             <article className="bento-card span-2">
               <div className="visual"><EditorTimeline /></div>
               <div className="body">
-                <h3>A human editor on every video</h3>
-                <p>Someone who actually watches the whole thing and finds the moment your audience will share.</p>
+                <h3>An editor who knows your buyer</h3>
+                <p>We watch the full episode and pick the moments that answer a real question your customers have.</p>
               </div>
             </article>
             <article className="bento-card">
               <div className="visual"><DeliveryRing /></div>
               <div className="body">
-                <h3>Done in 3 business days</h3>
-                <p>A clear deadline we hold ourselves to. You&apos;ll never have to ask &ldquo;any update?&rdquo;</p>
+                <h3>First clips in 3 business days</h3>
+                <p>A clear deadline we hold ourselves to. You never have to ask for an update.</p>
               </div>
             </article>
             <article className="bento-card">
               <div className="visual"><CaptionDemo /></div>
               <div className="body">
                 <h3>Hooks and captions that hold</h3>
-                <p>A strong first second, word-perfect captions, and pacing built to keep people watching.</p>
+                <p>A strong first second and word-perfect captions, because most people watch on mute.</p>
               </div>
             </article>
             <article className="bento-card">
               <div className="visual"><BrandSwatches /></div>
               <div className="body">
                 <h3>Your brand, every frame</h3>
-                <p>Your colors, fonts and intro, applied consistently. Not a generic template.</p>
+                <p>Your colors, fonts and logo on every clip. Consistent from the first post to the fiftieth.</p>
               </div>
             </article>
             <article className="bento-card">
               <div className="visual"><RefundStat /></div>
               <div className="body">
-                <h3>Love it, or it&apos;s free</h3>
-                <p>Not proud to post it? Full refund within 7 days of delivery.</p>
+                <h3>No risk to try</h3>
+                <p>{REFUND_POLICY}</p>
               </div>
             </article>
           </div>
@@ -150,16 +162,13 @@ export default async function Home() {
       {/* ================= PLANS ================= */}
       <section id="offer" style={{ paddingTop: 0 }}>
         <div className="wrap center">
-          <p className="eyebrow">Founding prices · first {spots.total} orders only</p>
+          <p className="eyebrow">Plans</p>
           <h2>
-            Pick one. Pay once.
+            Start with one clip.
             <br />
-            <span className="hl">Go viral.</span>
+            <span className="hl">Scale when it works.</span>
           </h2>
-          <p className="lead">
-            Same editors, same quality on every plan. Founding prices end after {spots.total} orders.
-          </p>
-          <Meter taken={spots.taken} total={spots.total} />
+          <p className="lead">Same editors and quality on every plan. {CANCEL_POLICY}</p>
         </div>
         <div className="wrap offer-grid plans">
           {PLANS.map((plan) => (
@@ -169,46 +178,36 @@ export default async function Home() {
               <p>{plan.pitch}</p>
               <div className="price">
                 <span className="now">${plan.price}</span>
-                <span className="was">${plan.regular}</span>
-                <span className="save">one-time</span>
+                <span className="save">{plan.billing}</span>
               </div>
               <ul className="checks">
                 {plan.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
-              {soldOut ? (
-                <span className="btn btn-primary" aria-disabled="true" style={{ opacity: 0.5 }}>Founding spots sold out</span>
-              ) : (
-                <a href={plan.checkout} className={`btn ${plan.popular ? "btn-primary" : "btn-ghost"}`}>
-                  {plan.cta} · ${plan.price}
-                </a>
-              )}
+              <PlanButton checkout={plan.checkout} cta={plan.cta} popular={plan.popular} />
             </article>
           ))}
         </div>
         <p className="center form-note" style={{ marginTop: 20 }}>
-          Secure checkout by Gumroad. Card, Apple Pay or PayPal. After paying, you&apos;ll get a link to send us your video.
+          Secure checkout by Gumroad. After paying, you&apos;ll get a link to send us your episode. {REFUND_POLICY}
         </p>
-        <div className="wrap" style={{ maxWidth: 760, marginTop: 36 }}>
-          <Testimonial quote={QUOTES.plans} />
-        </div>
       </section>
 
       {/* ================= COMPARE ================= */}
       <section style={{ paddingTop: 0 }}>
         <div className="wrap center">
-          <p className="eyebrow">Your content. Our editing.</p>
+          <p className="eyebrow">Judgment, not volume</p>
           <h2>
-            Skip the AI slop <span className="soft">and the hiring process.</span>
+            Skip the AI clippers <span className="soft">and the hiring process.</span>
           </h2>
         </div>
         <div className="wrap compare">
           <div className="col">
             <h3>AI clippers</h3>
-            <ul><li>Generic, robotic edits</li><li>Random moments, missed context</li><li>You still fix everything</li><li>Looks like everyone else</li></ul>
+            <ul><li>Pick the loudest moment, not the useful one</li><li>Miss the point your buyer cares about</li><li>Generic captions and layouts</li><li>You still fix every clip</li></ul>
           </div>
           <div className="col us">
             <h3>Clipmate</h3>
-            <ul><li>A real editor who gets your content</li><li>Just send a link. That&apos;s it.</li><li>Made to go viral, on brand</li><li>In your inbox in 3 business days</li></ul>
+            <ul><li>An editor picks the moments that sell</li><li>Clips framed for LinkedIn first</li><li>Consistent, on-brand quality</li><li>First clips in 3 business days</li></ul>
           </div>
           <div className="col">
             <h3>Freelance editor</h3>
@@ -222,7 +221,7 @@ export default async function Home() {
         <div className="wrap center">
           <p className="eyebrow">How it works</p>
           <h2>
-            From raw recording to
+            From episode to
             <br />
             <span className="hl">ready-to-post</span> in 4 steps.
           </h2>
@@ -232,18 +231,18 @@ export default async function Home() {
           <div className="p-step" data-n="1">
             <div className="p-text">
               <span className="num">01</span>
-              <h3>Pick a plan, pay once</h3>
-              <p>Starter, Growth or Pro. Secure checkout on Gumroad, no subscription.</p>
-              <ul><li>Card, Apple Pay or PayPal</li><li>Instant receipt</li><li>Refund guarantee included</li></ul>
+              <h3>Pick a plan</h3>
+              <p>Try one clip with Pilot, or start a monthly plan. Secure checkout on Gumroad.</p>
+              <ul><li>Card, Apple Pay or PayPal</li><li>Instant receipt</li><li>{CANCEL_POLICY}</li></ul>
             </div>
-            <div className="p-visual"><MockCheckout /></div>
+            <div className="p-visual"><PlanList /></div>
           </div>
           <div className="p-step" data-n="2">
             <div className="p-text">
               <span className="num">02</span>
-              <h3>Send us your video</h3>
-              <p>Your receipt has a link. Open it and share your video in 2 minutes.</p>
-              <ul><li>Paste your video link</li><li>Tell us about your show</li><li>Add style notes (optional)</li></ul>
+              <h3>Send us your episode</h3>
+              <p>Your receipt has a link. Paste your episode link and tell us who your buyer is.</p>
+              <ul><li>Drive, Dropbox or YouTube link</li><li>Who you sell to</li><li>Style notes (optional)</li></ul>
             </div>
             <div className="p-visual"><MockBooking /></div>
           </div>
@@ -251,8 +250,8 @@ export default async function Home() {
             <div className="p-text">
               <span className="num">03</span>
               <h3>Your editor gets to work</h3>
-              <p>A real editor finds the moments, cuts the hooks, adds captions and brands every frame. We review every edit before it ships.</p>
-              <ul><li>Best moments selected</li><li>Hooks, captions and branding</li><li>Quality check by a founder</li></ul>
+              <p>A real editor picks the moments, cuts the hooks, adds captions and brands every frame. We review every clip before it ships.</p>
+              <ul><li>Moments picked for your buyer</li><li>Hooks, captions and branding</li><li>Quality check by a founder</li></ul>
             </div>
             <div className="p-visual"><EditorTimeline /></div>
           </div>
@@ -260,54 +259,53 @@ export default async function Home() {
             <div className="p-text">
               <span className="num">04</span>
               <h3>Delivered, ready to post</h3>
-              <p>A download link lands in your inbox. Post it, or ask for changes.</p>
-              <ul><li>Ready-to-post files</li><li>Revisions included</li><li>Love it, or get a refund</li></ul>
+              <p>{DELIVERY_CLIPS} {DELIVERY_FULL_EPISODE}</p>
+              <ul><li>Ready-to-post files</li><li>1 revision round per short</li><li>{REFUND_POLICY}</li></ul>
             </div>
-            <div className="p-visual"><MockInbox /></div>
+            <div className="p-visual"><DeliveryChecklist /></div>
           </div>
         </div>
       </section>
 
-      {/* ================= WHY 20 + GUARANTEE ================= */}
+      {/* ================= GUARANTEE ================= */}
       <section style={{ paddingTop: 0 }}>
         <div className="wrap duo">
           <div className="duo-card">
-            <h3>Why only {spots.total} spots?</h3>
-            <p>
-              Every founding order gets founder-level attention, and {spots.total} is how many we can do brilliantly
-              at these prices. When they&apos;re gone, prices go back to regular. <b>{spots.left} left right now.</b>
-            </p>
+            <h3>No contracts</h3>
+            <p>{CANCEL_POLICY} Start with the Pilot if you want to see our work on your own episode first.</p>
           </div>
           <div className="duo-card accent">
-            <h3>The love-it guarantee</h3>
-            <p>
-              If you&apos;re not proud to post it, tell us within 7 days of delivery and we&apos;ll refund every cent.
-              You take zero risk. We take all of it.
-            </p>
+            <h3>Our guarantee</h3>
+            <p>{REFUND_POLICY} Tell us by email and we refund through Gumroad. No forms, no awkward calls.</p>
           </div>
         </div>
       </section>
+
+      <Testimonials />
 
       {/* ================= BOOK A CALL ================= */}
       <section id="call">
         <div className="wrap center">
-          <p className="eyebrow">Let&apos;s talk content</p>
+          <p className="eyebrow">Let&apos;s talk</p>
           <h2>
-            A good partnership starts with
+            Not sure which plan fits?
             <br />
-            <span className="hl">a conversation.</span>
+            <span className="hl">Talk to a founder.</span>
           </h2>
-          <p className="lead">Not sure which plan fits? Grab 30 minutes with a founder. No pitch, just honest advice on your content.</p>
+          <p className="lead">30 minutes, no pitch. We&apos;ll look at your show and tell you which moments we&apos;d clip first.</p>
           <div className="glass call-card">
             <CalEmbed />
           </div>
+          <p className="form-note" style={{ marginTop: 14 }}>
+            Calendar not showing? <a href={CAL_URL} target="_blank" rel="noopener">Open the booking page</a>.
+          </p>
         </div>
       </section>
 
       {/* ================= FAQ ================= */}
       <section id="faq" style={{ paddingTop: 0 }}>
         <div className="wrap center">
-          <p className="eyebrow">You&apos;ve already got the good stuff</p>
+          <p className="eyebrow">FAQ</p>
           <h2>
             Have some <span className="hl">questions?</span>
           </h2>
@@ -332,14 +330,11 @@ export default async function Home() {
         </div>
         <div className="wrap" style={{ position: "relative" }}>
           <h2>
-            Your next viral video
+            Your best sales pitch
             <br />
             <span className="hl">is already recorded.</span>
           </h2>
-          <p className="lead">
-            {spots.left} founding spots left, from ${LOWEST_PRICE}. Claim yours before they&apos;re gone.
-          </p>
-          <Testimonial quote={QUOTES.final} variant="inline" />
+          <p className="lead">Send us one episode. Start with a single clip for ${LOWEST_PRICE}.</p>
           <div className="hero-ctas">
             <a href="#offer" className="btn btn-primary btn-lg">See plans</a>
             <a href="#call" className="btn btn-ghost btn-lg">Book a call</a>

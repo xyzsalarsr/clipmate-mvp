@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Testimonial } from "@/components/Testimonial";
-import { CLIENT_RESULTS, QUOTES } from "@/lib/testimonials";
 
 type Video = { id: string; title: string; vertical?: boolean };
 
 const ORIGINAL: Video = { id: "XF5qf8wLTik", title: "The original long-form video" };
 const SHORT: Video = { id: "p2PP3XvX4gA", title: "The short: 1M+ views", vertical: true };
+
+const RESULTS = [
+  { value: "1M+", label: "views on one short" },
+  { value: "0 to 2.4K", label: "subscribers in under 4 months" },
+];
 
 /** YouTube thumbnail that only loads the real player when tapped (keeps the page light). */
 function LiteYouTube({ video }: { video: Video }) {
@@ -38,15 +41,15 @@ export function CaseStudy() {
   return (
     <section id="results" style={{ paddingTop: 0 }}>
       <div className="wrap center">
-        <p className="eyebrow">Case study · one recording, one big moment</p>
+        <p className="eyebrow">Case study</p>
         <h2>
-          From a long video to a
+          One long video.
           <br />
-          <span className="hl">million-view short.</span>
+          <span className="hl">One moment that worked.</span>
         </h2>
         <p className="lead">
-          For Motive, we took one moment from a long-form video and turned it into a YouTube Short. It passed one
-          million views, and their channel went from zero to 2.4K subscribers in under four months.
+          For Motive, a YouTube creator, we picked one moment from a long-form video and cut it into a Short. It passed
+          one million views, and the channel went from zero to 2.4K subscribers in under four months.
         </p>
       </div>
 
@@ -72,20 +75,17 @@ export function CaseStudy() {
         </article>
       </div>
 
-      <div className="wrap case-proof">
-        <div className="case-results">
-          {CLIENT_RESULTS.map((r) => (
-            <div key={r.label} className="case-result">
-              <b>{r.value}</b>
-              <span>{r.label}</span>
-            </div>
-          ))}
-        </div>
-        <Testimonial quote={QUOTES.caseStudy} />
+      <div className="wrap case-results-row">
+        {RESULTS.map((r) => (
+          <div key={r.label} className="case-result">
+            <b>{r.value}</b>
+            <span>{r.label}</span>
+          </div>
+        ))}
       </div>
 
       <div className="wrap center" style={{ marginTop: 32 }}>
-        <a href="#offer" className="btn btn-primary btn-lg">Get clips like this</a>
+        <a href="#offer" className="btn btn-primary btn-lg">See plans</a>
       </div>
     </section>
   );

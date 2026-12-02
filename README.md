@@ -1,30 +1,27 @@
-# Clipmate MVP — پیشنهاد ۹۹ دلاری برای ۲۰ مشتری اول (Next.js)
+# Clipmate (clipmate.studio)
 
-لندینگ ← فرم بوکینگ ← پرداخت در Gumroad ← صفحه تشکر. بدون پنل و بدون دیتابیس.
+Landing page for Clipmate, a human-led short-form video editing service for founders, SaaS companies and B2B podcasts. Next.js (App Router), no database.
 
-## ساختار
-| مسیر | کاربرد |
+Flow: landing page → Gumroad checkout → customer opens `/start` from the receipt → submission is posted to Telegram.
+
+## Where to change things
+
+| What | File |
 |---|---|
-| `app/page.tsx` | لندینگ؛ دکمه‌های خرید مستقیم به Gumroad می‌روند |
-| `app/start/` | صفحه بعد از خرید (`/start`): مشتری اسم، ایمیل و لینک ویدیو را وارد می‌کند |
-| `app/api/booking/route.ts` | اطلاعات فرم `/start` را سمت سرور به Formspree/وبهوک می‌فرستد |
-| `components/IntakeForm.tsx` | فرم صفحه `/start` |
-| `components/Founders.tsx` | بخش فاندرها (سالار و رضا) |
-| `lib/spots.ts` | شمارنده ۲۰ جای خالی (خودکار از Gumroad یا دستی) |
-| `lib/config.ts` | قیمت، تعداد جای خالی، نام پکیج‌ها |
-| `app/globals.css` | استایل (رنگ‌ها و فونت Geist مثل سایت اصلی) |
+| Prices, checkout URLs, contact email, headline, policy wording | `lib/config.ts` |
+| Recent work (video samples) | `data/samples.ts` (section is hidden while empty) |
+| Testimonials | `data/testimonials.ts` (section is hidden while empty) |
+| Landing page sections and FAQ | `app/page.tsx` |
+| Privacy policy / Terms | `app/privacy/page.tsx`, `app/terms/page.tsx` |
+| Team photos | `public/team/` |
+| Post-purchase form | `app/start/`, `components/IntakeForm.tsx` |
+| Telegram delivery | `lib/telegram.ts`, `app/api/booking/route.ts` |
+| Styles | `app/globals.css` |
 
-## سئو و اشتراک‌گذاری
-- `app/robots.ts` ← `/robots.txt` (صفحه `/start` و API ایندکس نمی‌شوند)
-- `app/sitemap.ts` ← `/sitemap.xml`
-- `app/opengraph-image.tsx` ← تصویر پیش‌نمایش لینک (۱۲۰۰×۶۳۰) برای تلگرام، X، لینکدین و واتساپ
-- متادیتا و Open Graph در `app/layout.tsx`؛ متن‌ها در `lib/config.ts`
-- **مهم:** `NEXT_PUBLIC_SITE_URL` را روی دامنه واقعی‌ات بگذار تا لینک‌های sitemap و OG درست باشند.
+Policy strings (`REFUND_POLICY`, `DELIVERY_CLIPS`, `DELIVERY_FULL_EPISODE`, `CANCEL_POLICY`) are defined once in `lib/config.ts` and reused everywhere, so the wording stays identical across the hero, plans, FAQ, footer and legal pages.
 
-## Book a call
-تقویم Cal.com (`cal.com/clipmate/30min`، همان لینک سایت اصلی) در بخش `#call` صفحه اصلی است. آدرس قدیمی `/schedule-call` به همین بخش ریدایرکت می‌شود. برای تغییر، `CAL_LINK` را در `lib/config.ts` عوض کن.
+## Run locally
 
-## اجرا
 ```powershell
 npm install
 ```
@@ -34,45 +31,35 @@ Copy-Item .env.example .env.local
 ```powershell
 npm run dev
 ```
-سپس `http://localhost:3000` را باز کن.
 
-## تنظیمات (`.env.local`)
+Open `http://localhost:3000`.
 
-### ۱. Gumroad (انجام شده)
-سه محصول ساخته و منتشر شده‌اند (دلار، حداکثر ۲۰ فروش، بازپرداخت ۱۴ روزه، دکمه «Send us your video» به `https://clipmate.studio/start` در Content و رسید):
+## Checkout (Gumroad)
 
-| پلن | قیمت | Checkout |
-|---|---|---|
-| Starter | $49 | `gumroad.com/checkout?product=jcffdx&quantity=1` |
-| Growth | $99 | `gumroad.com/checkout?product=sjeteg&quantity=1` |
-| Pro | $249 | `gumroad.com/checkout?product=wxthb&quantity=1` |
+Set the three checkout URLs in `lib/config.ts` (`CHECKOUT_URLS`) or via `NEXT_PUBLIC_CHECKOUT_*` env vars. While a URL still starts with `TODO`, its plan button sends people to the booking call instead of a broken link. Growth and Scale need Gumroad membership (monthly) products.
 
-پلن‌ها و قیمت‌ها در `lib/config.ts` (`PLANS`) هستند. دکمه‌های سایت مستقیم به صفحه Checkout می‌روند.
+Each Gumroad product's content and receipt should link to `https://clipmate.studio/start`.
 
-### Telegram (ارسال فرم‌ها به گروه)
-1. `TELEGRAM_BOT_TOKEN` را (از BotFather) در `.env.local` و Vercel بگذار. هیچ‌وقت کامیتش نکن.
-2. بات را به سوپرگروه اضافه کن و اجازه ارسال پیام بده.
-3. پیش‌فرض‌ها برای `https://t.me/c/4351657870/34` تنظیم شده‌اند (`TELEGRAM_CHAT_ID=-1004351657870`، `TELEGRAM_THREAD_ID=34`). اگر گروه Topics ندارد، خودش به چت اصلی می‌فرستد.
+## Recent work
 
-صفحه `/start` برای همه باز است (در گوگل ایندکس نمی‌شود). هر فرم با ایمیلی که مشتری در Gumroad استفاده کرده می‌آید؛ قبل از شروع کار، در Gumroad چک کن که آن ایمیل پرداخت داشته باشد. آدرس قدیمی `/thank-you` به `/start` ریدایرکت می‌شود.
+Put videos and posters in `public/work/` and list them in `data/samples.ts`. Videos use `preload="none"` and a poster, are muted, and play on hover or tap. Add `rawVideoUrl` to enable the Before/After toggle.
 
-### ۲. شمارنده خودکار جای خالی (پیشنهادی)
-`GUMROAD_ACCESS_TOKEN` و `GUMROAD_PRODUCT_IDS` (شناسه API هر ۳ محصول، با کاما) را بگذار. سایت هر ۶۰ ثانیه مجموع فروش‌ها را از Gumroad می‌خواند و وقتی به ۲۰ برسد، دکمه‌های خرید «Sold out» می‌شوند.
-اگر خالی باشند، عدد `SPOTS_TAKEN` استفاده می‌شود و باید دستی آپدیتش کنی.
+## Telegram
 
-### ۳. مقصد دوم (اختیاری)
-`BOOKING_WEBHOOK_URL` (مثلاً Formspree) هم اگر بگذاری، فرم‌ها آنجا هم می‌روند.
+1. Put `TELEGRAM_BOT_TOKEN` (from @BotFather) in `.env.local` and in Vercel. Never commit it.
+2. Add the bot to the supergroup with permission to post.
+3. Defaults point to `https://t.me/c/4351657870/34` (chat `-1004351657870`, topic `34`).
+
+`/start` is open to anyone and not indexed. Before starting work, check in Gumroad that the submitted email has paid.
+
+## SEO
+
+`app/robots.ts`, `app/sitemap.ts`, `app/opengraph-image.tsx`, and metadata in `app/layout.tsx`. The headline in `lib/config.ts` is used for `<title>`, `og:title` and `twitter:title`.
 
 ## Product Hunt
-عکس‌های گالری، لوگو و متن لیستینگ در `producthunt/` هستند. برای ساخت دوباره عکس‌ها از روی سایت: `npm run dev` و بعد `node scripts/producthunt.mjs`.
 
-## انتشار روی Vercel
-1. پروژه را در GitHub بگذار و در [vercel.com](https://vercel.com) ایمپورت کن.
-2. همان متغیرهای `.env.local` را در Settings → Environment Variables وارد کن.
-3. Deploy.
+Gallery images, logo and listing copy are in `producthunt/`. To regenerate the images from the running site: `npm run dev`, then `node scripts/producthunt.mjs`.
 
-## قبل از لانچ چک کن
-- [ ] `TELEGRAM_BOT_TOKEN` در Vercel تنظیم شده و بات در گروه است
-- [ ] `NEXT_PUBLIC_CONTACT_EMAIL` ایمیل واقعی است
-- [ ] قیمت‌های خط‌خورده ($79، $249، $599 در `lib/config.ts`) درست‌اند
-- [ ] شرط بازپرداخت ۷ روزه در FAQ با سیاستت یکی است
+## Deploy (Vercel)
+
+Import the repo, add the env vars from `.env.example`, deploy.

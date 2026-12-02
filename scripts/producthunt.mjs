@@ -92,7 +92,7 @@ await site.waitForTimeout(400);
 const heroShot = b64(await site.screenshot({ clip: { x: 0, y: 0, width: 1440, height: 900 } }));
 await hideNav(true);
 const heroCards = await shot(".hero-cards");
-const bento = await shot("header.hero + section .wrap");
+const bento = await shot("#audience + section .wrap");
 const plans = await shot("#offer .plans");
 const processShot = await shot("#process .process");
 const founders = await shot("#founders .founders");
@@ -103,17 +103,17 @@ const slides = {
   "01-cover": page(`
     <div style="position:absolute;top:64px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center">
       <div class="brand"><img src="${logo}"><span>clipmate<span class="dot">.</span></span></div>
-      <h1 style="font-size:78px;margin-top:34px">We make viral videos<br>from <span class="hl">your content.</span></h1>
-      <p class="muted" style="font-size:24px;margin-top:22px">Send us your podcast or long video. A real editor turns it into scroll-stopping shorts.</p>
+      <h1 style="font-size:72px;margin-top:34px">Turn your podcast into clips<br>that <span class="hl">bring in leads.</span></h1>
+      <p class="muted" style="font-size:24px;margin-top:22px">A real editor picks the moments your buyers care about. Shorts for LinkedIn, YouTube and X.</p>
       <div style="display:flex;gap:12px;margin-top:30px">
-        ${[["Starter", 49], ["Growth", 99], ["Pro", 499]].map(([n, p], i) =>
-          `<div style="padding:12px 22px;border-radius:999px;font-size:19px;font-weight:500;${i === 1 ? "background:#2e7cf6;color:#fff" : "background:rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(31,95,214,.12)"}">${n} <b style="font-weight:600">$${p}</b></div>`).join("")}
+        ${[["Pilot", "$49"], ["Growth", "$390/mo"], ["Scale", "$790/mo"]].map(([n, p], i) =>
+          `<div style="padding:12px 22px;border-radius:999px;font-size:19px;font-weight:500;${i === 2 ? "background:#2e7cf6;color:#fff" : "background:rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(31,95,214,.12)"}">${n} <b style="font-weight:600">${p}</b></div>`).join("")}
       </div>
     </div>
     <img src="data:image/png;base64,${heroCards}" style="position:absolute;left:50%;transform:translateX(-50%);top:520px;width:1100px;border-radius:22px">`),
-  "02-hero": framed("Clipmate", 'Long video in. <span class="hl">Viral shorts out.</span>', heroShot),
-  "03-plans": framed("Founding prices", 'Pick one. Pay once. <span class="hl">Go viral.</span>', plans, 200),
-  "04-editor": framed("Not an AI clipper", 'A real editor with a <span class="hl">3-day promise.</span>', bento),
+  "02-hero": framed("Clipmate", 'One episode in. <span class="hl">Clips that sell out.</span>', heroShot),
+  "03-plans": framed("Plans", 'Start with one clip. <span class="hl">Scale when it works.</span>', plans, 200),
+  "04-editor": framed("Judgment, not volume", 'We find the moments <span class="hl">that sell.</span>', bento),
   "05-process": framed("How it works", 'Ready to post in <span class="hl">4 simple steps.</span>', processShot),
   "06-founders": framed("Made by creators", 'Made by creators. <span class="hl">For creators.</span>', founders, 300),
 };

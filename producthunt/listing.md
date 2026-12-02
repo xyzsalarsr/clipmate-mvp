@@ -3,16 +3,16 @@
 **Name:** Clipmate
 
 **Tagline (max 60 chars):**
-We make viral videos from your content
+Turn your podcast into clips that bring in leads
 
 **Link:** https://clipmate.studio
 
-**Topics:** Video, Marketing, Social Media, Content Creators (or Creator Tools)
+**Topics:** Marketing, Video, B2B, Podcasting
 
-**Pricing:** Paid (from $49 to $499)
+**Pricing:** Paid (Pilot $49 one-time, monthly plans available)
 
 **Description (max 260 chars):**
-Send us your podcast or long video. A real human editor finds the moments worth sharing and turns them into scroll-stopping shorts for TikTok, Reels and YouTube Shorts. No AI slop, no hiring. Delivered in 3 business days, or your money back.
+Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for LinkedIn, YouTube and X. First clips in 3 business days. Not happy? Full refund within 7 days of delivery.
 
 **Thumbnail:** producthunt/thumbnail-240.png (logo)
 
@@ -30,22 +30,17 @@ Send us your podcast or long video. A real human editor finds the moments worth 
 
 ## Maker's first comment
 
-Hey Product Hunt! 👋 Salar and Reza here.
+Hi Product Hunt, Salar and Reza here.
 
-We made YouTube videos ourselves before Clipmate, and the editing always ate the week. AI clippers didn't fix it: they grab random moments, miss the point and still leave you fixing captions. Hiring a freelancer meant screening strangers and re-explaining our style every time.
+A lot of founders and B2B teams record great podcast episodes, then post one link and move on. The best answers, the ones that would make a buyer stop and think, never get seen.
 
-So we built the thing we wanted: **you send a video, a real editor sends back clips made to go viral.**
+AI clipping tools didn't fix that for us. They cut on volume and laughter, not on the point a customer cares about. Hiring a freelancer meant re-explaining the brand every week.
 
-How it works:
-1. Pick a plan and pay once (no subscription)
-2. Paste your video link
-3. Get ready-to-post shorts in 3 business days
+So Clipmate works like this:
+1. Send us your episode
+2. A real editor picks the moments that sell and cuts them for LinkedIn, YouTube and X
+3. First clips in 3 business days
 
-🚀 **Founding prices for our first 20 orders:**
-- Starter: 1 viral short for $49
-- Growth: 3 viral shorts for $99
-- Pro: full episode edit + 5 shorts + custom thumbnail for $499
+You can try it with a single clip for $49. If you like it, the monthly plans keep the clips coming. Not happy? Full refund within 7 days of delivery.
 
-Every order goes through one of us, and if you're not proud to post it, we refund you in full.
-
-We'd love your feedback: what kind of content would you send us first?
+We'd love your feedback: which episode would you send us first?

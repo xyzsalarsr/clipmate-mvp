@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { LOWEST_PRICE, PLANS, TOTAL_SPOTS } from "@/lib/config";
+import { HEADLINE, PLANS } from "@/lib/config";
 
-export const alt = "Clipmate: we make viral videos from your content. Founding prices from $49.";
+export const alt = HEADLINE;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -43,26 +43,24 @@ export default async function OgImage() {
             </div>
 
             <div style={{ display: "flex", marginTop: 40, alignSelf: "flex-start", alignItems: "center", gap: 10, background: "rgba(255,255,255,.85)", borderRadius: 999, padding: "8px 18px 8px 8px", boxShadow: "0 6px 20px rgba(31,95,214,.12)" }}>
-              <div style={{ display: "flex", background: BLUE, color: "#fff", borderRadius: 999, padding: "4px 12px", fontSize: 20, fontWeight: 600 }}>From ${LOWEST_PRICE}</div>
-              <div style={{ display: "flex", fontSize: 22, color: INK }}>Founding prices for the first {TOTAL_SPOTS} orders</div>
+              <div style={{ display: "flex", background: BLUE, color: "#fff", borderRadius: 999, padding: "4px 12px", fontSize: 20, fontWeight: 600 }}>B2B</div>
+              <div style={{ display: "flex", fontSize: 22, color: INK }}>For founders and B2B podcasts</div>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontSize: 70, fontWeight: 600, color: INK, letterSpacing: -3, lineHeight: 1.02 }}>
-              <span style={{ whiteSpace: "nowrap" }}>We turn your content</span>
-              <div style={{ display: "flex", gap: 18 }}>
-                <span>into</span>
-                <span style={{ color: BLUE }}>viral videos.</span>
-              </div>
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontSize: 62, fontWeight: 600, color: INK, letterSpacing: -2.5, lineHeight: 1.02 }}>
+              <span style={{ whiteSpace: "nowrap" }}>Turn your podcast</span>
+              <span style={{ whiteSpace: "nowrap" }}>into clips that</span>
+              <span style={{ color: BLUE, whiteSpace: "nowrap" }}>bring in leads.</span>
             </div>
 
             <div style={{ display: "flex", marginTop: 26, fontSize: 26, color: MUTED }}>
-              Real human editors. Ready to post in 3 days.
+              Real editors. Shorts for LinkedIn, YouTube and X.
             </div>
           </div>
 
           {/* right: glass card */}
           <div style={{ display: "flex", flexDirection: "column", width: 360, padding: 30, borderRadius: 28, background: "rgba(255,255,255,.82)", border: "2px solid #ffffff", boxShadow: "0 24px 60px rgba(31,95,214,.18)" }}>
-            <div style={{ display: "flex", fontSize: 18, color: MUTED }}>Founding prices</div>
+            <div style={{ display: "flex", fontSize: 18, color: MUTED }}>Plans</div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 10 }}>
               {PLANS.map((p) => (
                 <div key={p.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "12px 0", borderBottom: "1px solid #e3ebf7" }}>
@@ -70,7 +68,7 @@ export default async function OgImage() {
                     <span style={{ fontSize: 24, fontWeight: 600, color: p.popular ? BLUE : INK }}>{p.name}</span>
                     <span style={{ fontSize: 15, color: MUTED }}>{p.features[0]}</span>
                   </div>
-                  <span style={{ fontSize: 30, fontWeight: 600, color: INK, letterSpacing: -1 }}>${p.price}</span>
+                  <span style={{ fontSize: 30, fontWeight: 600, color: INK, letterSpacing: -1 }}>${p.price}{p.billing === "per month" ? "/mo" : ""}</span>
                 </div>
               ))}
             </div>

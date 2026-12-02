@@ -10,7 +10,7 @@ type CalFn = ((...args: unknown[]) => void) & {
 };
 
 /** Official Cal.com embed loader (queues calls until embed.js loads). */
-function getCal(): CalFn {
+function getCal(onError: () => void): CalFn {
   const w = window as unknown as { Cal?: CalFn };
   if (w.Cal) return w.Cal;
   const p = (a: CalFn, ar: unknown) => { (a.q = a.q || []).push(ar); };
@@ -21,6 +21,7 @@ function getCal(): CalFn {
       const s = document.createElement("script");
       s.src = "https://app.cal.com/embed/embed.js";
       s.async = true;
+      s.onerror = onError;
       document.head.appendChild(s);
       cal.loaded = true;
     }
@@ -42,21 +43,24 @@ function getCal(): CalFn {
 }
 
 /**
- * Inline Cal.com booking calendar (same event as clipmate.landix.design/schedule-call).
- * The heavy Cal.com script only loads when the section is about to scroll into view.
+ * Inline Cal.com booking calendar (cal.com/clipmate/30min).
+ * Loads only when the section is about to scroll into view. If the embed
+ * does not appear (blocked script, ad blocker, network), a plain booking
+ * button is shown instead.
  */
 export function CalEmbed() {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "failed">("idle");
 
+  // Start loading when the section gets close to the screen.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!("IntersectionObserver" in window)) return setVisible(true);
+    if (!("IntersectionObserver" in window)) return setState("loading");
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
+          setState((s) => (s === "idle" ? "loading" : s));
           io.disconnect();
         }
       },
@@ -67,31 +71,55 @@ export function CalEmbed() {
   }, []);
 
   useEffect(() => {
-    if (!visible) return;
-    const el = document.getElementById("cal-inline");
-    if (!el || el.querySelector("iframe, cal-inline")) return;
-    const Cal = getCal();
-    Cal("init", { origin: "https://app.cal.com" });
-    Cal("inline", {
-      elementOrSelector: "#cal-inline",
-      calLink: CAL_LINK,
-      config: { layout: "month_view", theme: "light" },
+    if (state !== "loading") return;
+    const host = document.getElementById("cal-inline");
+    if (!host) return;
+
+    const fail = () => setState((s) => (s === "ready" ? s : "failed"));
+    const Cal = getCal(fail);
+    if (!host.querySelector("iframe, cal-inline")) {
+      Cal("init", { origin: "https://app.cal.com" });
+      Cal("inline", { elementOrSelector: "#cal-inline", calLink: CAL_LINK, config: { layout: "month_view", theme: "light" } });
+      Cal("ui", {
+        theme: "light",
+        hideEventTypeDetails: false,
+        layout: "month_view",
+        cssVarsPerTheme: { light: { "cal-brand": "#2e7cf6" } },
+      });
+    }
+
+    // Mark ready as soon as the iframe shows up; fall back if it never does.
+    const mo = new MutationObserver(() => {
+      if (host.querySelector("iframe")) setState("ready");
     });
-    Cal("ui", {
-      theme: "light",
-      hideEventTypeDetails: false,
-      layout: "month_view",
-      cssVarsPerTheme: { light: { "cal-brand": "#2e7cf6" } },
-    });
-  }, [visible]);
+    mo.observe(host, { childList: true, subtree: true });
+    if (host.querySelector("iframe")) setState("ready");
+    const timer = window.setTimeout(() => {
+      if (!host.querySelector("iframe")) fail();
+    }, 12000);
+    return () => {
+      mo.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [state]);
 
   return (
-    <div ref={ref} className="cal-wrap">
-      <div id="cal-inline" />
-      {!visible && (
-        <a href={CAL_URL} target="_blank" rel="noopener" className="cal-placeholder">
-          Loading the calendar… <span>or open it on Cal.com</span>
-        </a>
+    <div ref={ref} className="cal-wrap" data-state={state}>
+      <div id="cal-inline" hidden={state === "failed"} />
+      {state !== "ready" && (
+        <div className="cal-placeholder">
+          {state === "failed" ? (
+            <>
+              <p>The calendar could not load here.</p>
+              <a href={CAL_URL} target="_blank" rel="noopener" className="btn btn-primary">Book a 30-minute call</a>
+            </>
+          ) : (
+            <>
+              <p>Loading the calendar…</p>
+              <a href={CAL_URL} target="_blank" rel="noopener">Or open the booking page</a>
+            </>
+          )}
+        </div>
       )}
     </div>
   );

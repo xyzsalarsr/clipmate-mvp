@@ -40,7 +40,7 @@ export function IntakeForm({ contactEmail }: { contactEmail: string }) {
       <div className="card" style={{ textAlign: "center" }}>
         <h3 style={{ fontSize: 24 }}>Got it. Your editor is on it.</h3>
         <p style={{ color: "var(--muted)", margin: "10px 0 0" }}>
-          We&apos;ll match this with your Gumroad order and email you within 3 business days. Questions? Write to{" "}
+          We&apos;ll match this with your Gumroad order. First clips in 3 business days. Questions? Write to{" "}
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
         </p>
       </div>
@@ -69,11 +69,10 @@ export function IntakeForm({ contactEmail }: { contactEmail: string }) {
           <div className="field">
             <label htmlFor="platform">Main platform</label>
             <select id="platform" name="platform">
-              <option>YouTube</option>
-              <option>Spotify / Apple Podcasts</option>
-              <option>Instagram</option>
-              <option>TikTok</option>
               <option>LinkedIn</option>
+              <option>YouTube</option>
+              <option>X</option>
+              <option>Spotify / Apple Podcasts</option>
               <option>Other</option>
             </select>
           </div>
@@ -81,15 +80,15 @@ export function IntakeForm({ contactEmail }: { contactEmail: string }) {
       </fieldset>
 
       <fieldset className="fstep">
-        <legend><span>2</span>Your video</legend>
+        <legend><span>2</span>Your episode</legend>
         <div className="field">
-          <label htmlFor="video">Link to your raw video</label>
+          <label htmlFor="video">Link to your episode</label>
           <input id="video" name="video" type="url" required placeholder="Google Drive, Dropbox, WeTransfer or YouTube link" />
           <span className="hint">Make sure the link is set to &ldquo;anyone with the link can view&rdquo;.</span>
         </div>
         <div className="field">
           <label htmlFor="notes">Anything we should know? <em>(optional)</em></label>
-          <textarea id="notes" name="notes" placeholder="Brand colors, moments you love, style references, deadline…" />
+          <textarea id="notes" name="notes" placeholder="Who you sell to, moments you love, brand colors, deadline…" />
         </div>
       </fieldset>
 

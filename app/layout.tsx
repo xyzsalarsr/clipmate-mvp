@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
-    "podcast editing", "short-form video editing", "video clipping service", "YouTube Shorts editor",
-    "TikTok clips", "Instagram Reels editing", "podcast clips", "human video editor",
+    "B2B podcast clips", "podcast editing", "LinkedIn video clips", "podcast to LinkedIn",
+    "SaaS podcast marketing", "short-form video editing", "YouTube Shorts editor", "human video editor",
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
