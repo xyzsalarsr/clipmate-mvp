@@ -12,7 +12,6 @@ const RANGE = "Nov 30, 2025 to Dec 2, 2026";
 const RESULTS = [
   { value: "2.4M", label: "views on one Short" },
   { value: "+1.7K", label: "subscribers from one Short" },
-  { value: "13 months", label: RANGE },
 ];
 
 /** YouTube thumbnail that only loads the real player when tapped (keeps the page light). */
@@ -88,7 +87,6 @@ export function CaseStudy() {
           loading="lazy"
           decoding="async"
         />
-        <figcaption>YouTube Studio for the Short, {RANGE}.</figcaption>
       </figure>
 
       <div className="wrap case-results-row">
