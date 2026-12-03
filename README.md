@@ -45,7 +45,7 @@ Checkout links live in `config/checkout.ts` and come from env vars:
 | `NEXT_PUBLIC_GUMROAD_GROWTH_URL` | Growth, Gumroad membership $390/month |
 | `NEXT_PUBLIC_GUMROAD_SCALE_URL` | Scale, Gumroad membership $790/month |
 
-Use each product's page URL, e.g. `https://salarrismantab.gumroad.com/l/<permalink>` (add `?wanted=true` to skip to payment). The landing page loads `gumroad.js` once, and plan buttons have the `gumroad-button` class, so checkout opens as an overlay. If the script is blocked, the button is a normal link to Gumroad in the same tab. While a URL is missing, the button goes to the booking call instead.
+Use each product's page URL, e.g. `https://salarrismantab.gumroad.com/l/<permalink>` (add `?wanted=true` to skip to payment). The landing page loads `gumroad.js` once, and plan buttons have the `gumroad-button` class, so checkout opens as an overlay. If the script is blocked, the button is a normal link to Gumroad in the same tab. Defaults point to the live products (`/l/clipmate-pilot`, `/l/clipmate-growth-monthly`, `/l/clipmate-scale-monthly`); env vars override them.
 
 Each Gumroad product's content and receipt should link to `https://clipmate.studio/start`.
 
