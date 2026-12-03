@@ -1,6 +1,17 @@
 import Script from "next/script";
 import { GUMROAD_SCRIPT_URL, isPlaceholderUrl } from "@/config/checkout";
 
+/** Adds ?wanted=true so Gumroad skips the product page and opens the payment step. */
+function toPaymentStep(url: string) {
+  try {
+    const u = new URL(url);
+    u.searchParams.set("wanted", "true");
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 /**
  * Plan checkout button. With gumroad.js loaded, the "gumroad-button" class makes
  * Gumroad open checkout as an overlay on this page. If the script is blocked or
@@ -11,7 +22,7 @@ export function PlanButton({ checkout, cta, popular }: { checkout: string; cta: 
   const style = `btn ${popular ? "btn-primary" : "btn-ghost"}`;
   if (isPlaceholderUrl(checkout)) return <a href="#call" className={style}>{cta}</a>;
   return (
-    <a href={checkout} className={`${style} gumroad-button`} data-gumroad-single-product="true">
+    <a href={toPaymentStep(checkout)} className={`${style} gumroad-button`} data-gumroad-single-product="true">
       {cta}
     </a>
   );
