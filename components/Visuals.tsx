@@ -143,7 +143,7 @@ export function DeliveryChecklist() {
     <div className="mock">
       <div className="row"><span>Vertical shorts (9:16)</span><span className="lbl">Included</span></div>
       <div className="row"><span>Captions and your branding</span><span className="lbl">Included</span></div>
-      <div className="row"><span>Ready for LinkedIn, YouTube and X</span><span className="lbl">Included</span></div>
+      <div className="row"><span>Ready for LinkedIn, YouTube and Instagram</span><span className="lbl">Included</span></div>
     </div>
   );
 }

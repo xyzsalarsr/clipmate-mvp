@@ -15,7 +15,7 @@ export const CONTACT_EMAIL = "hello@clipmate.studio";
 // ---------- Copy used in several places ----------
 export const HEADLINE = "Turn your podcast into clips that bring in leads.";
 export const SUBHEADLINE =
-  "Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for LinkedIn, YouTube and X.";
+  "Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for LinkedIn, YouTube and Instagram.";
 export const SITE_TITLE = HEADLINE; // <title>, og:title and twitter:title
 export const SITE_DESCRIPTION = SUBHEADLINE;
 
@@ -93,7 +93,7 @@ export const PLANS: Plan[] = [
     features: [
       "16 shorts per month",
       FULL_EPISODE_EDIT,
-      "We post for you on LinkedIn, YouTube Shorts and X",
+      "We post for you on LinkedIn, YouTube Shorts and Instagram",
       "Monthly performance report",
       "1 revision round per short",
       "Cancel anytime",

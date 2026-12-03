@@ -22,7 +22,7 @@ export default function Terms() {
       <p>
         You send us a podcast episode or long video. A human editor picks moments from it and cuts them into short
         vertical clips, with captions and your branding. Some plans also include a full episode edit, posting to
-        LinkedIn, YouTube Shorts and X, and a monthly report. What is included depends on the plan you buy.
+        LinkedIn, YouTube Shorts and Instagram, and a monthly report. What is included depends on the plan you buy.
       </p>
 
       <h2>Delivery</h2>

@@ -93,7 +93,7 @@ export default function Home() {
             <div className="visual"><Phones /></div>
             <div className="body">
               <h3>SaaS marketing teams</h3>
-              <p>A steady flow of on-brand clips for LinkedIn, YouTube and X, without hiring an editor or chasing freelancers.</p>
+              <p>A steady flow of on-brand clips for LinkedIn, YouTube and Instagram, without hiring an editor or chasing freelancers.</p>
             </div>
           </article>
         </div>

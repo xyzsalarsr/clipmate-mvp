@@ -54,7 +54,7 @@ export default async function OgImage() {
             </div>
 
             <div style={{ display: "flex", marginTop: 26, fontSize: 26, color: MUTED }}>
-              Real editors. Shorts for LinkedIn, YouTube and X.
+              Real editors. Shorts for LinkedIn, YouTube and Instagram.
             </div>
           </div>
 
