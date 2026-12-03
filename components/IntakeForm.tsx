@@ -69,9 +69,9 @@ export function IntakeForm({ contactEmail }: { contactEmail: string }) {
           <div className="field">
             <label htmlFor="platform">Main platform</label>
             <select id="platform" name="platform">
-              <option>LinkedIn</option>
-              <option>YouTube</option>
-              <option>Instagram</option>
+              <option>YouTube Shorts</option>
+              <option>TikTok</option>
+              <option>Instagram Reels</option>
               <option>Spotify / Apple Podcasts</option>
               <option>Other</option>
             </select>

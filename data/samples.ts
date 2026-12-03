@@ -16,7 +16,7 @@
 // },
 
 export type Sample = {
-  /** What the clip does, e.g. "Turns a pricing story into a 40s LinkedIn hook" */
+  /** What the clip does, e.g. "Turns a pricing story into a 40s YouTube Shorts hook" */
   title: string;
   /** Podcast or source name */
   source: string;

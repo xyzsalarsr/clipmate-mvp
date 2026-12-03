@@ -15,7 +15,7 @@ export const CONTACT_EMAIL = "hello@clipmate.studio";
 // ---------- Copy used in several places ----------
 export const HEADLINE = "Turn your podcast into clips that bring in leads.";
 export const SUBHEADLINE =
-  "Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for LinkedIn, YouTube and Instagram.";
+  "Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for YouTube, TikTok and Instagram.";
 export const SITE_TITLE = HEADLINE; // <title>, og:title and twitter:title
 export const SITE_DESCRIPTION = SUBHEADLINE;
 
@@ -49,6 +49,8 @@ export type Plan = {
   features: string[];
   cta: string;
   popular?: boolean;
+  /** One line used on the OG image. */
+  short: string;
   checkout: string;
 };
 
@@ -59,8 +61,9 @@ export const PLANS: Plan[] = [
     price: PRICES.pilot,
     billing: "one-time",
     pitch: "One clip from your episode. A low-risk way to try us.",
+    short: "1 vertical short (9:16)",
     features: [
-      "1 short from your episode (9:16)",
+      "1 vertical short (9:16), ready for YouTube, TikTok and Instagram",
       "Captions and your branding",
       "1 revision round",
       "First clip in 3 business days",
@@ -74,8 +77,9 @@ export const PLANS: Plan[] = [
     price: PRICES.growth,
     billing: "per month",
     pitch: "A steady flow of clips from every episode.",
+    short: "8 shorts a month",
     features: [
-      "8 shorts per month",
+      "8 vertical shorts per month (9:16), ready for YouTube, TikTok and Instagram",
       "Captions, b-roll and your branding",
       "1 revision round per short",
       "First clips in 3 business days",
@@ -90,13 +94,13 @@ export const PLANS: Plan[] = [
     price: PRICES.scale,
     billing: "per month",
     pitch: "Your podcast, fully handled.",
+    short: "16 shorts + episode edit",
     features: [
-      "16 shorts per month",
+      "Everything in Growth, plus:",
+      "16 vertical shorts per month (9:16) instead of 8",
       FULL_EPISODE_EDIT,
-      "We post for you on LinkedIn, YouTube Shorts and Instagram",
+      "We post for you on YouTube Shorts, TikTok and Instagram Reels. LinkedIn on request.",
       "Monthly performance report",
-      "1 revision round per short",
-      "Cancel anytime",
     ],
     cta: `Start Scale · $${PRICES.scale}/mo`,
     popular: true,

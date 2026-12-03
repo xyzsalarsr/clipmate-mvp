@@ -227,6 +227,8 @@ section { padding: 104px 0; scroll-margin-top: 70px; }
 .price .save { font-size: 13px; color: var(--muted); }
 ul.checks { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 11px; font-size: 15px; flex: 1; }
 ul.checks li { padding-left: 16px; position: relative; }
+ul.checks li.lead-in { padding-left: 0; font-weight: 600; color: var(--ink); }
+ul.checks li.lead-in::before { display: none; }
 ul.checks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
 

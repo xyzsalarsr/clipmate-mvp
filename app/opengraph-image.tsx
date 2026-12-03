@@ -54,7 +54,7 @@ export default async function OgImage() {
             </div>
 
             <div style={{ display: "flex", marginTop: 26, fontSize: 26, color: MUTED }}>
-              Real editors. Shorts for LinkedIn, YouTube and Instagram.
+              Real editors. 9:16 shorts for YouTube, TikTok and Instagram.
             </div>
           </div>
 
@@ -66,9 +66,9 @@ export default async function OgImage() {
                 <div key={p.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "12px 0", borderBottom: "1px solid #e3ebf7" }}>
                   <div style={{ display: "flex", flexDirection: "column" }}>
                     <span style={{ fontSize: 24, fontWeight: 600, color: p.popular ? BLUE : INK }}>{p.name}</span>
-                    <span style={{ fontSize: 15, color: MUTED }}>{p.features[0]}</span>
+                    <span style={{ fontSize: 15, color: MUTED }}>{p.short}</span>
                   </div>
-                  <span style={{ fontSize: 30, fontWeight: 600, color: INK, letterSpacing: -1 }}>${p.price}{p.billing === "per month" ? "/mo" : ""}</span>
+                  <span style={{ fontSize: 28, fontWeight: 600, color: INK, letterSpacing: -1, flexShrink: 0, marginLeft: 12 }}>${p.price}{p.billing === "per month" ? "/mo" : ""}</span>
                 </div>
               ))}
             </div>

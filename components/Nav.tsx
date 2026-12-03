@@ -41,7 +41,7 @@ export function Footer() {
         <div className="foot-top">
           <div>
             <Brand />
-            <p>Short clips from your podcast, cut by a real editor. First clips in 3 business days.</p>
+            <p>Vertical clips from your podcast for YouTube, TikTok and Instagram, cut by a real editor. First clips in 3 business days.</p>
           </div>
           <div className="foot-col">
             <h4>Plans</h4>

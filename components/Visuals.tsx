@@ -43,7 +43,7 @@ export function Phones() {
   );
 }
 
-export function LinkedInPost() {
+export function SocialPost() {
   return (
     <div className="li-post" aria-hidden="true">
       <div className="li-head"><span className="li-avatar" /><span><b /><i /></span></div>
@@ -143,7 +143,7 @@ export function DeliveryChecklist() {
     <div className="mock">
       <div className="row"><span>Vertical shorts (9:16)</span><span className="lbl">Included</span></div>
       <div className="row"><span>Captions and your branding</span><span className="lbl">Included</span></div>
-      <div className="row"><span>Ready for LinkedIn, YouTube and Instagram</span><span className="lbl">Included</span></div>
+      <div className="row"><span>Ready for YouTube, TikTok and Instagram</span><span className="lbl">Included</span></div>
     </div>
   );
 }

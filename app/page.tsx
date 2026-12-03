@@ -7,16 +7,16 @@ import { Testimonials } from "@/components/Testimonials";
 import { PlatformLogos } from "@/components/PlatformLogos";
 import {
   BrandSwatches, CaptionDemo, DeliveryChecklist, DeliveryRing, EditorTimeline, HeroBackground,
-  LinkedInPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
+  SocialPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
 } from "@/components/Visuals";
 import {
-  CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
+  CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
   REFUND_POLICY, SUBHEADLINE,
 } from "@/lib/config";
 import { PlanButton, GumroadScript } from "@/components/PlanButton";
 
 const FAQ: [string, string][] = [
-  ["Who is Clipmate for?", "Founders, SaaS companies and business or marketing podcasts, usually with 1k to 50k subscribers, who use their show to win customers. If your buyers are on LinkedIn, you're in the right place."],
+  ["Who is Clipmate for?", "Founders, SaaS companies and business or marketing podcasts, usually with 1k to 50k subscribers, who use their show to win customers. If your audience watches YouTube Shorts, TikTok or Instagram Reels, you're in the right place."],
   ["Is this a subscription?", "Pilot is a one-time payment. Growth and Scale are monthly memberships billed through Gumroad. Cancel anytime from your receipt email or Gumroad library. Your plan stays active until the end of the paid month."],
   ["How fast will I get my clips?", `${DELIVERY_CLIPS} ${DELIVERY_FULL_EPISODE} The clock starts when we have your episode.`],
   ["What is a full episode edit?", `Included in Scale. ${FULL_EPISODE_EDIT} ${DELIVERY_FULL_EPISODE}`],
@@ -71,15 +71,15 @@ export default function Home() {
             <span className="hl">sell something.</span>
           </h2>
           <p className="lead">
-            You record good conversations. Your buyers scroll LinkedIn. We turn one into the other.
+            You record good conversations. Your buyers scroll short videos. We turn one into the other.
           </p>
         </div>
         <div className="wrap hero-cards">
           <article className="glass hero-card">
-            <div className="visual"><LinkedInPost /></div>
+            <div className="visual"><SocialPost /></div>
             <div className="body">
               <h3>Founders</h3>
-              <p>Show up on LinkedIn every week without recording more. Your best answers become posts your buyers stop for.</p>
+              <p>Show up on YouTube Shorts, TikTok and Instagram every week without recording more. Your best answers become clips your buyers stop for.</p>
             </div>
           </article>
           <article className="glass hero-card">
@@ -93,7 +93,7 @@ export default function Home() {
             <div className="visual"><Phones /></div>
             <div className="body">
               <h3>SaaS marketing teams</h3>
-              <p>A steady flow of on-brand clips for LinkedIn, YouTube and Instagram, without hiring an editor or chasing freelancers.</p>
+              <p>A steady flow of on-brand vertical clips for YouTube, TikTok and Instagram, without hiring an editor or chasing freelancers.</p>
             </div>
           </article>
         </div>
@@ -169,7 +169,7 @@ export default function Home() {
         <div className="wrap offer-grid plans">
           {PLANS.map((plan) => (
             <article key={plan.id} className={`offer${plan.popular ? " featured" : ""}`}>
-              {plan.popular && <span className="tag">Most popular</span>}
+              {plan.popular && <span className="tag">Recommended</span>}
               <h3>{plan.name}</h3>
               <p>{plan.pitch}</p>
               <div className="price">
@@ -177,7 +177,7 @@ export default function Home() {
                 <span className="save">{plan.billing}</span>
               </div>
               <ul className="checks">
-                {plan.features.map((f) => <li key={f}>{f}</li>)}
+                {plan.features.map((f) => <li key={f} className={f.endsWith(":") ? "lead-in" : undefined}>{f}</li>)}
               </ul>
               <PlanButton checkout={plan.checkout} cta={plan.cta} popular={plan.popular} />
               {plan.billing === "per month" ? (
@@ -209,7 +209,7 @@ export default function Home() {
           </div>
           <div className="col us">
             <h3>Clipmate</h3>
-            <ul><li>An editor picks the moments that sell</li><li>Clips framed for LinkedIn first</li><li>Consistent, on-brand quality</li><li>First clips in 3 business days</li></ul>
+            <ul><li>An editor picks the moments that sell</li><li>9:16 vertical, ready for YouTube, TikTok and Instagram</li><li>Consistent, on-brand quality</li><li>First clips in 3 business days</li></ul>
           </div>
           <div className="col">
             <h3>Freelance editor</h3>
@@ -298,9 +298,6 @@ export default function Home() {
           <div className="glass call-card">
             <CalEmbed />
           </div>
-          <p className="form-note" style={{ marginTop: 14 }}>
-            Calendar not showing? <a href={CAL_URL} target="_blank" rel="noopener">Open the booking page</a>.
-          </p>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   keywords: [
-    "B2B podcast clips", "podcast editing", "LinkedIn video clips", "podcast to LinkedIn",
+    "B2B podcast clips", "podcast editing", "YouTube Shorts editing", "TikTok clips from podcast", "Instagram Reels editing",
     "SaaS podcast marketing", "short-form video editing", "YouTube Shorts editor", "human video editor",
   ],
   authors: [{ name: SITE_NAME }],

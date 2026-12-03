@@ -118,10 +118,7 @@ export function CalEmbed() {
               <a href={CAL_URL} target="_blank" rel="noopener" className="btn btn-primary">Open the calendar</a>
             </>
           ) : (
-            <>
-              <p>Loading the calendar…</p>
-              <a href={CAL_URL} target="_blank" rel="noopener">Or open the booking page</a>
-            </>
+            <p>Loading the calendar…</p>
           )}
         </div>
       )}
