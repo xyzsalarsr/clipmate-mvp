@@ -97,7 +97,7 @@ export const PLANS: Plan[] = [
     short: "16 shorts + episode edit",
     features: [
       "Everything in Growth, plus:",
-      "16 vertical shorts per month (9:16) instead of 8",
+      "8 more shorts (16 per month)",
       FULL_EPISODE_EDIT,
       "We post for you on YouTube Shorts, TikTok and Instagram Reels. LinkedIn on request.",
       "Monthly performance report",

@@ -10,7 +10,7 @@ import {
   SocialPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
 } from "@/components/Visuals";
 import {
-  CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
+  CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
   REFUND_POLICY, SUBHEADLINE,
 } from "@/lib/config";
 import { PlanButton, GumroadScript } from "@/components/PlanButton";
@@ -298,6 +298,9 @@ export default function Home() {
           <div className="glass call-card">
             <CalEmbed />
           </div>
+          <p className="form-note" style={{ marginTop: 14 }}>
+            <a href={CAL_URL} target="_blank" rel="noopener">Calendar not loading? Open the booking page</a>
+          </p>
         </div>
       </section>
 
