@@ -78,7 +78,7 @@ const pages = {
 <div style="position:absolute;inset:0;padding:90px 110px;display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:center">
   <div style="display:flex;flex-direction:column;gap:34px">
     ${LOGO}
-    <h1 style="font-size:84px;line-height:1.02;letter-spacing:-3.5px;font-weight:600">Last night<br><span class="hl">before launch.</span></h1>
+    <h1 style="font-size:84px;line-height:1.02;letter-spacing:-3.5px;font-weight:600">A few hours<br><span class="hl">to launch.</span></h1>
     <div style="display:grid;gap:16px;font-size:30px;font-weight:500">
       ${["Site built", "Checkout set up", "Every line of copy written", "Launch images made"].map((t) => `<div style="display:flex;align-items:center;gap:16px"><span style="width:40px;height:40px;border-radius:50%;background:#2e7cf6;color:#fff;display:grid;place-items:center;font-size:24px">✓</span>${t}</div>`).join("")}
     </div>
