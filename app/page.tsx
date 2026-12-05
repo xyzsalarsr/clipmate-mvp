@@ -5,7 +5,7 @@ import { CaseStudy } from "@/components/CaseStudy";
 import { RecentWork } from "@/components/RecentWork";
 import { Testimonials } from "@/components/Testimonials";
 import { PlatformLogos } from "@/components/PlatformLogos";
-import { LaunchBadge } from "@/components/LaunchBadge";
+import { HeroPill } from "@/components/LaunchBadge";
 import {
   BrandSwatches, CaptionDemo, DeliveryChecklist, DeliveryRing, EditorTimeline, HeroBackground,
   SocialPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
@@ -37,11 +37,7 @@ export default function Home() {
       <header className="hero">
         <HeroBackground />
         <div className="wrap hero-inner">
-          <LaunchBadge />
-          <div className="pill">
-            <span className="pill-tag">B2B</span>
-            <span>For founders and B2B podcasts</span>
-          </div>
+          <HeroPill />
           <h1>
             Turn your podcast into clips
             <br />

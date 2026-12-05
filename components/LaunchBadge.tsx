@@ -3,41 +3,41 @@
 import { useEffect, useState } from "react";
 
 /** Product Hunt launch: 2026-12-06 00:01 America/Los_Angeles (08:01 UTC). */
+const PH_POST_ID = "1344851";
 const PH_URL = "https://www.producthunt.com/posts/clipmate";
+const PH_BADGE = `https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=${PH_POST_ID}&theme=light`;
 const LAUNCH_AT = Date.parse("2026-12-06T08:01:00Z");
-const LIVE_FOR_MS = 24 * 60 * 60 * 1000; // the launch day
-
-type Phase = "before" | "live" | "after";
-
-function phaseAt(now: number): Phase {
-  if (now < LAUNCH_AT) return "before";
-  if (now < LAUNCH_AT + LIVE_FOR_MS) return "live";
-  return "after";
-}
 
 /**
- * Hero badge that appears on its own at launch time, checked in the visitor's
- * browser, so no redeploy is needed. Add ?ph=live to the URL to preview it.
+ * The small pill above the hero headline. Before the launch it shows the
+ * audience pill; from launch time on it is replaced by Product Hunt's official
+ * badge. The time is checked in the visitor's browser, so no redeploy is needed.
+ * Add ?ph=live to the URL to preview the badge.
  */
-export function LaunchBadge() {
-  const [phase, setPhase] = useState<Phase>("before");
+export function HeroPill() {
+  const [launched, setLaunched] = useState(false);
 
   useEffect(() => {
-    const forced = new URLSearchParams(window.location.search).get("ph");
-    if (forced === "live" || forced === "after") return setPhase(forced);
-    const tick = () => setPhase(phaseAt(Date.now()));
+    if (new URLSearchParams(window.location.search).get("ph") === "live") return setLaunched(true);
+    const tick = () => setLaunched(Date.now() >= LAUNCH_AT);
     tick();
     const id = window.setInterval(tick, 30_000);
     return () => window.clearInterval(id);
   }, []);
 
-  if (phase === "before") return null;
-  const live = phase === "live";
+  if (launched) {
+    return (
+      <a className="ph-badge" href={PH_URL} target="_blank" rel="noopener">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={PH_BADGE} alt="Clipmate on Product Hunt" width={250} height={54} />
+      </a>
+    );
+  }
+
   return (
-    <a className="ph-badge" href={PH_URL} target="_blank" rel="noopener">
-      {live && <span className="ph-dot" aria-hidden="true" />}
-      <span>{live ? "Live now on Product Hunt" : "We launched on Product Hunt"}</span>
-      <span className="ph-arrow" aria-hidden="true">→</span>
-    </a>
+    <div className="pill">
+      <span className="pill-tag">B2B</span>
+      <span>For founders and B2B podcasts</span>
+    </div>
   );
 }

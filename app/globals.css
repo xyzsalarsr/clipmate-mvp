@@ -89,6 +89,20 @@ section { padding: 104px 0; scroll-margin-top: 70px; }
 /* ================= HERO (animated background) ================= */
 .hero { position: relative; overflow: hidden; margin-top: -74px; padding: 150px 0 96px; background: linear-gradient(180deg, #e6efff 0%, #f1f6ff 45%, var(--page) 100%); }
 .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+/* Minimal hero motion: one soft layer in the brand colors drifts slowly. Cheap (transform only). */
+.hero > .hero-bg::before { content: ""; position: absolute; inset: -15%;
+  background:
+    radial-gradient(38% 42% at 12% 8%, #a9cbff 0%, transparent 70%),
+    radial-gradient(34% 40% at 90% 6%, #ffd8c2 0%, transparent 70%),
+    radial-gradient(30% 34% at 55% 60%, #c8d9ff 0%, transparent 72%);
+  opacity: .9; will-change: transform; animation: hero-drift 24s ease-in-out infinite alternate; }
+.hero > .hero-bg .blob { display: none; }
+@keyframes hero-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) scale(1.04); }
+  100% { transform: translate3d(-3%, 1%, 0) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) { .hero > .hero-bg::before { animation: none; } }
 .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .75; will-change: transform; animation: blob-float 18s ease-in-out infinite alternate; }
 .blob.b1 { width: 560px; height: 560px; background: #a9cbff; top: -220px; left: -160px; }
 .blob.b2 { width: 480px; height: 480px; background: #ffd8c2; top: -120px; right: -160px; animation-duration: 22s; animation-delay: -7s; opacity: .7; }
@@ -467,20 +481,9 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
   .work-grid { grid-template-columns: 1fr; }
 }
 
-/* ================= PRODUCT HUNT LAUNCH BADGE ================= */
-.ph-badge {
-  display: flex; width: fit-content; align-items: center; gap: 10px; margin: 0 auto 16px; padding: 10px 18px;
-  border-radius: 999px; color: #fff; font-size: 14.5px; font-weight: 600; text-decoration: none;
-  background: linear-gradient(110deg, #1f5fd6, #2e7cf6, #6aa8ff, #ff8a6b, #2e7cf6, #1f5fd6);
-  background-size: 300% 100%; animation: ph-shift 6s ease-in-out infinite;
-  box-shadow: 0 8px 24px rgba(46, 124, 246, .35); text-shadow: 0 1px 2px rgba(10, 27, 51, .25);
-}
-.ph-badge:hover .ph-arrow { transform: translateX(3px); }
-.ph-arrow { transition: transform .2s var(--ease-out); }
-.ph-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, .8); animation: ph-pulse 1.6s ease-out infinite; }
-@keyframes ph-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-@keyframes ph-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .8); } 100% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); } }
-@media (prefers-reduced-motion: reduce) { .ph-badge, .ph-dot { animation: none; } }
+/* ================= PRODUCT HUNT BADGE ================= */
+.ph-badge { display: block; width: fit-content; margin: 0 auto 28px; line-height: 0; }
+.ph-badge img { width: 250px; height: 54px; }
 
 /* ================= PERFORMANCE ================= */
 /* Skip layout/paint of sections until they are near the screen. */
