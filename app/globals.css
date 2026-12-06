@@ -381,8 +381,9 @@ form .btn-primary { width: 100%; }
 .final .lead { margin: 16px auto 30px; }
 
 /* ================= FOOTER ================= */
-footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%); padding: 0 16px 0; }
-.foot { max-width: 1160px; margin: 0 auto; background: rgba(255, 255, 255, .8); border: 1px solid #fff; border-radius: 28px 28px 0 0; box-shadow: var(--shadow-soft); padding: 44px 40px 0; overflow: hidden; }
+footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%); padding: 0; }
+.foot { width: 100%; background: rgba(255, 255, 255, .8); border-top: 1px solid #fff; border-radius: 28px 28px 0 0; box-shadow: var(--shadow-soft); padding: 44px 0 0; overflow: hidden; }
+.foot-inner { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
 .foot-top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) auto; gap: 32px; }
 .foot-top p { color: var(--muted); font-size: 14px; margin: 12px 0 0; max-width: 260px; }
 .foot-col h4 { margin: 0 0 12px; font-size: 13px; color: var(--muted); font-weight: 500; }
@@ -415,7 +416,8 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
   section { padding: 76px 0; }
   .choice-grid, .field-row { grid-template-columns: 1fr; }
   form.card { padding: 22px; }
-  .foot { padding: 32px 22px 0; }
+  .foot { padding: 32px 0 0; }
+  .foot-inner { padding: 0 22px; }
 }
 /* ================= HERO NOTE ================= */
 .hero-note { margin: 18px auto 0; font-size: 14px; color: var(--muted); }

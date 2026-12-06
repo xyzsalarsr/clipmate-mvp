@@ -38,6 +38,7 @@ export function Footer() {
   return (
     <footer>
       <div className="foot">
+        <div className="foot-inner">
         <div className="foot-top">
           <div>
             <Brand />
@@ -68,6 +69,7 @@ export function Footer() {
           <span>© {year} {COMPANY_NAME}. All rights reserved. Payments processed by Gumroad.</span>
         </div>
         <div className="wordmark" aria-hidden="true">clipmate.</div>
+        </div>
       </div>
     </footer>
   );
