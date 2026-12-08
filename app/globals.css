@@ -382,7 +382,7 @@ form .btn-primary { width: 100%; }
 
 /* ================= FOOTER ================= */
 footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%); padding: 0; }
-.foot { width: 100%; background: rgba(255, 255, 255, .8); border-top: 1px solid #fff; border-radius: 28px 28px 0 0; box-shadow: var(--shadow-soft); padding: 44px 0 0; overflow: hidden; }
+.foot { width: 100%; background: rgba(255, 255, 255, .8); border-top: 1px solid #fff; border-radius: 28px 28px 0 0; box-shadow: var(--shadow-soft); padding: 44px 0 30px; overflow: hidden; }
 .foot-inner { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
 .foot-top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) auto; gap: 32px; }
 .foot-top p { color: var(--muted); font-size: 14px; margin: 12px 0 0; max-width: 260px; }
@@ -390,7 +390,6 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
 .foot-col a { display: block; text-decoration: none; font-size: 14px; color: var(--ink); padding: 3px 0; }
 .foot-col a:hover { color: var(--accent); }
 .foot-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); }
-.wordmark { font-size: clamp(90px, 19vw, 250px); font-weight: 650; letter-spacing: -.065em; line-height: .78; margin: 28px -6px -0.12em; background: linear-gradient(180deg, #2e7cf6 0%, #6ab0ff 70%, rgba(106, 176, 255, .2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; white-space: nowrap; }
 
 /* ================= THANK YOU ================= */
 .steps { display: grid; gap: 14px; counter-reset: step; }
@@ -416,7 +415,7 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
   section { padding: 76px 0; }
   .choice-grid, .field-row { grid-template-columns: 1fr; }
   form.card { padding: 22px; }
-  .foot { padding: 32px 0 0; }
+  .foot { padding: 32px 0 24px; }
   .foot-inner { padding: 0 22px; }
 }
 /* ================= HERO NOTE ================= */
@@ -482,10 +481,6 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
 @media (max-width: 420px) {
   .work-grid { grid-template-columns: 1fr; }
 }
-
-/* ================= PRODUCT HUNT BADGE ================= */
-.ph-badge { display: block; width: fit-content; margin: 0 auto 28px; line-height: 0; }
-.ph-badge img { width: 250px; height: 54px; }
 
 /* ================= PERFORMANCE ================= */
 /* Skip layout/paint of sections until they are near the screen. */

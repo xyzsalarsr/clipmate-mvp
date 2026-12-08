@@ -68,7 +68,6 @@ export function Footer() {
           <span>Company: {COMPANY_NAME} · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></span>
           <span>© {year} {COMPANY_NAME}. All rights reserved. Payments processed by Gumroad.</span>
         </div>
-        <div className="wordmark" aria-hidden="true">clipmate.</div>
         </div>
       </div>
     </footer>
