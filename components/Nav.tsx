@@ -7,7 +7,7 @@ export function Brand() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/logo.svg" alt="Clipmate Studio logo" width={28} height={28} />
       <span>
-        clipmate<span className="dot">.</span>
+        clipmate<span className="dot">.</span><span className="studio">studio</span>
       </span>
     </Link>
   );

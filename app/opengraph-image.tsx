@@ -38,7 +38,7 @@ export default async function OgImage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={logo} width={52} height={52} alt="" />
               <div style={{ display: "flex", fontSize: 36, fontWeight: 600, color: INK, letterSpacing: -1.5 }}>
-                clipmate<span style={{ color: BLUE }}>.</span>
+                clipmate<span style={{ color: BLUE }}>.</span><span style={{ fontWeight: 400, color: MUTED }}>studio</span>
               </div>
             </div>
 

@@ -50,6 +50,7 @@ img { max-width: 100%; display: block; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 20px; text-decoration: none; color: var(--ink); letter-spacing: -.03em; }
 .brand img { width: 28px; height: 28px; }
 .brand .dot { color: var(--accent); }
+.brand .studio { font-weight: 450; color: var(--muted); }
 .nav-links { display: flex; gap: 26px; align-items: center; font-size: 14.5px; }
 .nav-links a:not(.btn) { text-decoration: none; color: var(--foreground); transition: color .15s; }
 .nav-links a:not(.btn):hover { color: var(--accent); }
