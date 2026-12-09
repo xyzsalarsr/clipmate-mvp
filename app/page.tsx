@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Nav, Footer } from "@/components/Nav";
 import { CalEmbed } from "@/components/CalEmbed";
 import { Founders } from "@/components/Founders";
@@ -240,6 +241,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <p className="center form-note" style={{ marginTop: -64, marginBottom: 64 }}>
+        <Link href="/podcast-clipping-service">How our podcast clipping service works</Link>
+      </p>
 
       {/* ================= PROCESS ================= */}
       <section id="process" style={{ paddingTop: 0 }}>

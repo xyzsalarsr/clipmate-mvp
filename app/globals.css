@@ -482,6 +482,21 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
   .work-grid { grid-template-columns: 1fr; }
 }
 
+/* ================= SERVICE PAGE ================= */
+.crumbs { font-size: 13.5px; color: var(--muted); margin-bottom: 22px; }
+.crumbs a { color: var(--accent); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.svc-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; padding-top: 0; padding-bottom: 0; }
+.svc-steps li { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-soft); }
+.svc-steps .num { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.svc-steps p { color: var(--muted); font-size: 14.5px; margin: 6px 0 0; }
+@media (max-width: 960px) {
+  .svc-grid { grid-template-columns: 1fr; gap: 24px; }
+  .svc-steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) { .svc-steps { grid-template-columns: 1fr; } }
+
 /* ================= 404 ================= */
 .nf { min-height: 100vh; padding-bottom: 72px; }
 .nf .lead { margin: 22px auto 32px; }
