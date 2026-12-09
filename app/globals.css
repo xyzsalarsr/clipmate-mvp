@@ -482,6 +482,56 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
   .work-grid { grid-template-columns: 1fr; }
 }
 
+/* ================= 404 ================= */
+.nf { min-height: 100vh; padding-bottom: 72px; }
+.nf .lead { margin: 22px auto 32px; }
+/* Hidden only while the animation runs, so content stays visible when motion is off. */
+.nf-in { animation: nf-rise .7s var(--ease-out) both; }
+@keyframes nf-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.nf-stage { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 56px auto 0; max-width: 760px; }
+
+.nf-phone { flex: none; width: 168px; height: 296px; border-radius: 28px; padding: 7px; background: #0d1b30; box-shadow: 0 24px 48px rgba(10, 27, 51, .28); transform: rotate(-5deg); animation: nf-float 6s ease-in-out infinite; }
+@keyframes nf-float { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-10px); } }
+.nf-screen { position: relative; height: 100%; border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, #7ab6ff, #2e5fcf 60%, #1b2f63); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.nf-rec { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; color: #fff; }
+.nf-rec i { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; animation: blink 1.2s steps(1) infinite; }
+.nf-digits { display: flex; gap: 2px; font-size: 54px; font-weight: 700; letter-spacing: -.04em; color: #fff; line-height: 1; text-shadow: 0 4px 18px rgba(10, 27, 51, .35); }
+.nf-digits b { display: inline-block; animation: nf-bounce 2.4s var(--ease-out) infinite; }
+.nf-digits b:nth-child(2) { animation-delay: .15s; }
+.nf-digits b:nth-child(3) { animation-delay: .3s; }
+@keyframes nf-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-8px); } }
+.nf-cap { margin-top: 14px; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.nf-cap mark { background: #ffd23f; color: var(--ink); padding: 0 4px; border-radius: 4px; text-shadow: none; }
+.nf-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.nf-bar::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: nf-load 4s ease-in-out infinite; }
+@keyframes nf-load { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(.42); } }
+
+.nf-editor { flex: 1; max-width: 460px; padding: 16px; text-align: left; }
+.nf-editor-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.nf-dots { display: flex; gap: 6px; }
+.nf-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.nf-dots i:first-child { background: #ff8a80; }
+.nf-dots i:nth-child(2) { background: #ffd23f; }
+.nf-timecode { font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--sky-soft); border: 1px solid var(--line); padding: 6px 9px; border-radius: 8px; }
+.nf-tracks { position: relative; padding-top: 4px; }
+.nf-track { position: relative; height: 30px; border-radius: 8px; background: #f2f6fc; margin-bottom: 8px; overflow: hidden; }
+.nf-track span { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; }
+.nf-track .c1 { background: linear-gradient(90deg, #6ab0ff, #2e7cf6); }
+.nf-track .c2 { background: linear-gradient(90deg, #ffc3a0, #f59a6b); }
+.nf-track .c3 { background: linear-gradient(90deg, #b8c7ff, #8c9bff); }
+.nf-track .nf-gap { border: 2px dashed var(--accent); background: rgba(46, 124, 246, .07); display: grid; place-items: center; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); animation: nf-gap 1.6s ease-in-out infinite; }
+@keyframes nf-gap { 50% { background: rgba(46, 124, 246, .18); } }
+.nf-playhead { position: absolute; top: -6px; bottom: 2px; left: 6%; width: 2px; background: #ef4444; animation: nf-scrub 5s cubic-bezier(.45, 0, .55, 1) infinite; }
+.nf-playhead::before { content: ""; position: absolute; top: -4px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+/* Scrubs, stops on the missing clip, then carries on. */
+@keyframes nf-scrub { 0% { left: 4%; } 35%, 60% { left: 47%; } 100% { left: 95%; } }
+
+@media (max-width: 720px) {
+  .nf-stage { flex-direction: column; gap: 32px; }
+  .nf-editor { width: 100%; }
+}
+
 /* ================= PERFORMANCE ================= */
 /* Skip layout/paint of sections until they are near the screen. */
 section, footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
