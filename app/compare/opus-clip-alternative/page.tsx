@@ -7,18 +7,18 @@ import { DELIVERY_CLIPS, LOWEST_PRICE, REFUND_POLICY, SITE_NAME, SITE_URL } from
 
 const PATH = "/compare/opus-clip-alternative";
 const PAGE_URL = `${SITE_URL}${PATH}`;
-const TITLE = "Opus Clip Alternative: Clipmate vs Opus Clip";
+const TITLE = "Opus Clip Alternative: Clipmate Studio vs Opus Clip";
 const DESCRIPTION =
-  "Opus Clip is AI software you run yourself. Clipmate is a done-for-you service where a human editor picks the moments your buyers care about. Compare the two.";
+  "Opus Clip is AI software you run yourself. Clipmate Studio is a done-for-you service where a human editor picks the moments your buyers care about. Compare the two.";
 /** Competitor details below were checked against public sources on this date. Re-check before editing. */
 const CHECKED = "December 2026";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: "article", url: PATH, siteName: SITE_NAME, title: `${TITLE} | ${SITE_NAME}`, description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: `${TITLE} | ${SITE_NAME}`, description: DESCRIPTION },
+  openGraph: { type: "article", url: PATH, siteName: SITE_NAME, title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 const schema = {
@@ -28,7 +28,7 @@ const schema = {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: `${TITLE} | ${SITE_NAME}`,
+      name: TITLE,
       description: DESCRIPTION,
       inLanguage: "en",
       isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -40,7 +40,7 @@ const schema = {
       "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Clipmate vs Opus Clip", item: PAGE_URL },
+        { "@type": "ListItem", position: 2, name: "Clipmate Studio vs Opus Clip", item: PAGE_URL },
       ],
     },
   ],
@@ -58,11 +58,11 @@ const ROWS: [string, string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Is Clipmate an AI clipping tool like Opus Clip?", "No. Clipmate is a service, not software. A human editor watches your episode, picks the moments, edits the clips and checks them before they reach you."],
-  ["Is Clipmate more expensive than Opus Clip?", `Usually, yes. A software subscription costs less than an editor's time. With Clipmate you pay for finished, reviewed clips instead of doing the work yourself. You can try one clip for $${LOWEST_PRICE}.`],
+  ["Is Clipmate Studio an AI clipping tool like Opus Clip?", "No. Clipmate Studio is a service, not software. A human editor watches your episode, picks the moments, edits the clips and checks them before they reach you."],
+  ["Is Clipmate Studio more expensive than Opus Clip?", `Usually, yes. A software subscription costs less than an editor's time. With Clipmate Studio you pay for finished, reviewed clips instead of doing the work yourself. You can try one clip for $${LOWEST_PRICE}.`],
   ["Can I use both?", "Yes. Some teams use an AI tool for fast, high-volume clips and a human editor for the clips that need to sell to a specific buyer."],
-  ["How fast is Clipmate?", `${DELIVERY_CLIPS} AI tools return clips within minutes, but you still need time to review and fix them.`],
-  ["What if I'm not happy with Clipmate?", REFUND_POLICY],
+  ["How fast is Clipmate Studio?", `${DELIVERY_CLIPS} AI tools return clips within minutes, but you still need time to review and fix them.`],
+  ["What if I'm not happy with Clipmate Studio?", REFUND_POLICY],
 ];
 
 export default function OpusClipAlternative() {
@@ -75,15 +75,15 @@ export default function OpusClipAlternative() {
           <HeroBackground />
           <div className="wrap hero-inner">
             <nav className="crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>Clipmate vs Opus Clip</span>
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>Clipmate Studio vs Opus Clip</span>
             </nav>
             <h1>
-              Clipmate vs Opus Clip:
+              Clipmate Studio vs Opus Clip:
               <br />
               <span className="hl">an editor or an AI tool?</span>
             </h1>
             <p className="lead">
-              Opus Clip is AI software that cuts many clips from your video for you to review. Clipmate is a
+              Opus Clip is AI software that cuts many clips from your video for you to review. Clipmate Studio is a
               done-for-you service: a human editor picks the few moments your buyers care about and delivers them
               ready to post.
             </p>
@@ -105,7 +105,7 @@ export default function OpusClipAlternative() {
                 <thead>
                   <tr>
                     <th scope="col"><span className="sr-only">Feature</span></th>
-                    <th scope="col">Clipmate<small>Human editor service</small></th>
+                    <th scope="col">Clipmate Studio<small>Human editor service</small></th>
                     <th scope="col">Opus Clip<small>AI software</small></th>
                   </tr>
                 </thead>
@@ -142,7 +142,7 @@ export default function OpusClipAlternative() {
         <section style={{ paddingTop: 0 }}>
           <div className="wrap duo">
             <div className="duo-card accent">
-              <h3>Choose Clipmate if</h3>
+              <h3>Choose Clipmate Studio if</h3>
               <ul className="checks" style={{ margin: "14px 0 0" }}>
                 <li>Your podcast exists to win customers</li>
                 <li>You want finished clips, not another tool to run</li>
@@ -197,7 +197,7 @@ export default function OpusClipAlternative() {
               <a href="/#call" className="btn btn-ghost btn-lg">Book a call</a>
             </div>
             <p className="form-note" style={{ marginTop: 24 }}>
-              Opus Clip is a trademark of its owner. Clipmate is not affiliated with or endorsed by Opus Clip.
+              Opus Clip is a trademark of its owner. Clipmate Studio is not affiliated with or endorsed by Opus Clip.
             </p>
           </div>
         </section>

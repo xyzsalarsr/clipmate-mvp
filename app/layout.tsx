@@ -13,10 +13,11 @@ const siteSchema = {
       "@type": "Organization",
       "@id": ORG_ID,
       name: SITE_NAME,
+      alternateName: "Clipmate",
       url: `${SITE_URL}/`,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.svg` },
       description:
-        "Clipmate turns podcast episodes into short vertical clips for YouTube, TikTok and Instagram, edited by a real editor.",
+        "Clipmate Studio turns podcast episodes into short vertical clips for YouTube, TikTok and Instagram, edited by a real editor.",
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL },
     },
     {
@@ -24,6 +25,7 @@ const siteSchema = {
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: SITE_NAME,
+      alternateName: "Clipmate",
       inLanguage: "en",
       publisher: { "@id": ORG_ID },
     },

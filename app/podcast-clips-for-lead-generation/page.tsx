@@ -7,7 +7,7 @@ import { DELIVERY_CLIPS, LOWEST_PRICE, REFUND_POLICY, SITE_NAME, SITE_URL } from
 
 const PATH = "/podcast-clips-for-lead-generation";
 const PAGE_URL = `${SITE_URL}${PATH}`;
-const TITLE = "Podcast Clips for Lead Generation: A Practical Guide";
+const TITLE = "Podcast Clips for Lead Generation: A Guide";
 const DESCRIPTION =
   "How to use short podcast clips to bring in leads: which moments to pick, how to end each clip, where to post, and how to tell if it is working.";
 const PUBLISHED = "2026-12-09";

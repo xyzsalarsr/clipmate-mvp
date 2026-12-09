@@ -2,7 +2,7 @@ const FOUNDERS = [
   {
     name: "Salar",
     role: "Founder & CEO",
-    bio: "Salar leads Clipmate and draws on his experience as a creator when working on edits.",
+    bio: "Salar leads Clipmate Studio and draws on his experience as a creator when working on edits.",
     photo: "/team/salar.jpg",
   },
   {
@@ -24,7 +24,7 @@ export function Founders() {
           <span className="hl">For founders.</span>
         </h2>
         <p className="lead">
-          We made YouTube videos ourselves before Clipmate. We know the hours behind an edit. Every order goes
+          We made YouTube videos ourselves before Clipmate Studio. We know the hours behind an edit. Every order goes
           through one of us.
         </p>
       </div>
@@ -32,7 +32,7 @@ export function Founders() {
         {FOUNDERS.map((f) => (
           <article className="founder" key={f.name}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={f.photo} alt={`${f.name}, ${f.role} at Clipmate`} width={400} height={400} loading="lazy" />
+            <img src={f.photo} alt={`${f.name}, ${f.role} at Clipmate Studio`} width={400} height={400} loading="lazy" />
             <div>
               <h3>{f.name}</h3>
               <span className="role">{f.role}</span>

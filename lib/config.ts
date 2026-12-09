@@ -1,13 +1,13 @@
 // =============================================================
-//  Clipmate: site-wide settings. Prices, checkout links, contact
+//  Clipmate Studio: site-wide settings. Prices, checkout links, contact
 //  email and policy wording all live here so they stay consistent.
 // =============================================================
 
 import { GROWTH_URL, PILOT_URL, SCALE_URL, isPlaceholderUrl } from "@/config/checkout";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://clipmate.studio").replace(/\/$/, "");
-export const SITE_NAME = "Clipmate";
-export const COMPANY_NAME = "Clipmate";
+export const SITE_NAME = "Clipmate Studio";
+export const COMPANY_NAME = "Clipmate Studio";
 
 /** One contact email for the whole site. */
 export const CONTACT_EMAIL = "hello@clipmate.studio";
@@ -17,7 +17,7 @@ export const HEADLINE = "Turn your podcast into clips that bring in leads.";
 export const SUBHEADLINE =
   "Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for YouTube, TikTok and Instagram.";
 /** Homepage <title>: category keyword first, brand last. */
-export const SITE_TITLE = "Podcast Clips That Bring in Leads | Clipmate";
+export const SITE_TITLE = "Podcast Clips That Bring in Leads | Clipmate Studio";
 
 // ---------- Policies (use these strings, never retype them) ----------
 export const REFUND_POLICY = "Not happy? Full refund within 7 days of delivery.";

@@ -6,7 +6,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Terms of service",
-  description: "The terms for using Clipmate's video editing service.",
+  description: "The terms for using Clipmate Studio's video editing service.",
   alternates: { canonical: "/terms" },
 };
 

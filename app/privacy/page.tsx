@@ -4,7 +4,7 @@ import { COMPANY_NAME, CONTACT_EMAIL, REFUND_POLICY } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How Clipmate handles your files and personal information.",
+  description: "How Clipmate Studio handles your files and personal information.",
   alternates: { canonical: "/privacy" },
 };
 

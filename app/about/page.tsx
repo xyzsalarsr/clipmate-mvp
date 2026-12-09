@@ -18,16 +18,16 @@ import {
 
 const PATH = "/about";
 const PAGE_URL = `${SITE_URL}${PATH}`;
-const TITLE = "About Clipmate: Podcast Clips Made by Creators";
+const TITLE = "About Clipmate Studio: Podcast Clips Made by Creators";
 const DESCRIPTION =
-  "Clipmate is a podcast clipping service run by creators. A human editor picks the moments your buyers care about, and every clip is checked by a founder before it ships.";
+  "Clipmate Studio is a podcast clipping service run by creators. A human editor picks the moments your buyers care about, and every clip is checked by a founder before it ships.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: "website", url: PATH, siteName: SITE_NAME, title: `${TITLE} | ${SITE_NAME}`, description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: `${TITLE} | ${SITE_NAME}`, description: DESCRIPTION },
+  openGraph: { type: "website", url: PATH, siteName: SITE_NAME, title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 const schema = {
@@ -37,7 +37,7 @@ const schema = {
       "@type": "AboutPage",
       "@id": `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: `${TITLE} | ${SITE_NAME}`,
+      name: TITLE,
       description: DESCRIPTION,
       inLanguage: "en",
       isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -101,7 +101,7 @@ export default function About() {
 
         <section style={{ paddingTop: 0 }}>
           <article className="wrap article">
-            <h2>Why we started Clipmate</h2>
+            <h2>Why we started Clipmate Studio</h2>
             <p>
               Founders and B2B teams record great conversations, then the episode sits there. Turning it into clips
               takes hours: watching it back, finding the moments, cutting, captioning, branding. Most teams do not have

@@ -66,7 +66,7 @@ const STEPS: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["What is a podcast clipping service?", "A team that turns your long episodes into short vertical videos for you. With Clipmate you send the episode and get finished shorts back. There is no software to learn and no moments to pick."],
+  ["What is a podcast clipping service?", "A team that turns your long episodes into short vertical videos for you. With Clipmate Studio you send the episode and get finished shorts back. There is no software to learn and no moments to pick."],
   ["How is this different from an AI clipping tool?", "AI tools cut on volume, laughter and keywords, and you still review and fix every clip. Our editor picks the moments that answer a real question your customers have, then edits and checks each clip by hand."],
   ["How long does delivery take?", `${DELIVERY_CLIPS} ${DELIVERY_FULL_EPISODE} The clock starts when we have your episode.`],
   ["How many clips do I get?", "Pilot is 1 short. Growth is 8 shorts a month. Scale is 16 shorts a month plus a full episode edit."],
@@ -93,7 +93,7 @@ export default function PodcastClippingService() {
               <span className="hl">with a real editor.</span>
             </h1>
             <p className="lead">
-              Clipmate is a done-for-you podcast clipping service. You send an episode, and a human editor picks the
+              Clipmate Studio is a done-for-you podcast clipping service. You send an episode, and a human editor picks the
               moments your buyers care about and cuts them into vertical shorts for YouTube, TikTok and Instagram.
             </p>
             <div className="hero-ctas">
@@ -149,7 +149,7 @@ export default function PodcastClippingService() {
               <ul><li>Pick the loudest moment, not the useful one</li><li>Miss the point your buyer cares about</li><li>Generic captions and layouts</li><li>You still fix every clip</li></ul>
             </div>
             <div className="col us">
-              <h3>Clipmate</h3>
+              <h3>Clipmate Studio</h3>
               <ul><li>An editor picks the moments that sell</li><li>9:16 vertical, ready for YouTube, TikTok and Instagram</li><li>Consistent, on-brand quality</li><li>First clips in 3 business days</li></ul>
             </div>
             <div className="col">
@@ -158,7 +158,7 @@ export default function PodcastClippingService() {
             </div>
           </div>
           <p className="center form-note" style={{ marginTop: 20 }}>
-            <Link href="/compare/opus-clip-alternative">Read the full Clipmate vs Opus Clip comparison</Link>
+            <Link href="/compare/opus-clip-alternative">Read the full Clipmate Studio vs Opus Clip comparison</Link>
           </p>
         </section>
 

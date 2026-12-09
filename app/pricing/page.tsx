@@ -14,7 +14,7 @@ const PATH = "/pricing";
 const PAGE_URL = `${SITE_URL}${PATH}`;
 const TITLE = "Pricing: Podcast Clips From $" + LOWEST_PRICE;
 const DESCRIPTION =
-  `Clipmate pricing: one vertical short for $${PRICES.pilot}, 8 shorts a month for $${PRICES.growth}, or 16 shorts plus a full episode edit for $${PRICES.scale}. Human editor, no contracts.`;
+  `Clipmate Studio pricing: one vertical short for $${PRICES.pilot}, 8 shorts a month for $${PRICES.growth}, or 16 shorts plus a full episode edit for $${PRICES.scale}. Human editor, no contracts.`;
 
 export const metadata: Metadata = {
   title: TITLE,
