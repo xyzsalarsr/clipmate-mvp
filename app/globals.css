@@ -509,6 +509,9 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
 .article-steps { margin: 20px 0 0; padding-left: 22px; display: grid; gap: 12px; color: var(--muted); font-size: 16.5px; line-height: 1.6; }
 .article-steps strong { color: var(--ink); }
 
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin-top: 40px; }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+
 /* ================= PRICING PAGE ================= */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .offer .plan-name { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
