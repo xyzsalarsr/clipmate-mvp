@@ -1,8 +1,0 @@
-# Served by nginx straight from the deploy folder: the Pachim config has an exact
-# "location = /robots.txt" block that never reaches Next.js. Keep in step with app/robots.ts.
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /start
-
-Sitemap: https://clipmate.studio/sitemap.xml
