@@ -246,6 +246,8 @@ export default function Home() {
         <Link href="/podcast-clipping-service">How our podcast clipping service works</Link>
         {" · "}
         <Link href="/compare/opus-clip-alternative">Clipmate vs Opus Clip</Link>
+        {" · "}
+        <Link href="/ai-clipper-vs-human-editor">AI clipper vs human editor</Link>
       </p>
 
       {/* ================= PROCESS ================= */}

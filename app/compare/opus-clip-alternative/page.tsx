@@ -179,6 +179,8 @@ export default function OpusClipAlternative() {
             <Link href="/podcast-clipping-service">How our podcast clipping service works</Link>
             {" · "}
             <Link href="/pricing">See all plans</Link>
+            {" · "}
+            <Link href="/ai-clipper-vs-human-editor">AI clipper vs human editor</Link>
           </p>
         </section>
 

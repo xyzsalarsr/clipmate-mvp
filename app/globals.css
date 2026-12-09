@@ -497,6 +497,18 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
 }
 @media (max-width: 560px) { .svc-steps { grid-template-columns: 1fr; } }
 
+/* ================= ARTICLE ================= */
+.article { max-width: 740px; }
+.article h2 { font-size: clamp(24px, 3vw, 30px); margin: 48px 0 0; }
+.article p { color: var(--muted); font-size: 17px; line-height: 1.7; margin: 16px 0 0; }
+.article ul.checks { margin: 20px 0 0; font-size: 16px; }
+.article a { color: var(--accent); }
+.article-meta { font-size: 13.5px; color: var(--muted); margin: 18px 0 0; }
+.article-tldr { background: linear-gradient(150deg, #eaf2ff, #fff 60%, #fff3eb); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; box-shadow: var(--shadow-soft); }
+.article-tldr p:not(.eyebrow) { color: var(--ink); margin-top: 8px; }
+.article-steps { margin: 20px 0 0; padding-left: 22px; display: grid; gap: 12px; color: var(--muted); font-size: 16.5px; line-height: 1.6; }
+.article-steps strong { color: var(--ink); }
+
 /* ================= PRICING PAGE ================= */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .offer .plan-name { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
