@@ -16,8 +16,8 @@ export const CONTACT_EMAIL = "hello@clipmate.studio";
 export const HEADLINE = "Turn your podcast into clips that bring in leads.";
 export const SUBHEADLINE =
   "Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for YouTube, TikTok and Instagram.";
-export const SITE_TITLE = HEADLINE; // <title>, og:title and twitter:title
-export const SITE_DESCRIPTION = SUBHEADLINE;
+/** Homepage <title>: category keyword first, brand last. */
+export const SITE_TITLE = "Podcast Clips That Bring in Leads | Clipmate";
 
 // ---------- Policies (use these strings, never retype them) ----------
 export const REFUND_POLICY = "Not happy? Full refund within 7 days of delivery.";
@@ -109,6 +109,10 @@ export const PLANS: Plan[] = [
 ];
 
 export const LOWEST_PRICE = Math.min(...PLANS.map((p) => p.price));
+
+/** Meta description: the verified facts a searcher compares on. */
+export const SITE_DESCRIPTION =
+  `A human editor turns your podcast episode into branded shorts for YouTube, TikTok and Instagram. ${DELIVERY_CLIPS} Start with one clip for $${LOWEST_PRICE}.`;
 
 /** Page customers open after paying, to send their details and video. */
 export const START_PATH = "/start";

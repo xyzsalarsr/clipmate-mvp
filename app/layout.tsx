@@ -1,7 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/config";
+import { CONTACT_EMAIL, HEADLINE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/config";
+import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
+
+const ORG_ID = `${SITE_URL}/#organization`;
+
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.svg` },
+      description:
+        "Clipmate turns podcast episodes into short vertical clips for YouTube, TikTok and Instagram, edited by a real editor.",
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      inLanguage: "en",
+      publisher: { "@id": ORG_ID },
+    },
+  ],
+};
 
 // adjustFontFallback: false drops the empty <meta name="next-size-adjust"> tag.
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", adjustFontFallback: false });
@@ -21,13 +48,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: SITE_NAME,
-    title: SITE_TITLE,
+    title: HEADLINE,
     description: SITE_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
+    title: HEADLINE,
     description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
@@ -38,7 +65,10 @@ export const viewport: Viewport = { themeColor: "#2e7cf6" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={geist.variable}>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={siteSchema} />
+        {children}
+      </body>
     </html>
   );
 }

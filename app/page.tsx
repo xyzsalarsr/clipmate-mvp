@@ -11,9 +11,30 @@ import {
 } from "@/components/Visuals";
 import {
   CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
-  REFUND_POLICY, SUBHEADLINE,
+  PRICES, REFUND_POLICY, SITE_URL, SUBHEADLINE,
 } from "@/lib/config";
 import { PlanButton, GumroadScript } from "@/components/PlanButton";
+import { JsonLd } from "@/components/JsonLd";
+
+// Only the Pilot price is in the offer: Growth and Scale prices are not final yet.
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SITE_URL}/#service`,
+  name: "Clipmate podcast clips",
+  serviceType: "Podcast-to-short-video clip editing",
+  description: SUBHEADLINE,
+  url: `${SITE_URL}/`,
+  provider: { "@id": `${SITE_URL}/#organization` },
+  audience: { "@type": "Audience", audienceType: "Founders, SaaS companies and B2B or marketing podcasts" },
+  offers: {
+    "@type": "Offer",
+    name: "Pilot: 1 vertical short",
+    price: String(PRICES.pilot),
+    priceCurrency: "USD",
+    url: `${SITE_URL}/#offer`,
+  },
+};
 
 const FAQ: [string, string][] = [
   ["Who is Clipmate for?", "Founders, SaaS companies and business or marketing podcasts, usually with 1k to 50k subscribers, who use their show to win customers. If your audience watches YouTube Shorts, TikTok or Instagram Reels, you're in the right place."],
@@ -30,8 +51,10 @@ const FAQ: [string, string][] = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={serviceSchema} />
       <Nav />
 
+      <main>
       {/* ================= HERO ================= */}
       <header className="hero">
         <HeroBackground />
@@ -343,6 +366,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </>
