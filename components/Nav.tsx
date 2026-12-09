@@ -46,7 +46,8 @@ export function Footer() {
           </div>
           <div className="foot-col">
             <h4>Plans</h4>
-            {PLANS.map((p) => <a key={p.id} href="/#offer">{p.name}</a>)}
+            <Link href="/pricing">Pricing</Link>
+            {PLANS.map((p) => <a key={p.id} href="/pricing">{p.name}</a>)}
           </div>
           <div className="foot-col">
             <h4>Company</h4>

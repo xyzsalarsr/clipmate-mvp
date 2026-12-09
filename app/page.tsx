@@ -188,7 +188,7 @@ export default function Home() {
             <br />
             <span className="hl">Scale when it works.</span>
           </h2>
-          <p className="lead">Same editors and quality on every plan. {CANCEL_POLICY}</p>
+          <p className="lead">Same editors and quality on every plan. {CANCEL_POLICY} <Link href="/pricing">Compare plans in detail</Link>.</p>
         </div>
         <div className="wrap offer-grid plans">
           {PLANS.map((plan) => (

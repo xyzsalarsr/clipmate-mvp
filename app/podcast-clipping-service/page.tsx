@@ -165,7 +165,7 @@ export default function PodcastClippingService() {
           <div className="wrap center">
             <p className="eyebrow">Pricing</p>
             <h2>Start with one clip. <span className="hl">Scale when it works.</span></h2>
-            <p className="lead">{CANCEL_POLICY}</p>
+            <p className="lead">{CANCEL_POLICY} <Link href="/pricing">Compare plans in detail</Link>.</p>
           </div>
           <div className="wrap offer-grid plans">
             {PLANS.map((plan) => (
