@@ -200,7 +200,9 @@ export default function AiClipperVsHumanEditor() {
             </p>
             <p>
               For a direct look at one popular tool, read{" "}
-              <Link href="/compare/opus-clip-alternative">Clipmate vs Opus Clip</Link>.
+              <Link href="/compare/opus-clip-alternative">Clipmate vs Opus Clip</Link>. For how to pick and use
+              clips that bring in buyers, see our guide to{" "}
+              <Link href="/podcast-clips-for-lead-generation">podcast clips for lead generation</Link>.
             </p>
           </article>
         </section>

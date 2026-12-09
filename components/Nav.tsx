@@ -52,6 +52,7 @@ export function Footer() {
           <div className="foot-col">
             <h4>Company</h4>
             <Link href="/podcast-clipping-service">Podcast clipping service</Link>
+            <Link href="/podcast-clips-for-lead-generation">Podcast clips for lead generation</Link>
             <Link href="/compare/opus-clip-alternative">Clipmate vs Opus Clip</Link>
             <Link href="/ai-clipper-vs-human-editor">AI clipper vs human editor</Link>
             <a href="/#process">How it works</a>
