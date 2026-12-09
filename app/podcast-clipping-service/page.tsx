@@ -157,6 +157,9 @@ export default function PodcastClippingService() {
               <ul><li>Takes time to find and test</li><li>Quality varies</li><li>Availability can change</li><li>You brief each new editor on your brand</li></ul>
             </div>
           </div>
+          <p className="center form-note" style={{ marginTop: 20 }}>
+            <Link href="/compare/opus-clip-alternative">Read the full Clipmate vs Opus Clip comparison</Link>
+          </p>
         </section>
 
         <CaseStudy />

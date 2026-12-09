@@ -244,6 +244,8 @@ export default function Home() {
 
       <p className="center form-note" style={{ marginTop: -64, marginBottom: 64 }}>
         <Link href="/podcast-clipping-service">How our podcast clipping service works</Link>
+        {" · "}
+        <Link href="/compare/opus-clip-alternative">Clipmate vs Opus Clip</Link>
       </p>
 
       {/* ================= PROCESS ================= */}

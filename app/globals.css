@@ -510,6 +510,11 @@ footer { background: linear-gradient(180deg, #ffeadf 0%, #f4f2fb 30%, #fff 100%)
 .plan-table tbody th { text-align: left; font-weight: 500; color: var(--ink); }
 .plan-table td { color: var(--muted); }
 .plan-table th:last-child, .plan-table td:last-child { background: rgba(46, 124, 246, .05); }
+/* Comparison table: highlight our column (the first data column) instead of the last. */
+.compare-table th:last-child, .compare-table td:last-child { background: none; }
+.compare-table th:nth-child(2), .compare-table td:nth-child(2) { background: rgba(46, 124, 246, .05); color: var(--ink); }
+.compare-table td { text-align: left; }
+.compare-table thead th { text-align: left; }
 
 /* ================= 404 ================= */
 .nf { min-height: 100vh; padding-bottom: 72px; }
