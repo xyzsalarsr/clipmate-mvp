@@ -29,7 +29,7 @@ function LiteYouTube({ video }: { video: Video }) {
       ) : (
         <button type="button" onClick={() => setPlay(true)} aria-label={`Play: ${video.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Thumbnail: ${video.title}`} loading="lazy" decoding="async" />
+          <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Thumbnail: ${video.title}`} width={480} height={360} loading="lazy" decoding="async" />
           <span className="yt-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
           </span>
