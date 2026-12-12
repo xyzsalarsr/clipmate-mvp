@@ -12,6 +12,8 @@ const DESCRIPTION =
   "Opus Clip is AI software you run yourself. Clipmate Studio is a done-for-you service where a human editor picks the moments your buyers care about. Compare the two.";
 /** Competitor details below were checked against public sources on this date. Re-check before editing. */
 const CHECKED = "December 2026";
+/** Last real content change. Only move this when the page content changes. */
+const MODIFIED = "2026-12-12";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -33,6 +35,7 @@ const schema = {
       inLanguage: "en",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#service` },
+      dateModified: MODIFIED,
       breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
     },
     {
@@ -50,11 +53,11 @@ const ROWS: [string, string, string][] = [
   ["What it is", "A done-for-you clipping service", "Self-serve AI clipping software"],
   ["Who picks the moments", "A human editor who knows your buyer", "AI, ranked by a virality score"],
   ["Your work per episode", "Send a link and who your buyer is", "Upload, review, edit and export the clips"],
-  ["Captions and branding", "Done for you on every clip", "AI captions and brand templates you set up"],
+  ["Captions and branding", "Done for you on every clip", "AI captions and caption templates you set up"],
   ["How many clips", "Hand-picked shorts, unlimited on monthly plans (one at a time)", "Many clips from each upload"],
-  ["Speed", "First clips in 3 business days", "Minutes after you upload"],
+  ["Speed", "First clips in 3 business days", "Software runs on your upload; you then review and export"],
   ["Changes", "1 revision round per short", "You make edits yourself"],
-  ["Pricing model", `From $${LOWEST_PRICE} for one clip, then monthly plans`, "Free tier, then monthly plans paid in credits"],
+  ["Pricing model", `From $${LOWEST_PRICE} for one clip, then monthly plans`, "Free plan, then Starter at $15/mo and Pro at $29/mo; Business is custom"],
 ];
 
 const FAQ: [string, string][] = [
@@ -121,8 +124,10 @@ export default function OpusClipAlternative() {
               </table>
             </div>
             <p className="center form-note" style={{ marginTop: 14 }}>
-              Opus Clip details checked against public sources in {CHECKED}. Plans change often: see{" "}
-              <a href="https://www.opus.pro/pricing" target="_blank" rel="noopener nofollow">their pricing page</a> for current prices.
+              Opus Clip details from{" "}
+              <a href="https://www.opus.pro/pricing" target="_blank" rel="noopener nofollow">their pricing page</a>, as of {CHECKED}.
+              Its free plan adds a watermark to animated caption templates and keeps exports for 3 days. Plans change
+              often, so check the page for current prices. Updated <time dateTime={MODIFIED}>December 12, 2026</time>.
             </p>
           </div>
         </section>
@@ -181,6 +186,10 @@ export default function OpusClipAlternative() {
             <Link href="/pricing">See all plans</Link>
             {" · "}
             <Link href="/ai-clipper-vs-human-editor">AI clipper vs human editor</Link>
+            {" · "}
+            <Link href="/blog/podcast-clipping-services-compared">Podcast clipping services compared</Link>
+            {" · "}
+            <Link href="/blog/what-is-a-clipping-agency">What is a clipping agency?</Link>
           </p>
         </section>
 
