@@ -93,7 +93,8 @@ export default function PodcastClippingService() {
               <span className="hl">with a real editor.</span>
             </h1>
             <p className="lead">
-              Clipmate Studio is a done-for-you podcast clipping service. You send an episode, and a human editor picks the
+              Clipmate Studio is a done-for-you podcast clipping service for founders, SaaS companies and B2B podcasts. You
+              send an episode, and a human editor picks the
               moments your buyers care about and cuts them into vertical shorts for YouTube, TikTok and Instagram.
             </p>
             <div className="hero-ctas">
