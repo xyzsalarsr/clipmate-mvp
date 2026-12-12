@@ -1,11 +1,11 @@
 # Content and SEO log
 
-One entry per monthly run, newest at the top. The run reads this first.
+One entry per weekly run (dated YYYY-MM-DD), newest at the top. The run reads this first and counts this month's new URLs against the limit of 3.
 
 Format:
 
 ```
-## YYYY-MM
+## YYYY-MM-DD
 New pages:
 - /path: title. Target query: "...". Original asset: ...
 Refreshed:

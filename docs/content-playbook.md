@@ -1,6 +1,6 @@
 # Clipmate Studio content and SEO playbook
 
-This is the rulebook for the monthly content and SEO run. The agent definition in
+This is the rulebook for the weekly content and SEO run. The agent definition in
 `.claude/agents/content-seo.md` points here. Read it in full before every run.
 
 The model is clipwing.pro's structure (blog, comparisons, free tools, changelog), not its volume
@@ -16,16 +16,20 @@ never sees a burst of thin pages.
 What we sell: a human editor picks the moments buyers care about and cuts vertical shorts.
 Plans and policies live in `lib/config.ts`. Never restate a price or policy by hand: import it.
 
-## 2. Monthly quota (hard limits)
+## 2. Weekly run, monthly limits (hard limits)
 
-Each run ships **at most 3 new URLs** and does **one refresh**:
+The run happens **every Monday** and does **one job per run**:
 
-| Slot | Every month | Notes |
-|---|---|---|
-| New article in `/blog` | 2 | From the backlog in section 7 |
-| Refresh one existing page | 1 | Oldest `MODIFIED` date first. Real improvements only. |
-| Free tool OR comparison page | 1, every other month (odd months) | Counts toward the 3 new URLs |
-| Changelog entry | Only if something real shipped | Not a URL quota filler |
+| Run | Job |
+|---|---|
+| The last Monday of the month | Refresh one existing page (oldest `MODIFIED` first, real improvements only) |
+| Every other Monday | One new page from the backlog in section 7 (article, free tool or comparison) |
+
+Monthly limits, counted from `docs/content-log.md` across the calendar month:
+- **At most 3 new URLs a month.** If 3 already shipped this month, refresh a page instead.
+- At most 1 free tool or comparison page a month.
+- Changelog entries only if something real shipped. Never a quota filler.
+- A month with 5 Mondays still stops at 3 new URLs; use the spare run for a second refresh or skip it.
 
 If a page cannot meet the quality bar in section 3, **ship fewer pages**. Zero new pages with a
 good refresh is a successful month. Never pad to hit the number.
@@ -97,10 +101,10 @@ Use `app/podcast-clips-for-lead-generation/page.tsx` as the template for article
 - Page around the tool: what it does, how to use it, and a short guide. Path `/tools/<slug>`,
   with an index at `/tools` once there are two.
 
-## 5. The monthly run, step by step
+## 5. The weekly run, step by step
 
 1. `git pull` on master. Read `docs/content-log.md` to see what was done before.
-2. Pick this month's work from the backlog (section 7) and the refresh candidate.
+2. Decide this run's one job (section 2): the next backlog item (section 7), or the refresh candidate on the last Monday of the month or when 3 new URLs already shipped this month.
 3. For each new page: WebSearch the query, read the top results, write down the angle and the
    original asset before writing a word. If there is no clear angle, skip it.
 4. Write the page following sections 3 and 4.
@@ -112,7 +116,7 @@ Use `app/podcast-clips-for-lead-generation/page.tsx` as the template for article
    preview is running, stop it before building, then start it again.
 8. Preview each new or changed page (launch config `site`, port 3000): it renders, no console
    errors, title and description correct.
-9. Append this month's entry to `docs/content-log.md` (format in that file).
+9. Append this run's entry (dated YYYY-MM-DD) to `docs/content-log.md` (format in that file).
 10. Commit each page separately with a clear message, ending with the co-author line, and push to
     master. Never push a failing build. If something cannot be fixed, revert it and log why.
 

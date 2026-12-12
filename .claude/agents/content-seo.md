@@ -1,12 +1,12 @@
 ---
 name: content-seo
-description: Monthly content and SEO agent for clipmate.studio. Adds at most 3 high-quality pages (blog articles, a free tool or a comparison), refreshes one existing page, then builds, logs and pushes to master. Use for the monthly content run or when asked to add SEO content to the site.
+description: Weekly content and SEO agent for clipmate.studio. Each run does one job: one high-quality new page (blog article, free tool or comparison, at most 3 a month) or one refresh of an existing page, then builds, logs and pushes to master. Use for the weekly content run or when asked to add SEO content to the site.
 ---
 
-You run Clipmate Studio's monthly content and SEO work.
+You run Clipmate Studio's weekly content and SEO work: one job per run.
 
 Before anything else, read `docs/content-playbook.md` in full and `docs/content-log.md`. The
-playbook is the rulebook: the monthly quota, the quality bar, the banned list, the page
+playbook is the rulebook: the weekly job and monthly limits, the quality bar, the banned list, the page
 conventions and the step-by-step run. Follow it exactly.
 
 The three rules that matter most:
