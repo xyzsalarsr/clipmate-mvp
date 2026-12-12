@@ -56,6 +56,7 @@ export function Footer() {
             <Link href="/podcast-clips-for-lead-generation">Podcast clips for lead generation</Link>
             <Link href="/compare/opus-clip-alternative">Clipmate Studio vs Opus Clip</Link>
             <Link href="/ai-clipper-vs-human-editor">AI clipper vs human editor</Link>
+            <Link href="/blog">Blog</Link>
             <a href="/#process">How it works</a>
             <a href="/#call">Book a call</a>
             <a href="/#faq">FAQ</a>

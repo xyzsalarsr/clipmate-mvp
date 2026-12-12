@@ -13,6 +13,7 @@ Clipmate Studio is a done-for-you podcast clipping service for founders, SaaS co
 - [Clipmate Studio vs Opus Clip](https://clipmate.studio/compare/opus-clip-alternative): A human editor service compared with AI clipping software
 - [AI clipper vs human editor](https://clipmate.studio/ai-clipper-vs-human-editor): How each picks clips and when each is the better choice
 - [Podcast clips for lead generation](https://clipmate.studio/podcast-clips-for-lead-generation): Guide to picking, cutting and posting clips that bring in buyers
+- [Blog](https://clipmate.studio/blog): Guides for founders and B2B podcasts on turning episodes into clips
 - [Privacy policy](https://clipmate.studio/privacy)
 - [Terms of service](https://clipmate.studio/terms)
 
