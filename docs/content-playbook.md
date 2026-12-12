@@ -136,8 +136,6 @@ Bottom of funnel first. Tick an item by moving it to the log, not by deleting th
 
 | # | Type | Working title | Target query | Angle / original asset |
 |---|---|---|---|---|
-| 1 | Article | Podcast Clipping Services Compared | podcast clipping services | Table built from each service's official site: who edits (human or AI), pricing model, turnaround, revisions. Dated "as of". |
-| 2 | Article | What Is a Clipping Agency (and Do You Need One)? | what is a clipping agency | Decision checklist: DIY vs AI tool vs freelancer vs agency, by show size and time. |
 | 3 | Tool | YouTube Shorts / TikTok / Reels Safe Zone Checker | shorts safe zone | Upload a frame locally, overlay each platform's UI zones. Client-side. |
 | 4 | Article | How Much Does a Short-Form Video Editor Cost? | short form video editor cost | Cost ranges only from public, linked price pages. Time-per-clip breakdown from our own process. |
 | 5 | Article | Unlimited Video Editing Services: How They Work | unlimited video editing service | Explain the one-active-request model honestly, with its trade-offs. Uses `UNLIMITED_POLICY`. |
