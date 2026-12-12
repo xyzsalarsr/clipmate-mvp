@@ -51,7 +51,7 @@ const ROWS: [string, string, string][] = [
   ["Who picks the moments", "A human editor who knows your buyer", "AI, ranked by a virality score"],
   ["Your work per episode", "Send a link and who your buyer is", "Upload, review, edit and export the clips"],
   ["Captions and branding", "Done for you on every clip", "AI captions and brand templates you set up"],
-  ["How many clips", "1 to 16 hand-picked shorts a month", "Many clips from each upload"],
+  ["How many clips", "Hand-picked shorts, unlimited on monthly plans (one at a time)", "Many clips from each upload"],
   ["Speed", "First clips in 3 business days", "Minutes after you upload"],
   ["Changes", "1 revision round per short", "You make edits yourself"],
   ["Pricing model", `From $${LOWEST_PRICE} for one clip, then monthly plans`, "Free tier, then monthly plans paid in credits"],

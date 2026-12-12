@@ -26,6 +26,11 @@ export const DELIVERY_FULL_EPISODE = "Full episode edits in 5 business days.";
 export const CANCEL_POLICY = "Monthly plans: cancel anytime, no contracts.";
 export const FULL_EPISODE_EDIT =
   "Full episode edit (up to 60 min): filler and long pauses removed, audio cleanup, intro and outro, delivered as a 16:9 file.";
+/** How the unlimited monthly plans work. */
+export const UNLIMITED_POLICY =
+  "Unlimited requests, one at a time: add as many as you like to your queue, and we start the next one as soon as the current one is delivered.";
+/** What one request is. */
+export const REQUEST_DEFINITION = "A request is one vertical short. On Scale, a full episode edit also counts as one request.";
 
 // ---------- Prices (USD) ----------
 export const PRICES = {
@@ -77,12 +82,13 @@ export const PLANS: Plan[] = [
     price: PRICES.growth,
     billing: "per month",
     pitch: "A steady flow of clips from every episode.",
-    short: "8 shorts a month",
+    short: "Unlimited shorts, one at a time",
     features: [
-      "8 vertical shorts per month (9:16), ready for YouTube, TikTok and Instagram",
+      "Unlimited vertical shorts (9:16), ready for YouTube, TikTok and Instagram",
+      "1 active request at a time: the next starts when the last is delivered",
       "Captions, b-roll and your branding",
       "1 revision round per short",
-      "First clips in 3 business days",
+      "First clip in 3 business days",
       "Cancel anytime",
     ],
     cta: `Start Growth · $${PRICES.growth}/mo`,
@@ -94,10 +100,10 @@ export const PLANS: Plan[] = [
     price: PRICES.scale,
     billing: "per month",
     pitch: "Your podcast, fully handled.",
-    short: "16 shorts + episode edit",
+    short: "Unlimited shorts + episode edits",
     features: [
       "Everything in Growth, plus:",
-      "8 more shorts (16 per month)",
+      "Unlimited full episode edits, in the same one-at-a-time queue",
       FULL_EPISODE_EDIT,
       "We post for you on YouTube Shorts, TikTok and Instagram Reels. LinkedIn on request.",
       "Monthly performance report",

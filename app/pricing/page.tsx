@@ -7,14 +7,14 @@ import { HeroBackground } from "@/components/Visuals";
 import { PlanButton, GumroadScript } from "@/components/PlanButton";
 import {
   CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, LOWEST_PRICE, PLANS, PRICES, REFUND_POLICY,
-  SITE_NAME, SITE_URL,
+  REQUEST_DEFINITION, SITE_NAME, SITE_URL, UNLIMITED_POLICY,
 } from "@/lib/config";
 
 const PATH = "/pricing";
 const PAGE_URL = `${SITE_URL}${PATH}`;
 const TITLE = "Pricing: Podcast Clips From $" + LOWEST_PRICE;
 const DESCRIPTION =
-  `Clipmate Studio pricing: one vertical short for $${PRICES.pilot}, 8 shorts a month for $${PRICES.growth}, or 16 shorts plus a full episode edit for $${PRICES.scale}. Human editor, no contracts.`;
+  `Clipmate Studio pricing: one short for $${PRICES.pilot}, or unlimited shorts (one at a time) from $${PRICES.growth}/mo. Scale adds full episode edits. Human editor, no contracts.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,25 +49,31 @@ const schema = {
   ],
 };
 
-/** Shorts per plan, for the cost-per-short line. */
-const SHORTS: Record<string, number> = { pilot: 1, growth: 8, scale: 16 };
-const perShort = (price: number, n: number) => `$${(price / n).toFixed(price % n === 0 ? 0 : 2)}`;
+/** Line under each price. */
+const PRICE_NOTE: Record<string, string> = {
+  pilot: "Single clip, no subscription",
+  growth: "Unlimited shorts, one at a time",
+  scale: "Unlimited shorts and episode edits",
+};
 
 const ROWS: [string, string, string, string][] = [
-  ["Vertical shorts (9:16)", "1", "8 / month", "16 / month"],
+  ["Vertical shorts (9:16)", "1", "Unlimited", "Unlimited"],
+  ["Active requests at a time", "—", "1", "1"],
   ["Billing", "One-time", "Monthly", "Monthly"],
   ["Human editor picks the moments", "✓", "✓", "✓"],
   ["Captions and your branding", "✓", "✓", "✓"],
   ["B-roll", "—", "✓", "✓"],
   ["Revision rounds", "1", "1 per short", "1 per short"],
-  ["Full episode edit (up to 60 min, 16:9)", "—", "—", "✓"],
+  ["Full episode edits (up to 60 min, 16:9)", "—", "—", "Unlimited"],
   ["We post to Shorts, TikTok and Reels", "—", "—", "✓"],
   ["Monthly performance report", "—", "—", "✓"],
   ["Delivery", "3 business days", "3 business days", "3 business days"],
 ];
 
 const FAQ: [string, string][] = [
-  ["How much does a podcast clip cost?", `A single edited short is $${PRICES.pilot} on the Pilot plan. On Growth it works out to ${perShort(PRICES.growth, 8)} per short, and Scale adds a full episode edit and posting on top of 16 shorts.`],
+  ["How much does a podcast clip cost?", `A single edited short is $${PRICES.pilot} on the Pilot plan. Growth is $${PRICES.growth} a month for unlimited shorts, and Scale is $${PRICES.scale} a month and adds full episode edits and posting.`],
+  ["What does unlimited mean?", `${UNLIMITED_POLICY} ${REQUEST_DEFINITION} There is no monthly cap. How many you get depends on how fast you approve each one.`],
+  ["Why one request at a time?", "One editor works on your show with full attention, so every clip gets the same care. While one is being edited, you can line up as many as you like."],
   ["Is this a subscription?", "Pilot is a one-time payment. Growth and Scale are monthly memberships billed through Gumroad. Cancel anytime from your receipt email or Gumroad library. Your plan stays active until the end of the paid month."],
   ["How do I pay?", "Checkout is on Gumroad: card, Apple Pay or PayPal. After paying you get a link to send us your episode."],
   ["Can I try before I commit?", `Yes. Start with the Pilot: one clip from your own episode for $${PRICES.pilot}, no subscription.`],
@@ -110,9 +116,7 @@ export default function Pricing() {
                   <span className="now">${plan.price}</span>
                   <span className="save">{plan.billing}</span>
                 </div>
-                <p className="per-short">
-                  {SHORTS[plan.id] > 1 ? `${perShort(plan.price, SHORTS[plan.id])} per short` : "Single clip, no subscription"}
-                </p>
+                <p className="per-short">{PRICE_NOTE[plan.id]}</p>
                 <ul className="checks">
                   {plan.features.map((f) => <li key={f} className={f.endsWith(":") ? "lead-in" : undefined}>{f}</li>)}
                 </ul>

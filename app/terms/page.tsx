@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import {
   CANCEL_POLICY, COMPANY_NAME, CONTACT_EMAIL, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, REFUND_POLICY,
+  REQUEST_DEFINITION, UNLIMITED_POLICY,
 } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -37,7 +38,8 @@ export default function Terms() {
       <ul>
         <li>All payments are processed by Gumroad. Gumroad&apos;s own terms apply to the payment itself.</li>
         <li>The Pilot plan is a one-time payment.</li>
-        <li>Growth and Scale are billed monthly. {CANCEL_POLICY} Cancelling stops the next charge; the current month&apos;s clips are still delivered.</li>
+        <li>Growth and Scale are billed monthly. {CANCEL_POLICY} Cancelling stops the next charge; the request in progress is still delivered.</li>
+        <li>Growth and Scale: {UNLIMITED_POLICY} {REQUEST_DEFINITION}</li>
       </ul>
 
       <h2>Refunds</h2>

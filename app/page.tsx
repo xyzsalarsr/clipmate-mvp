@@ -12,7 +12,7 @@ import {
 } from "@/components/Visuals";
 import {
   CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
-  PRICES, REFUND_POLICY, SITE_URL, SUBHEADLINE,
+  PRICES, REFUND_POLICY, REQUEST_DEFINITION, SITE_URL, SUBHEADLINE, UNLIMITED_POLICY,
 } from "@/lib/config";
 import { PlanButton, GumroadScript } from "@/components/PlanButton";
 import { JsonLd } from "@/components/JsonLd";
@@ -41,6 +41,7 @@ const FAQ: [string, string][] = [
   ["Who is Clipmate Studio for?", "Founders, SaaS companies and business or marketing podcasts, usually with 1k to 50k subscribers, who use their show to win customers. If your audience watches YouTube Shorts, TikTok or Instagram Reels, you're in the right place."],
   ["Is this a subscription?", "Pilot is a one-time payment. Growth and Scale are monthly memberships billed through Gumroad. Cancel anytime from your receipt email or Gumroad library. Your plan stays active until the end of the paid month."],
   ["How fast will I get my clips?", `${DELIVERY_CLIPS} ${DELIVERY_FULL_EPISODE} The clock starts when we have your episode.`],
+  ["What does unlimited mean?", `Growth and Scale have no monthly cap. ${UNLIMITED_POLICY} ${REQUEST_DEFINITION}`],
   ["What is a full episode edit?", `Included in Scale. ${FULL_EPISODE_EDIT} ${DELIVERY_FULL_EPISODE}`],
   ["Do I need to pick the moments?", "No. Your editor watches the whole episode and picks the moments your buyers care about: a clear opinion, a sharp story, a useful number. Got favorites? Add them in the notes."],
   ["Who edits my video?", "A real, experienced human editor. Not an AI tool. We review every clip before it reaches you."],

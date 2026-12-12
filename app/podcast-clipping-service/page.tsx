@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { HeroBackground } from "@/components/Visuals";
 import {
   CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, LOWEST_PRICE, PLANS,
-  REFUND_POLICY, SITE_NAME, SITE_URL,
+  REFUND_POLICY, SITE_NAME, SITE_URL, UNLIMITED_POLICY,
 } from "@/lib/config";
 
 const PATH = "/podcast-clipping-service";
@@ -69,7 +69,7 @@ const FAQ: [string, string][] = [
   ["What is a podcast clipping service?", "A team that turns your long episodes into short vertical videos for you. With Clipmate Studio you send the episode and get finished shorts back. There is no software to learn and no moments to pick."],
   ["How is this different from an AI clipping tool?", "AI tools cut on volume, laughter and keywords, and you still review and fix every clip. Our editor picks the moments that answer a real question your customers have, then edits and checks each clip by hand."],
   ["How long does delivery take?", `${DELIVERY_CLIPS} ${DELIVERY_FULL_EPISODE} The clock starts when we have your episode.`],
-  ["How many clips do I get?", "Pilot is 1 short. Growth is 8 shorts a month. Scale is 16 shorts a month plus a full episode edit."],
+  ["How many clips do I get?", `Pilot is 1 short. Growth and Scale are unlimited, with no monthly cap. ${UNLIMITED_POLICY} Scale also includes full episode edits.`],
   ["What can I send?", "Podcast episodes, interviews, webinars and talking-head videos. A Google Drive, Dropbox or YouTube link is all we need."],
   ["Can I ask for changes?", "Yes. Every short includes one revision round. Just reply to the delivery email."],
   ["What if I'm not happy?", REFUND_POLICY],
