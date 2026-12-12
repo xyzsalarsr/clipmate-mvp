@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/ai-clipper-vs-human-editor`, lastModified: new Date("2026-12-09"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/blog`, lastModified: new Date("2026-12-12"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/blog/podcast-clipping-services-compared`, lastModified: new Date("2026-12-12"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/blog/what-is-a-clipping-agency`, lastModified: new Date("2026-12-12"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/about`, lastModified: new Date("2026-12-09"), changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

@@ -15,6 +15,7 @@ Clipmate Studio is a done-for-you podcast clipping service for founders, SaaS co
 - [Podcast clips for lead generation](https://clipmate.studio/podcast-clips-for-lead-generation): Guide to picking, cutting and posting clips that bring in buyers
 - [Blog](https://clipmate.studio/blog): Guides for founders and B2B podcasts on turning episodes into clips
 - [Podcast clipping services compared](https://clipmate.studio/blog/podcast-clipping-services-compared): Five clipping options side by side from their own sites: who picks moments, pricing, turnaround, revisions
+- [What is a clipping agency?](https://clipmate.studio/blog/what-is-a-clipping-agency): The three meanings of clipping agency, clipper networks vs editing services, and a decision checklist
 - [Privacy policy](https://clipmate.studio/privacy)
 - [Terms of service](https://clipmate.studio/terms)
 
