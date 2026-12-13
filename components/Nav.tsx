@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siYoutube } from "simple-icons";
 import { CAL_URL, COMPANY_NAME, CONTACT_EMAIL, PLANS, YOUTUBE_URL } from "@/lib/config";
 
 export function Brand() {
@@ -43,6 +44,11 @@ export function Footer() {
           <div>
             <Brand />
             <p>Vertical clips from your podcast for YouTube, TikTok and Instagram, cut by a real editor. First clips in 3 business days.</p>
+            <div className="foot-social">
+              <a href={YOUTUBE_URL} target="_blank" rel="noopener me" aria-label="Clipmate Studio on YouTube" title="Clipmate Studio on YouTube">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={siYoutube.path} /></svg>
+              </a>
+            </div>
           </div>
           <div className="foot-col">
             <h4>Plans</h4>
@@ -61,7 +67,6 @@ export function Footer() {
             <a href="/#call">Book a call</a>
             <a href="/#faq">FAQ</a>
             <a href={CAL_URL} target="_blank" rel="noopener">Cal.com booking</a>
-            <a href={YOUTUBE_URL} target="_blank" rel="noopener me">YouTube channel</a>
           </div>
           <div className="foot-col">
             <h4>Legal</h4>
