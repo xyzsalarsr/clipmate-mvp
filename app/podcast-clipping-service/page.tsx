@@ -70,6 +70,8 @@ const FAQ: [string, string][] = [
   ["How is this different from an AI clipping tool?", "AI tools cut on volume, laughter and keywords, and you still review and fix every clip. Our editor picks the moments that answer a real question your customers have, then edits and checks each clip by hand."],
   ["How long does delivery take?", `${DELIVERY_CLIPS} ${DELIVERY_FULL_EPISODE} The clock starts when we have your episode.`],
   ["How many clips do I get?", `Pilot is 1 short. Growth and Scale are unlimited, with no monthly cap. ${UNLIMITED_POLICY} Scale also includes full episode edits.`],
+  ["How many clips should I make from one episode?", "It depends on the episode. Your editor watches the whole episode and cuts every moment that answers a real buyer question and makes sense on its own, so a dense episode gives more clips than a light one. A few strong clips do more than many weak ones. On Growth and Scale there is no cap: ask for as many as you like, one request at a time."],
+  ["Do you work with podcasts outside the US?", "Yes. Everything happens online: you send a Google Drive, Dropbox or YouTube link and get your clips back by email, so we work with podcasts anywhere. Captions are in English."],
   ["What can I send?", "Podcast episodes, interviews, webinars and talking-head videos. A Google Drive, Dropbox or YouTube link is all we need."],
   ["Can I ask for changes?", "Yes. Every short includes one revision round. Just reply to the delivery email."],
   ["What if I'm not happy?", REFUND_POLICY],
