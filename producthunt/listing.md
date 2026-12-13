@@ -9,7 +9,7 @@ Turn your podcast into clips that bring in leads
 
 **Topics:** Marketing, Video, B2B, Podcasting
 
-**Pricing:** Paid (Pilot $49 one-time, monthly plans available)
+**Pricing:** Paid (Pilot $24.99 one-time, monthly plans available)
 
 **Description (max 260 chars):**
 Send us your episode. A real editor picks the moments your buyers care about and cuts them into shorts for YouTube, TikTok and Instagram. First clips in 3 business days. Not happy? Full refund within 7 days of delivery.
@@ -41,6 +41,6 @@ So Clipmate works like this:
 2. A real editor picks the moments that sell and cuts them for YouTube, TikTok and Instagram
 3. First clips in 3 business days
 
-You can try it with a single clip for $49. If you like it, the monthly plans keep the clips coming. Not happy? Full refund within 7 days of delivery.
+You can try it with a single clip for $24.99. If you like it, the monthly plans keep the clips coming. Not happy? Full refund within 7 days of delivery.
 
 We'd love your feedback: which episode would you send us first?

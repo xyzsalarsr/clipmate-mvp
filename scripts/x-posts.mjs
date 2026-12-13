@@ -96,7 +96,7 @@ const pages = {
     ${LOGO}
     <div class="pill" style="align-self:flex-start"><b style="background:#ff6154">Live now</b> on Product Hunt</div>
     <h1 style="font-size:80px;line-height:1.02;letter-spacing:-3px;font-weight:600">Turn your podcast into clips that <span class="hl">bring in leads.</span></h1>
-    <p class="muted" style="font-size:28px">Try one clip for <b style="color:#0a1b33">$49</b>. First clips in 3 business days.</p>
+    <p class="muted" style="font-size:28px">Try one clip for <b style="color:#0a1b33">$24.99</b>. First clips in 3 business days.</p>
     <div style="font-size:28px;font-weight:600;color:#2e7cf6">clipmate.studio</div>
   </div>
   <div class="card"><img src="${f("producthunt/01-cover.png")}" style="display:block;width:100%"></div>

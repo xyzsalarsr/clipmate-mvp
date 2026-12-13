@@ -106,7 +106,7 @@ const slides = {
       <h1 style="font-size:72px;margin-top:34px">Turn your podcast into clips<br>that <span class="hl">bring in leads.</span></h1>
       <p class="muted" style="font-size:24px;margin-top:22px">A real editor picks the moments your buyers care about. Shorts for YouTube, TikTok and Instagram.</p>
       <div style="display:flex;gap:12px;margin-top:30px">
-        ${[["Pilot", "$49"], ["Growth", "$390/mo"], ["Scale", "$790/mo"]].map(([n, p], i) =>
+        ${[["Pilot", "$24.99"], ["Growth", "$390/mo"], ["Scale", "$790/mo"]].map(([n, p], i) =>
           `<div style="padding:12px 22px;border-radius:999px;font-size:19px;font-weight:500;${i === 2 ? "background:#2e7cf6;color:#fff" : "background:rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(31,95,214,.12)"}">${n} <b style="font-weight:600">${p}</b></div>`).join("")}
       </div>
     </div>
