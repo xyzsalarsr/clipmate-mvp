@@ -3,7 +3,7 @@
 فرمت: افقی ۱۶:۹، حدود ۷۵ ثانیه، جلوی دوربین (talking head) + چند بی‌رول از اسکرین.
 زبان ویدئو انگلیسیه چون مشتری‌های سایت (فاندرها و پادکست‌های B2B) انگلیسی‌زبانن. یادداشت‌های ضبط فارسیه.
 
-تمام ادعاهای اسکریپت با سایت یکیه: ادیتور انسانی، اولین کلیپ‌ها در ۳ روز کاری، Pilot یک کلیپ ۴۹ دلار، بازگشت کامل پول تا ۷ روز بعد از تحویل. قیمت Growth و Scale عمداً گفته نشده چون هنوز نهایی نیست.
+تمام ادعاهای اسکریپت با سایت یکیه: ادیتور انسانی، اولین کلیپ‌ها در ۳ روز کاری، Pilot یک کلیپ ۲۴٫۹۹ دلار، بازگشت کامل پول تا ۷ روز بعد از تحویل. قیمت Growth و Scale عمداً گفته نشده چون هنوز نهایی نیست.
 
 ---
 
@@ -17,7 +17,7 @@
 | 0:22–0:34 | بی‌رول: تایم‌لاین ادیتور، کلیپی که یه جمله‌ی مشخص رو نگه می‌داره | Here's the difference. AI clipping tools cut on volume and laughter. A real editor watches your whole episode and picks the moments your buyers care about: a clear opinion, a sharp story, a useful number. |
 | 0:34–0:46 | بی‌رول: یک کلیپ ۹:۱۶ تمام‌شده با کپشن و رنگ برند | Every clip gets a strong hook, word-perfect captions, because most people watch on mute, and your colors, fonts and logo. Vertical and ready to post. |
 | 0:46–0:58 | اسکرین‌ریکورد سایت: Plans و فرم /start | How it works: pick a plan, paste your episode link, and your first clips arrive in three business days. One revision round on every short. |
-| 0:58–1:10 | تو | Not sure yet? Start with one clip for forty-nine dollars. If you're not happy, you get a full refund within seven days of delivery. |
+| 0:58–1:10 | تو | Not sure yet? Start with one clip for $24.99. If you're not happy, you get a full refund within seven days of delivery. |
 | 1:10–1:16 | تو + آدرس سایت روی صفحه | Link's below. Send me your next episode at clipmate.studio. |
 
 ### نکته‌های ضبط
@@ -49,7 +49,7 @@
 ```
 Clipmate Studio turns your podcast episode into branded short clips for YouTube Shorts, TikTok and Instagram Reels. A real human editor, not an AI tool, watches the whole episode and picks the moments your buyers care about.
 
-→ Start with one clip for $49: https://clipmate.studio
+→ Start with one clip for $24.99: https://clipmate.studio
 → First clips in 3 business days
 → Not happy? Full refund within 7 days of delivery
 

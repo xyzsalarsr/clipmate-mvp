@@ -41,7 +41,7 @@ Checkout links live in `config/checkout.ts` and come from env vars:
 
 | Env var | Plan |
 |---|---|
-| `NEXT_PUBLIC_GUMROAD_PILOT_URL` | Pilot, one-time $49 |
+| `NEXT_PUBLIC_GUMROAD_PILOT_URL` | Pilot, one-time $24.99 |
 | `NEXT_PUBLIC_GUMROAD_GROWTH_URL` | Growth, Gumroad membership $390/month |
 | `NEXT_PUBLIC_GUMROAD_SCALE_URL` | Scale, Gumroad membership $790/month |
 

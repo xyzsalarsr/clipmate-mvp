@@ -34,7 +34,7 @@ export const REQUEST_DEFINITION = "A request is one vertical short. On Scale, a 
 
 // ---------- Prices (USD) ----------
 export const PRICES = {
-  pilot: 49,
+  pilot: 24.99,
   growth: 390, // TODO: confirm Growth monthly price
   scale: 790, // TODO: confirm Scale monthly price
 } as const;

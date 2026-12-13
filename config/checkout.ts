@@ -14,7 +14,7 @@
 
 const TODO_PREFIX = "TODO_";
 
-/** One-time $49 product. */
+/** One-time $24.99 product. */
 export const PILOT_URL = process.env.NEXT_PUBLIC_GUMROAD_PILOT_URL || "https://salarrismantab.gumroad.com/l/clipmate-pilot";
 /** Gumroad membership, $390 per month. */
 export const GROWTH_URL = process.env.NEXT_PUBLIC_GUMROAD_GROWTH_URL || "https://salarrismantab.gumroad.com/l/clipmate-growth-monthly";
