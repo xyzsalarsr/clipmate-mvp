@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import { CONTACT_EMAIL, HEADLINE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/config";
+import { CONTACT_EMAIL, HEADLINE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, YOUTUBE_URL } from "@/lib/config";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -19,6 +19,7 @@ const siteSchema = {
       description:
         "Clipmate Studio turns podcast episodes into short vertical clips for YouTube, TikTok and Instagram, edited by a real editor.",
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL },
+      sameAs: [YOUTUBE_URL],
     },
     {
       "@type": "WebSite",

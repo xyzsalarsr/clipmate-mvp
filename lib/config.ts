@@ -12,6 +12,9 @@ export const COMPANY_NAME = "Clipmate Studio";
 /** One contact email for the whole site. */
 export const CONTACT_EMAIL = "hello@clipmate.studio";
 
+/** Official YouTube channel. */
+export const YOUTUBE_URL = "https://www.youtube.com/@clipmate.studio";
+
 // ---------- Copy used in several places ----------
 export const HEADLINE = "Turn your podcast into clips that bring in leads.";
 export const SUBHEADLINE =

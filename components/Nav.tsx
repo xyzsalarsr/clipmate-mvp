@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CAL_URL, COMPANY_NAME, CONTACT_EMAIL, PLANS } from "@/lib/config";
+import { CAL_URL, COMPANY_NAME, CONTACT_EMAIL, PLANS, YOUTUBE_URL } from "@/lib/config";
 
 export function Brand() {
   return (
@@ -61,6 +61,7 @@ export function Footer() {
             <a href="/#call">Book a call</a>
             <a href="/#faq">FAQ</a>
             <a href={CAL_URL} target="_blank" rel="noopener">Cal.com booking</a>
+            <a href={YOUTUBE_URL} target="_blank" rel="noopener me">YouTube channel</a>
           </div>
           <div className="foot-col">
             <h4>Legal</h4>
