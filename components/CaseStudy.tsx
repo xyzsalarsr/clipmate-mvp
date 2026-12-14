@@ -39,7 +39,7 @@ function LiteYouTube({ video }: { video: Video }) {
   );
 }
 
-export function CaseStudy() {
+export function CaseStudy({ cta = { href: "#offer", label: "See plans" } }: { cta?: { href: string; label: string } } = {}) {
   return (
     <section id="results" style={{ paddingTop: 0 }}>
       <div className="wrap center">
@@ -99,7 +99,7 @@ export function CaseStudy() {
       </div>
 
       <div className="wrap center" style={{ marginTop: 32 }}>
-        <a href="#offer" className="btn btn-primary btn-lg">See plans</a>
+        <a href={cta.href} className="btn btn-primary btn-lg">{cta.label}</a>
       </div>
     </section>
   );

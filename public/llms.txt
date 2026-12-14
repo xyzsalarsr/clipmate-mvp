@@ -9,6 +9,7 @@ Clipmate Studio is a done-for-you podcast clipping service for founders, SaaS co
 - [Home](https://clipmate.studio/): Service overview, plans, process and FAQ
 - [Podcast clipping service](https://clipmate.studio/podcast-clipping-service): What is included and how it works
 - [Pricing](https://clipmate.studio/pricing): Plans compared, starting at $24.99 for one clip
+- [Our work](https://clipmate.studio/work): Case studies with real clips and results, including one Short that reached 2.4M views and +1.7K subscribers
 - [About](https://clipmate.studio/about): Who runs Clipmate Studio and how we work
 - [Clipmate Studio vs Opus Clip](https://clipmate.studio/compare/opus-clip-alternative): A human editor service compared with AI clipping software
 - [AI clipper vs human editor](https://clipmate.studio/ai-clipper-vs-human-editor): How each picks clips and when each is the better choice
