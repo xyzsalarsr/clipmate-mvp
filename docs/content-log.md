@@ -19,6 +19,27 @@ Checks: tsc pass/fail, build pass/fail, pages previewed.
 
 ---
 
+## 2026-12-14
+New pages:
+- None. December already has 3 new URLs (/blog, /blog/podcast-clipping-services-compared, /blog/what-is-a-clipping-agency), so this run is a refresh (playbook section 2).
+Refreshed:
+- /podcast-clips-for-lead-generation (oldest MODIFIED, 2026-12-09, tied with /ai-clipper-vs-human-editor; chosen as the higher-priority bottom-of-funnel page). Target query: "podcast clips for lead generation". The top results for "podcast clips for lead generation B2B" are vendor blogs about podcasts in general; none says which next step fits which clip or how to track clips. Changes:
+  - New original asset: "Match the next step to the moment" table, mapping the page's five moment types to what the viewer is thinking and the next step that fits.
+  - New section "Make the link clickable on YouTube Shorts": links in Shorts descriptions and comments are not clickable, use the related video setting (clickable link below the channel handle; needs advanced feature access; video must be public or unlisted). Sources: YouTube Help answer 13748639 and 14075157, read 2026-12-14, dated "as of December 2026".
+  - New "Tag every clip link the same way": a UTM naming scheme for clips, based on Google Analytics Help answer 10917952 (always set utm_source, utm_medium, utm_campaign; values are case sensitive; utm_content tells creatives apart).
+  - Removed an unsourced claim ("Many people watch with the sound off"); captions line now states the reason without a statistic.
+  - Linked both December blog posts. Meta description rewritten to 158 characters (was under 150). MODIFIED, visible "Updated" date, sitemap date and llms.txt line updated.
+Skipped or removed from backlog:
+- New page (backlog #3, Shorts safe zone checker): monthly limit of 3 new URLs reached. It stays next in the backlog for January.
+- Changelog: nothing new shipped to customers.
+For the owner:
+- PRICES.growth and PRICES.scale in lib/config.ts still carry "TODO: confirm" comments (unchanged, not touched).
+- Track "podcast clips for lead generation" in Search Console to see whether the refresh moves it.
+- 2026-12-28 is the last Monday of December: that run is another refresh (/ai-clipper-vs-human-editor is the next oldest).
+Checks: tsc pass, build pass, page previewed in the dev server (launch config "site") on desktop and 375px mobile: renders, no console errors, no horizontal overflow, title, description and dateModified correct.
+
+---
+
 ## 2026-12
 New pages:
 - /blog: blog index (first run), listing posts from data/posts.ts. Blog link added to the footer, /blog added to sitemap and llms.txt.
