@@ -18,6 +18,7 @@
 | ۴. یوتیوب | ویدئوی آموزشی با توضیحات و لینک | هفته‌ای ۱ ویدئو |
 | ۵. لینک‌سازی | دایرکتوری‌ها، مهمان پادکست، مقاله‌ی مهمان، نقل‌قول برای خبرنگارها | هفته‌ای ۲ تا ۳ ساعت |
 | ۶. جستجوی AI | ChatGPT، Perplexity، AI Overviews | نتیجه‌ی بخش‌های ۳ تا ۵ |
+| ۷. پیشنهاد شدن در AI | لیست اوت‌ریچ مقاله‌های «بهترین‌ها» + تست ماهانه | هفته‌ای ۳ تا ۵ ایمیل، ماهی ۱۵ دقیقه تست |
 
 ---
 
@@ -144,6 +145,88 @@
 - ردیت، یوتیوب، دایرکتوری‌ها و مقاله‌های مهمان همون جاهایی‌ان که AI ازشون نقل می‌کنه.
 - همه‌جا یه جمله‌ی ثابت درباره‌ی Clipmate بگو: «Clipmate Studio is a human-led podcast clipping service for founders and B2B podcasts». AI وقتی یه توصیف رو همه‌جا ببینه، اون رو تکرار می‌کنه.
 - ماهی یک بار از ChatGPT و Perplexity بپرس «best podcast clipping service for B2B podcasts» و ببین اسمت میاد یا نه.
+
+---
+
+## ۷. پیشنهاد شدن در ChatGPT و Claude (GEO) و لیست اوت‌ریچ
+
+وقتی کسی از ChatGPT یا Claude می‌پرسه «best podcast clipping service»، AI همون لحظه وب رو می‌گرده و چند صفحه‌ی اول رو خلاصه می‌کنه. پس راه اصلی اینه: **اسمت توی همون صفحه‌هایی باشه که AI می‌خونه.**
+
+### سؤال‌هایی که هدفمونن (باریک، نه «بهترین سایت ادیت»)
+- best podcast clipping service
+- best podcast clipping service for B2B podcasts
+- Opus Clip alternative with human editors
+- done-for-you podcast clips / podcast repurposing service
+- who can turn my podcast into shorts
+
+### نتیجه‌ی جستجو (۱۴ دسامبر ۲۰۲۶)
+- **بیشتر نتیجه‌ها لیست «بهترین ابزار AI» هستن** (Opus Clip، Descript، Vizard، Klap، Riverside...) و تقریباً همه رو خود شرکت‌های ابزار نوشتن. اون‌ها سرویس رقیب رو اضافه نمی‌کنن.
+- **برای «سرویس انسانی» تقریباً هیچ مقاله‌ی مستقلی نیست.** این فرصته: مقاله‌ی خودمون ([/blog/podcast-clipping-services-compared](https://clipmate.studio/blog/podcast-clipping-services-compared)) و صفحه‌ی [/compare/opus-clip-alternative](https://clipmate.studio/compare/opus-clip-alternative) دقیقاً همین جای خالی رو پر می‌کنن. باید بهشون لینک بیرونی برسه.
+- AI معمولاً این‌ها رو هم برای سؤال‌های «سرویس» نقل می‌کنه: Fiverr، Upwork، Clutch، Medium و ردیت.
+
+### لیست اوت‌ریچ
+
+**دسته‌ی A: نویسنده‌ی مستقل، شانس واقعی** (ایمیل شخصی + کیس /work + پیشنهاد یک کلیپ رایگان برای تست)
+
+| # | مقاله | چرا | وضعیت |
+|---|---|---|---|
+| 1 | [Best Podcast Clip Makers: 10 Tools Compared](https://www.lilachbullock.com/best-podcast-clip-makers/) (Lilach Bullock) | بلاگر مارکتینگ مستقل؛ پیشنهاد کن یه بخش «اگه نمی‌خوای خودت کلیپ کنی» اضافه کنه | ☐ |
+| 2 | [Top 27 Best Podcast Editing Services and Agencies](https://medium.com/podcast-clubhouse/top-27-best-podcast-editing-services-and-agencies-a7689ccfdbf2) (Medium، Podcast Clubhouse) | لیست سرویس‌هاست، نه ابزار؛ Medium رو AI زیاد نقل می‌کنه | ☐ |
+| 3 | [Top 25+ Podcast Production Companies](https://jake-jorgovan-personal.squarespace.com/blog/top-podcast-production-companies) (Jake Jorgovan) | بلاگ شخصی، لیست شرکت‌ها، هر سال به‌روز می‌شه | ☐ |
+| 4 | [Best Podcast Agencies of 2026](https://influencermarketinghub.com/podcast-marketing-agencies/) (Influencer Marketing Hub) | سایت بزرگ؛ دنبال فرم «submit your agency» بگرد | ☐ |
+| 5 | [21 Podcast Production Agencies for 2026](https://www.webtonic.io/blog/best-podcast-production-agencies) (Webtonic) | لیست آژانس‌ها | ☐ |
+| 6 | [9 Best AI Podcast Clip Generators](https://www.overseeros.com/blog/best-ai-podcast-clip-generators) (Overseer OS) | لیست ابزاره؛ پیشنهاد بخش «human alternative» | ☐ |
+| 7 | [8 best AI podcast clipping tools](https://kompozy.io/roundups/best-ai-podcast-clipping-tools-2026) (Kompozy) | سایت roundup؛ ببین فرم ثبت محصول داره یا نه | ☐ |
+| 8 | [7 Best AI Podcast Clippers](https://brightseotools.com/post/Best-AI-Podcast-Clippers-Auto-Clip-Your-Episodes-in-Minutes) (Bright SEO Tools) | سایت محتوا؛ شانس متوسط | ☐ |
+| 9 | [Best AI Podcast Clipping Tools](https://shitshorts.com/guides/best-podcast-clipping-tools) | بررسی کن مستقله یا خودش ابزار داره | ☐ |
+| 10 | [Best AI Podcast Clip Generator: Top 11 Tested](https://www.foximusic.com/blog/best-ai-podcast-clip-generator/) (Foxi) | بلاگ یه شرکت موسیقی، رقیب مستقیم نیست | ☐ |
+
+**دسته‌ی B: دایرکتوری‌ها، خودت ثبت کن** (AI برای سؤال «سرویس» این‌ها رو نقل می‌کنه)
+
+| کجا | دسته | وضعیت |
+|---|---|---|
+| [Clutch](https://clutch.co/) | Video production / Podcast production (یه سرویس کلیپ مثل Clipfluence اونجا پروفایل داره) | ☐ |
+| [GoodFirms](https://www.goodfirms.co/podcast-production-companies) | Podcast production companies | ☐ |
+| [DesignRush](https://www.designrush.com/agency/audio-production/podcast) | Podcast agencies | ☐ |
+| Fiverr و Upwork | یه گیگ «human-picked podcast clips» با لینک /work. هم مشتری میاره، هم AI این صفحه‌ها رو نقل می‌کنه | ☐ |
+| Medium | خودت یه مقاله‌ی صادقانه بنویس: «How to choose a podcast clipping service» با لینک به مقاله‌ی مقایسه‌ی سایت | ☐ |
+
+**دسته‌ی C: رقیب‌ها، اوت‌ریچ نکن** (فقط بدون AI از کجا جواب میاره)
+opus.pro، reap.video، ssemble، montage.app، podcastor.ai، castmagic، vizard، riverside، contentallies، vidpros، fame.so، podsqueeze. این‌ها لیست‌های «بهترین‌ها» رو برای محصول خودشون می‌نویسن.
+
+### متن ایمیل برای دسته‌ی A
+```
+Subject: A human option for your podcast clip makers list
+
+Hi [name],
+
+I read your "[article title]". Useful breakdown of the AI tools.
+
+One gap I noticed: readers who don't want to clip anything themselves.
+I run Clipmate Studio, a small service where a human editor picks the
+moments and cuts the shorts. One Short we cut reached 2.4M views and
++1.7K subscribers (clipmate.studio/work).
+
+If you update the list, a "done-for-you" option might help those readers.
+Happy to cut a free clip from any podcast you like so you can judge it.
+
+Salar
+```
+کوتاه، شخصی، یه چیز رایگان. هر ایمیل رو با یه جمله‌ی واقعی از همون مقاله شروع کن. یه بار پیگیری بعد از ۷ روز، بیشتر نه.
+
+### پیدا کردن ایمیل نویسنده
+صفحه‌ی About یا Contact سایت، پروفایل X یا لینکدین نویسنده، یا فرم «Write for us / Submit». ایمیل حدسی و ابزار اسکرپ ایمیل نه.
+
+### تست ماهانه (اول هر ماه، ۱۵ دقیقه)
+این ۵ سؤال رو در ChatGPT، Claude و Perplexity بپرس و توی `docs/content-log.md` یادداشت کن:
+1. اسم Clipmate اومد؟ جای چندم؟
+2. به کدوم صفحه‌ها لینک داد؟ صفحه‌ی جدیدی که توی لیست بالا نیست → اضافه‌اش کن.
+3. توصیفش از ما درسته؟ اگه اشتباهه، همون جمله رو روی سایت و پروفایل‌ها واضح‌تر کن.
+
+### قانون‌ها
+- نظر فیک، اکانت فیک ردیت، خرید جایگاه در لیست یا متن مخفی برای AI ممنوع.
+- هیچ‌کس نمی‌تونه «اول شدن در ChatGPT» رو تضمین کنه.
+- انتظار واقعی: ۲ تا ۳ ماه کار مداوم تا برای سؤال‌های باریک دیده بشی.
 
 ---
 
