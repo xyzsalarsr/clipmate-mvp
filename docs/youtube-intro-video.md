@@ -7,7 +7,7 @@
 
 ---
 
-## Script (~187 words, ~75 seconds)
+## Script (~190 words, ~75 seconds)
 
 | Time | On screen | Say |
 |---|---|---|
@@ -17,7 +17,7 @@
 | 0:22–0:35 | بی‌رول: تایم‌لاین ادیتور، اصلاح شروع و کپشن یه کلیپ | AI tools can do this in minutes. But then you can spend hours fixing what they give you. It starts in the wrong place. The captions are wrong. It cuts off mid-sentence. With us, an editor does that work. |
 | 0:35–0:40 | اسکرین‌شات آمار Motive (`public/work/motive-short-analytics.webp`) | We cut one Short for a YouTube creator. It got 2.4 million views. |
 | 0:40–0:46 | بی‌رول: یک کلیپ ۹:۱۶ تمام‌شده با کپشن و رنگ برند | We find the good part, add captions, and use your colors and logo. You just post it. |
-| 0:46–0:58 | اسکرین‌ریکورد سایت: Plans و فرم /start | Here's how it works. Pick a plan and paste your episode link. Your first clips come back in three business days. Want something changed? You get one round of edits on every clip. |
+| 0:46–0:58 | اسکرین‌ریکورد سایت: Plans و فرم /start | Here's how it works. Pick a plan and paste your episode link. Your first clips come back in three business days. Don't like something? Tell us and we'll fix it, up to two times per clip. |
 | 0:58–1:10 | تو | Not sure? Try one clip for $24.99. If you don't like it, tell us within seven days of getting it, and we'll give you all your money back. |
 | 1:10–1:16 | تو + آدرس سایت روی صفحه | The link is below. Send me your next episode. |
 
