@@ -310,6 +310,12 @@ form .btn-primary { width: 100%; }
 
 .card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 32px; box-shadow: var(--shadow-raised); }
 
+/* ================= INTRO VIDEO ================= */
+.intro-video { max-width: 900px; margin-top: 36px; }
+.intro-video .yt { border-radius: 22px; box-shadow: var(--shadow-raised); }
+.intro-video .yt-play { width: 76px; height: 76px; }
+@media (max-width: 640px) { .intro-video .yt-play { width: 48px; height: 48px; } }
+
 /* ================= CASE STUDY ================= */
 .case { display: grid; grid-template-columns: 1.7fr auto 1fr; gap: 22px; align-items: center; margin-top: 44px; max-width: 1000px; }
 .case-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: var(--shadow-soft); }

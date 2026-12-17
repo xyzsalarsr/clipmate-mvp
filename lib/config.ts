@@ -14,6 +14,13 @@ export const CONTACT_EMAIL = "hello@clipmate.studio";
 
 /** Official YouTube channel. */
 export const YOUTUBE_URL = "https://www.youtube.com/@clipmate.studio";
+/** Intro video on the homepage. Facts match the public YouTube page. */
+export const INTRO_VIDEO = {
+  id: "X8tdgbuE58M",
+  title: "Turn Your 1-Hour Podcast Into Clips People Watch",
+  uploadDate: "2026-12-17T08:50:01-08:00",
+  duration: "PT1M10S",
+} as const;
 
 // ---------- Copy used in several places ----------
 export const HEADLINE = "Turn your podcast into clips that bring in leads.";

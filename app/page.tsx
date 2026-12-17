@@ -3,6 +3,7 @@ import { Nav, Footer } from "@/components/Nav";
 import { CalEmbed } from "@/components/CalEmbed";
 import { Founders } from "@/components/Founders";
 import { CaseStudy } from "@/components/CaseStudy";
+import { LiteYouTube } from "@/components/LiteYouTube";
 import { RecentWork } from "@/components/RecentWork";
 import { Testimonials } from "@/components/Testimonials";
 import { PlatformLogos } from "@/components/PlatformLogos";
@@ -11,7 +12,7 @@ import {
   SocialPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
 } from "@/components/Visuals";
 import {
-  CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, LOWEST_PRICE, PLANS,
+  CAL_URL, CANCEL_POLICY, DELIVERY_CLIPS, DELIVERY_FULL_EPISODE, FULL_EPISODE_EDIT, INTRO_VIDEO, LOWEST_PRICE, PLANS,
   PRICES, REFUND_POLICY, REQUEST_DEFINITION, SITE_URL, SUBHEADLINE, UNLIMITED_POLICY,
 } from "@/lib/config";
 import { PlanButton, GumroadScript } from "@/components/PlanButton";
@@ -37,6 +38,19 @@ const serviceSchema = {
   },
 };
 
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": `${SITE_URL}/#intro-video`,
+  name: INTRO_VIDEO.title,
+  description: "Salar from Clipmate Studio explains how one podcast episode becomes short clips for YouTube Shorts, TikTok and Instagram Reels.",
+  thumbnailUrl: `https://i.ytimg.com/vi/${INTRO_VIDEO.id}/maxresdefault.jpg`,
+  uploadDate: INTRO_VIDEO.uploadDate,
+  duration: INTRO_VIDEO.duration,
+  embedUrl: `https://www.youtube.com/embed/${INTRO_VIDEO.id}`,
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
 const FAQ: [string, string][] = [
   ["Who is Clipmate Studio for?", "Founders, SaaS companies and business or marketing podcasts, usually with 1k to 50k subscribers, who use their show to win customers. If your audience watches YouTube Shorts, TikTok or Instagram Reels, you're in the right place."],
   ["Is this a subscription?", "Pilot is a one-time payment. Growth and Scale are monthly memberships billed through Gumroad. Cancel anytime from your receipt email or Gumroad library. Your plan stays active until the end of the paid month."],
@@ -54,6 +68,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={serviceSchema} />
+      <JsonLd data={videoSchema} />
       <Nav />
 
       <main>
@@ -83,6 +98,19 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* ================= INTRO VIDEO ================= */}
+      <section id="video" style={{ paddingTop: 0 }}>
+        <div className="wrap center">
+          <p className="eyebrow">Watch</p>
+          <h2>
+            How it works, <span className="hl">in 70 seconds.</span>
+          </h2>
+        </div>
+        <div className="wrap intro-video">
+          <LiteYouTube video={{ id: INTRO_VIDEO.id, title: INTRO_VIDEO.title, hd: true }} />
+        </div>
+      </section>
 
       <RecentWork />
 

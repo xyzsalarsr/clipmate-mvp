@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
-
-type Video = { id: string; title: string; vertical?: boolean };
+import { LiteYouTube, type Video } from "@/components/LiteYouTube";
 
 const ORIGINAL: Video = { id: "XF5qf8wLTik", title: "The original long-form video" };
 const SHORT: Video = { id: "p2PP3XvX4gA", title: "The short: 2.4M views", vertical: true };
@@ -13,31 +9,6 @@ const RESULTS = [
   { value: "2.4M", label: "views on one Short" },
   { value: "+1.7K", label: "subscribers from one Short" },
 ];
-
-/** YouTube thumbnail that only loads the real player when tapped (keeps the page light). */
-function LiteYouTube({ video }: { video: Video }) {
-  const [play, setPlay] = useState(false);
-  return (
-    <div className={`yt ${video.vertical ? "yt-vertical" : ""}`}>
-      {play ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`}
-          title={video.title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
-      ) : (
-        <button type="button" onClick={() => setPlay(true)} aria-label={`Play: ${video.title}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Thumbnail: ${video.title}`} width={480} height={360} loading="lazy" decoding="async" />
-          <span className="yt-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-          </span>
-        </button>
-      )}
-    </div>
-  );
-}
 
 export function CaseStudy({ cta = { href: "#offer", label: "See plans" } }: { cta?: { href: string; label: string } } = {}) {
   return (
