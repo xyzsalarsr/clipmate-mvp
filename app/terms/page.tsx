@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of service" updated="December 2, 2026">
+    <LegalPage title="Terms of service" updated="December 17, 2026">
       <p>
         These terms cover the video editing service provided by {COMPANY_NAME}. By buying a plan, you agree to them.
         Questions? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
@@ -31,7 +31,7 @@ export default function Terms() {
         <li>{DELIVERY_CLIPS}</li>
         <li>{DELIVERY_FULL_EPISODE}</li>
         <li>The clock starts when we have your episode and everything we need to start (for example, access to the file).</li>
-        <li>Each short includes one revision round. Reply to the delivery email with your changes.</li>
+        <li>Each short includes two revision rounds. Reply to the delivery email with your changes.</li>
       </ul>
 
       <h2>Payment</h2>

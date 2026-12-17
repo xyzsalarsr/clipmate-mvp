@@ -46,7 +46,7 @@ const FAQ: [string, string][] = [
   ["Do I need to pick the moments?", "No. Your editor watches the whole episode and picks the moments your buyers care about: a clear opinion, a sharp story, a useful number. Got favorites? Add them in the notes."],
   ["Who edits my video?", "A real, experienced human editor. Not an AI tool. We review every clip before it reaches you."],
   ["What can I send?", "Podcast episodes, interviews, webinars and talking-head videos. A Google Drive, Dropbox or YouTube link is all we need."],
-  ["Can I ask for changes?", "Yes. Every short includes one revision round. Just reply to the delivery email."],
+  ["Can I ask for changes?", "Yes. Every short includes two revision rounds. Just reply to the delivery email."],
   ["What if I'm not happy?", REFUND_POLICY],
 ];
 
@@ -297,7 +297,7 @@ export default function Home() {
               <span className="num">04</span>
               <h3>Delivered, ready to post</h3>
               <p>{DELIVERY_CLIPS} {DELIVERY_FULL_EPISODE}</p>
-              <ul><li>Ready-to-post files</li><li>1 revision round per short</li><li>Delivered by email</li></ul>
+              <ul><li>Ready-to-post files</li><li>2 revision rounds per short</li><li>Delivered by email</li></ul>
             </div>
             <div className="p-visual"><DeliveryChecklist /></div>
           </div>

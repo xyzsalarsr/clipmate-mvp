@@ -81,7 +81,7 @@ const SERVICES: Service[] = [
     picks: "A human editor, picking for your buyer",
     pricing: `$${PRICES.pilot} for one clip, then $${PRICES.growth}/mo or $${PRICES.scale}/mo for unlimited shorts, one request at a time`,
     speed: DELIVERY_CLIPS,
-    revisions: "1 revision round per short",
+    revisions: "2 revision rounds per short",
   },
   {
     name: "Brevis",

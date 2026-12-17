@@ -54,7 +54,7 @@ const INCLUDED = [
   "A strong hook in the first second",
   "Word-perfect captions, because most people watch on mute",
   "Your colors, fonts and logo on every clip",
-  "1 revision round per short",
+  "2 revision rounds per short",
   "Every clip reviewed before it reaches you",
 ];
 
@@ -73,7 +73,7 @@ const FAQ: [string, string][] = [
   ["How many clips should I make from one episode?", "It depends on the episode. Your editor watches the whole episode and cuts every moment that answers a real buyer question and makes sense on its own, so a dense episode gives more clips than a light one. A few strong clips do more than many weak ones. On Growth and Scale there is no cap: ask for as many as you like, one request at a time."],
   ["Do you work with podcasts outside the US?", "Yes. Everything happens online: you send a Google Drive, Dropbox or YouTube link and get your clips back by email, so we work with podcasts anywhere. Captions are in English."],
   ["What can I send?", "Podcast episodes, interviews, webinars and talking-head videos. A Google Drive, Dropbox or YouTube link is all we need."],
-  ["Can I ask for changes?", "Yes. Every short includes one revision round. Just reply to the delivery email."],
+  ["Can I ask for changes?", "Yes. Every short includes two revision rounds. Just reply to the delivery email."],
   ["What if I'm not happy?", REFUND_POLICY],
 ];
 

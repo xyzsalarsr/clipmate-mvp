@@ -63,7 +63,7 @@ const ROWS: [string, string, string, string][] = [
   ["Human editor picks the moments", "✓", "✓", "✓"],
   ["Captions and your branding", "✓", "✓", "✓"],
   ["B-roll", "—", "✓", "✓"],
-  ["Revision rounds", "1", "1 per short", "1 per short"],
+  ["Revision rounds", "2", "2 per short", "2 per short"],
   ["Full episode edits (up to 60 min, 16:9)", "—", "—", "Unlimited"],
   ["We post to Shorts, TikTok and Reels", "—", "—", "✓"],
   ["Monthly performance report", "—", "—", "✓"],

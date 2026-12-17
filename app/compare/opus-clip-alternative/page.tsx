@@ -56,7 +56,7 @@ const ROWS: [string, string, string][] = [
   ["Captions and branding", "Done for you on every clip", "AI captions and caption templates you set up"],
   ["How many clips", "Hand-picked shorts, unlimited on monthly plans (one at a time)", "Many clips from each upload"],
   ["Speed", "First clips in 3 business days", "Software runs on your upload; you then review and export"],
-  ["Changes", "1 revision round per short", "You make edits yourself"],
+  ["Changes", "2 revision rounds per short", "You make edits yourself"],
   ["Pricing model", `From $${LOWEST_PRICE} for one clip, then monthly plans`, "Free plan, then Starter at $15/mo and Pro at $29/mo; Business is custom"],
 ];
 

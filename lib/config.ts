@@ -73,7 +73,7 @@ export const PLANS: Plan[] = [
     features: [
       "1 vertical short (9:16), ready for YouTube, TikTok and Instagram",
       "Captions and your branding",
-      "1 revision round",
+      "2 revision rounds",
       "First clip in 3 business days",
     ],
     cta: `Try one clip · $${PRICES.pilot}`,
@@ -90,7 +90,7 @@ export const PLANS: Plan[] = [
       "Unlimited vertical shorts (9:16), ready for YouTube, TikTok and Instagram",
       "1 active request at a time: the next starts when the last is delivered",
       "Captions, b-roll and your branding",
-      "1 revision round per short",
+      "2 revision rounds per short",
       "First clip in 3 business days",
       "Cancel anytime",
     ],
