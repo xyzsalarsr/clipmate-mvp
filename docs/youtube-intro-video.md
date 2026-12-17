@@ -7,14 +7,14 @@
 
 ---
 
-## Script (~190 words, ~75 seconds)
+## Script (~194 words, ~75 seconds)
 
 | Time | On screen | Say |
 |---|---|---|
 | 0:00–0:06 | تو، کادر نزدیک، مستقیم به لنز | You spent an hour recording a podcast. Most people won't watch an hour. |
 | 0:06–0:14 | بی‌رول: اسکرول تند Shorts / Reels روی گوشی | But they will watch 40 seconds on their phone, waiting in line for coffee. |
 | 0:14–0:22 | تو | I'm Salar. I run Clipmate Studio. You send us an episode, and we cut it into short videos you can post. |
-| 0:22–0:35 | بی‌رول: تایم‌لاین ادیتور، اصلاح شروع و کپشن یه کلیپ | AI tools can do this in minutes. But then you can spend hours fixing what they give you. It starts in the wrong place. The captions are wrong. It cuts off mid-sentence. With us, an editor does that work. |
+| 0:22–0:35 | بی‌رول: تایم‌لاین ادیتور، اصلاح شروع و کپشن یه کلیپ | AI tools can do this in minutes. I use them too, sometimes. But then you can spend hours fixing what they give you. It starts in the wrong place. The captions are wrong. It cuts off mid-sentence. We do that part for you. |
 | 0:35–0:40 | اسکرین‌شات آمار Motive (`public/work/motive-short-analytics.webp`) | We cut one Short for a YouTube creator. It got 2.4 million views. |
 | 0:40–0:46 | بی‌رول: یک کلیپ ۹:۱۶ تمام‌شده با کپشن و رنگ برند | We find the good part, add captions, and use your colors and logo. You just post it. |
 | 0:46–0:58 | اسکرین‌ریکورد سایت: Plans و فرم /start | Here's how it works. Pick a plan and paste your episode link. Your first clips come back in three business days. Don't like something? Tell us and we'll fix it, up to two times per clip. |
@@ -48,7 +48,7 @@
 ## Description
 
 ```
-Clipmate Studio turns your podcast episode into branded short clips for YouTube Shorts, TikTok and Instagram Reels. A real human editor, not an AI tool, watches the whole episode and picks the moments your buyers care about.
+Clipmate Studio turns your podcast episode into branded short clips for YouTube Shorts, TikTok and Instagram Reels. An editor picks the moments, and a person checks and fixes every clip before you get it.
 
 → Start with one clip for $24.99: https://clipmate.studio
 → First clips in 3 business days
