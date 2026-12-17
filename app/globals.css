@@ -129,12 +129,6 @@ section { padding: 104px 0; scroll-margin-top: 70px; }
 
 .hero .lead { margin: 22px auto 32px; }
 .hero-ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.platforms { margin-top: 56px; }
-.platforms p { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
-.platform-row { display: flex; gap: 12px 36px; justify-content: center; flex-wrap: wrap; color: #7486a0; font-weight: 600; font-size: 15.5px; letter-spacing: -.01em; }
-.platform { display: inline-flex; align-items: center; gap: 9px; transition: color .2s; }
-.platform svg { fill: currentColor; flex: none; }
-.platform:hover { color: var(--brand); }
 
 /* ---------- glass cards ---------- */
 .glass {
@@ -311,10 +305,10 @@ form .btn-primary { width: 100%; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 32px; box-shadow: var(--shadow-raised); }
 
 /* ================= INTRO VIDEO ================= */
-.intro-video { max-width: 900px; margin-top: 36px; }
-.intro-video .yt { border-radius: 22px; box-shadow: var(--shadow-raised); }
-.intro-video .yt-play { width: 76px; height: 76px; }
-@media (max-width: 640px) { .intro-video .yt-play { width: 48px; height: 48px; } }
+.hero:has(+ .intro-video-section) { padding-bottom: 56px; }
+.intro-video-section { padding-top: 0; }
+.intro-video { max-width: 940px; }
+.intro-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 22px; background: #0a1b33; box-shadow: var(--shadow-raised); }
 
 /* ================= CASE STUDY ================= */
 .case { display: grid; grid-template-columns: 1.7fr auto 1fr; gap: 22px; align-items: center; margin-top: 44px; max-width: 1000px; }

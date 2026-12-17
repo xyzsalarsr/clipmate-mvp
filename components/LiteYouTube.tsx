@@ -6,8 +6,6 @@ export type Video = {
   id: string;
   title: string;
   vertical?: boolean;
-  /** Use the 1280x720 thumbnail. Only for videos that have one. */
-  hd?: boolean;
 };
 
 /** YouTube thumbnail that only loads the real player when tapped (keeps the page light). */
@@ -25,7 +23,7 @@ export function LiteYouTube({ video }: { video: Video }) {
       ) : (
         <button type="button" onClick={() => setPlay(true)} aria-label={`Play: ${video.title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${video.id}/${video.hd ? "maxresdefault" : "hqdefault"}.jpg`} alt={`Thumbnail: ${video.title}`} width={video.hd ? 1280 : 480} height={video.hd ? 720 : 360} loading="lazy" decoding="async" />
+          <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Thumbnail: ${video.title}`} width={480} height={360} loading="lazy" decoding="async" />
           <span className="yt-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
           </span>

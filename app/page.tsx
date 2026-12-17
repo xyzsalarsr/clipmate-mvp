@@ -3,10 +3,8 @@ import { Nav, Footer } from "@/components/Nav";
 import { CalEmbed } from "@/components/CalEmbed";
 import { Founders } from "@/components/Founders";
 import { CaseStudy } from "@/components/CaseStudy";
-import { LiteYouTube } from "@/components/LiteYouTube";
 import { RecentWork } from "@/components/RecentWork";
 import { Testimonials } from "@/components/Testimonials";
-import { PlatformLogos } from "@/components/PlatformLogos";
 import {
   BrandSwatches, CaptionDemo, DeliveryChecklist, DeliveryRing, EditorTimeline, HeroBackground,
   SocialPost, MockBooking, Phones, PlanList, RefundStat, Waveform,
@@ -90,25 +88,20 @@ export default function Home() {
             <a href="#offer" className="btn btn-primary btn-lg">See plans from ${LOWEST_PRICE}</a>
             <a href="#call" className="btn btn-ghost btn-lg">Book a call</a>
           </div>
-          <p className="hero-note">{DELIVERY_CLIPS} {REFUND_POLICY}</p>
-
-          <div className="platforms">
-            <p>Cut for the platforms your buyers use</p>
-            <PlatformLogos />
-          </div>
         </div>
       </header>
 
       {/* ================= INTRO VIDEO ================= */}
-      <section id="video" style={{ paddingTop: 0 }}>
-        <div className="wrap center">
-          <p className="eyebrow">Watch</p>
-          <h2>
-            How it works, <span className="hl">in 70 seconds.</span>
-          </h2>
-        </div>
+      <section id="video" className="intro-video-section" aria-label="Intro video">
         <div className="wrap intro-video">
-          <LiteYouTube video={{ id: INTRO_VIDEO.id, title: INTRO_VIDEO.title, hd: true }} />
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${INTRO_VIDEO.id}?rel=0`}
+            title={INTRO_VIDEO.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
       </section>
 
