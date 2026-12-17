@@ -7,19 +7,19 @@
 
 ---
 
-## Script (~165 words, ~75 seconds)
+## Script (~187 words, ~75 seconds)
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00–0:06 | تو، کادر نزدیک، مستقیم به لنز | You recorded a great podcast episode. But the best part is buried 40 minutes in. |
-| 0:06–0:14 | بی‌رول: اسکرول تند Shorts / Reels روی گوشی | Your buyers aren't watching hour-long episodes. They're scrolling Shorts, TikTok and Reels. |
-| 0:14–0:22 | تو | I'm Salar, and I started Clipmate Studio to fix that. We turn your podcast into short clips that bring in leads. |
-| 0:22–0:35 | بی‌رول: تایم‌لاین ادیتور، اصلاح شروع و کپشن یه کلیپ | AI tools can cut clips in minutes. But then you can spend hours fixing them: the wrong start, messy captions, an ending that cuts off. With us, a real editor does that work for you. |
-| 0:35–0:40 | اسکرین‌شات آمار Motive (`public/work/motive-short-analytics.webp`) | One Short we cut for a YouTube creator reached 2.4 million views. |
-| 0:40–0:46 | بی‌رول: یک کلیپ ۹:۱۶ تمام‌شده با کپشن و رنگ برند | We add a strong hook, clean captions and your branding. You just post it. |
-| 0:46–0:58 | اسکرین‌ریکورد سایت: Plans و فرم /start | How it works: pick a plan, paste your episode link, and your first clips arrive in three business days. One revision round on every short. |
-| 0:58–1:10 | تو | Not sure yet? Start with one clip for $24.99. If you're not happy, you get a full refund within seven days of delivery. |
-| 1:10–1:16 | تو + آدرس سایت روی صفحه | Link's below. Send me your next episode at clipmate.studio. |
+| 0:00–0:06 | تو، کادر نزدیک، مستقیم به لنز | You spent an hour recording a podcast. Most people won't watch an hour. |
+| 0:06–0:14 | بی‌رول: اسکرول تند Shorts / Reels روی گوشی | But they will watch 40 seconds on their phone, waiting in line for coffee. |
+| 0:14–0:22 | تو | I'm Salar. I run Clipmate Studio. You send us an episode, and we cut it into short videos you can post. |
+| 0:22–0:35 | بی‌رول: تایم‌لاین ادیتور، اصلاح شروع و کپشن یه کلیپ | AI tools can do this in minutes. But then you can spend hours fixing what they give you. It starts in the wrong place. The captions are wrong. It cuts off mid-sentence. With us, an editor does that work. |
+| 0:35–0:40 | اسکرین‌شات آمار Motive (`public/work/motive-short-analytics.webp`) | We cut one Short for a YouTube creator. It got 2.4 million views. |
+| 0:40–0:46 | بی‌رول: یک کلیپ ۹:۱۶ تمام‌شده با کپشن و رنگ برند | We find the good part, add captions, and use your colors and logo. You just post it. |
+| 0:46–0:58 | اسکرین‌ریکورد سایت: Plans و فرم /start | Here's how it works. Pick a plan and paste your episode link. Your first clips come back in three business days. Want something changed? You get one round of edits on every clip. |
+| 0:58–1:10 | تو | Not sure? Try one clip for $24.99. If you don't like it, tell us within seven days of getting it, and we'll give you all your money back. |
+| 1:10–1:16 | تو + آدرس سایت روی صفحه | The link is below. Send me your next episode. |
 
 ### نکته‌های ضبط
 - جمله‌ی اول رو بدون مقدمه شروع کن؛ سلام و معرفی بعد از ثانیه‌ی ۱۴ میاد.
@@ -56,7 +56,7 @@ Clipmate Studio turns your podcast episode into branded short clips for YouTube 
 
 Built for founders, SaaS companies and B2B podcasts.
 
-0:00 The best part of your episode is buried
+0:00 Most people won't watch an hour
 0:22 The hours AI clips still cost you
 0:35 A real result and what you get
 0:46 How it works
