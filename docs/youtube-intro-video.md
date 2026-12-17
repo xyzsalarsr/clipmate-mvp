@@ -7,11 +7,11 @@
 
 ---
 
-## Script (~167 words, ~75 seconds)
+## Script (~165 words, ~75 seconds)
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00–0:06 | تو، کادر نزدیک، مستقیم به لنز | You recorded a great podcast episode. Then it sat on YouTube and almost nobody saw it. |
+| 0:00–0:06 | تو، کادر نزدیک، مستقیم به لنز | You recorded a great podcast episode. But the best part is buried 40 minutes in. |
 | 0:06–0:14 | بی‌رول: اسکرول تند Shorts / Reels روی گوشی | Your buyers aren't watching hour-long episodes. They're scrolling Shorts, TikTok and Reels. |
 | 0:14–0:22 | تو | I'm Salar, and I started Clipmate Studio to fix that. We turn your podcast into short clips that bring in leads. |
 | 0:22–0:35 | بی‌رول: تایم‌لاین ادیتور، اصلاح شروع و کپشن یه کلیپ | AI tools can cut clips in minutes. But then you can spend hours fixing them: the wrong start, messy captions, an ending that cuts off. With us, a real editor does that work for you. |
@@ -56,7 +56,7 @@ Clipmate Studio turns your podcast episode into branded short clips for YouTube 
 
 Built for founders, SaaS companies and B2B podcasts.
 
-0:00 Your episode isn't being seen
+0:00 The best part of your episode is buried
 0:22 The hours AI clips still cost you
 0:35 A real result and what you get
 0:46 How it works
